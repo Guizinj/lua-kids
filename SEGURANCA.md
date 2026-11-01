@@ -1,8 +1,8 @@
 # Lua Kids · guia de segurança
 
-Atualizado em 28/10/2026. Regras comerciais e pendências: [contexto](CONTEXTO-PROJETO.md).
+Atualizado em 30/10/2026. Regras comerciais e pendências: [contexto](CONTEXTO-PROJETO.md).
 
-**Hoje:** protótipo local, sem autenticação ou Supabase. Os [testes existentes](LEIA-ME.md#verificação-realizada) validam seu funcionamento, não a segurança de produção. O login dos clientes continua pendente.
+**Hoje:** protótipo com dados locais, ainda sem autenticação real. A URL e a chave publicável do Supabase de desenvolvimento estão configuradas; a consulta direta `GET /auth/v1/settings` retornou HTTP 200 em 30/10/2026 e informou telefone desativado. Isso não verifica permissões ou login. Os [testes existentes](LEIA-ME.md#verificação-realizada) validam seu funcionamento, não a segurança de produção. Login dos clientes definido como celular + código SMS, sem senha/e-mail; implementação e configurações continuam pendentes. Evidência e limites em [integração com Supabase](INTEGRACAO-SUPABASE.md#configuração-pública-e-primeira-chamada-à-api--30102026). Nenhum controle abaixo foi promovido a implementado ou verificado por essa consulta.
 
 Refatoração funcional conferida em 28/10/2026: [estrutura e comandos dos testes](ORGANIZACAO-DO-CODIGO.md#verificação-da-refatoração). Separar módulos não concede autorização de acesso nem muda a situação dos controles de produção abaixo.
 
@@ -25,6 +25,7 @@ Aplicar permissões no banco/API e nos arquivos, mesmo quando alguém ignora a i
 - **Privacidade:** permissões por registro (RLS), concessões mínimas e comprovantes privados. Validar conteúdo, formato e tamanho dos uploads no ambiente confiável.
 - **Scripts e credenciais:** renderizar dados com segurança, revisar HTML/URLs e configurar CSP. Credenciais privilegiadas ficam fora do frontend, repositório e documentos; a chave pública depende das permissões.
 - **Operação:** proteger login/recuperação, limitar abuso, usar HTTPS e registrar alterações sem expor segredos. Revisar dependências e configurações quando mudarem.
+- **SMS:** validar CAPTCHA no serviço de autenticação; limitar solicitações, verificações e envios no serviço responsável. Contador de reenvio no navegador serve apenas à experiência. Alinhar orçamento, restrições de destino, alertas e bloqueios disponíveis no provedor antes de liberar envios reais; acompanhar consumo no Supabase e no provedor. Números/OTPs de teste ficam apenas em desenvolvimento, com expiração, e devem ser removidos antes da publicação. Testar recusa sem CAPTCHA, excesso de solicitações e código inválido/expirado também por chamadas diretas à API, com volume controlado.
 
 ## 3. Registro de verificação
 

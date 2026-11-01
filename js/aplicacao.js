@@ -25,6 +25,7 @@
    * favoritos.
    */
   function renderizarPagina(rolar = true) {
+    LuaKids.estrutura.fecharMenuConta();
     const { parts: partes } = lerRota();
     const nome = partes[0] || 'inicio';
     const conteudo = selecionar('#conteudo');

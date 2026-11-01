@@ -148,10 +148,22 @@
     });
   }
 
-  /**
-   * Mapa entre as intenções do HTML e os serviços/telas responsáveis por executá-las.
-   */
+  /** Guarda o rascunho no perfil correto antes de voltar ao modo visitante da prévia. */
+  function sairDaContaDemo() {
+    const formulario = selecionar('#checkout-form');
+    if (formulario) fechamento.salvarRascunho(formulario);
+    LuaKids.contas.sairDaDemonstracao();
+    LuaKids.dialogos.fecharTodos();
+    estrutura.renderizarCabecalho();
+    // A troca imediata evita que hashchange salve o formulário antigo no perfil visitante.
+    history.replaceState(null, '', '#/');
+    renderizarPagina();
+    mostrarAviso('Você saiu do perfil de demonstração.');
+  }
+
+  /** Mapa entre as intenções do HTML e os serviços/telas responsáveis por executá-las. */
   const acoesDeClique = {
+    'conta-sair': sairDaContaDemo,
     'mais-vendidos-rolar': (botao) =>
       LuaKids.maisVendidos.rolarMaisVendidos(Number(botao.dataset.step)),
     'menu-abrir': () => LuaKids.menu.abrirMenu(),
@@ -227,6 +239,12 @@
    * Localiza o botão mesmo ao clicar num ícone interno; mantém a navegação normal dos links.
    */
   function tratarClique(evento) {
+    const conta = selecionar('#conta-cabecalho');
+    if (
+      conta?.open &&
+      (!conta.contains(evento.target) || evento.target.closest('.opcoes-conta a'))
+    )
+      estrutura.fecharMenuConta();
     const botao = evento.target.closest('[data-action]');
     if (!botao) {
       const linkMenu = evento.target.closest('#menu-lateral a');
@@ -332,6 +350,21 @@
   function registrarEventos() {
     document.addEventListener('click', tratarClique);
     document.addEventListener('submit', tratarEnvio);
+    // toggle não propaga; a captura mantém o estado acessível do summary atualizado.
+    document.addEventListener(
+      'toggle',
+      (evento) => {
+        if (evento.target.id === 'conta-cabecalho')
+          evento.target
+            .querySelector('summary')
+            .setAttribute('aria-expanded', String(evento.target.open));
+      },
+      true,
+    );
+    document.addEventListener('focusin', (evento) => {
+      const conta = selecionar('#conta-cabecalho');
+      if (conta?.open && !conta.contains(evento.target)) estrutura.fecharMenuConta();
+    });
     // invalid não propaga: a captura abre os campos recolhidos antes de o navegador
     // mostrar a mensagem e focalizar o primeiro erro. Não desativa a validação nativa.
     document.addEventListener(
@@ -360,6 +393,7 @@
         fechamento.mostrarAvisoEntrega();
     });
     document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape') estrutura.fecharMenuConta(true);
       if (
         evento.key === 'Enter' &&
         evento.target.id === 'catalog-search' &&

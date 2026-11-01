@@ -8,6 +8,16 @@ window.LuaKids = {
      */
     CHAVE_ARMAZENAMENTO: 'lua-kids:prototype:v1',
     /**
+     * Projeto de desenvolvimento. A chave publicável identifica o site, não o cliente.
+     * As permissões reais dependerão da sessão e das regras no banco/API.
+     * Esta configuração sozinha não ativa login nem envia dados da demonstração.
+     */
+    SUPABASE: Object.freeze({
+      AMBIENTE: 'desenvolvimento',
+      URL: 'https://emzmtlpibcripzhzgrgx.supabase.co',
+      CHAVE_PUBLICAVEL: 'sb_publishable_ZIA1uMfwbyLGJKAq9FjFKA_wgADkX8O',
+    }),
+    /**
      * Telefone provisório aprovado para atendimento; não é uma chave de integração.
      */
     WHATSAPP_LOJA: '5581981164812',

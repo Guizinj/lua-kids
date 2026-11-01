@@ -36,17 +36,20 @@
       ><div class="account-layout"
         ><aside class="account-sidebar"
           ><div class="avatar">${escaparHTML(profile.name?.charAt(0) || 'L')}</div
-          ><h2>${escaparHTML(profile.name || 'Cliente de demonstração')}</h2
+          ><h2>${escaparHTML(profile.name || 'Visitante')}</h2
           ><p>${escaparHTML(profile.phone)}</p
           ><div class="notice"
-            >Área demonstrativa, sem autenticação. A troca de cliente abaixo existe apenas para
-            avaliar o protótipo.</div
+            >${profile.id
+              ? 'Área demonstrativa, sem autenticação. A troca de cliente abaixo existe apenas para avaliar o protótipo.'
+              : 'Você está sem perfil selecionado. Escolha um cliente de demonstração abaixo para visualizar seus pedidos de teste.'}</div
           ><a class="button secondary full atalho-endereco" href="#/endereco"
             >${montarIcone('location')}<span>Meu endereço</span>${montarIcone('arrow')}</a
           ><label class="field"
             ><span>Simular outro cliente</span
             ><select id="demo-profile"
-              >${listarClientes()
+              >${!profile.id
+                ? '<option value="" disabled selected>Escolha um cliente de demonstração</option>'
+                : ''}${listarClientes()
                 .map(
                   (c) =>
                     `<option value="${escaparHTML(c.id)}" ${profile.id === c.id ? 'selected' : ''}>${escaparHTML(c.name)}</option>`,

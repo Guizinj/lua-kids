@@ -905,6 +905,68 @@ const errors = [],
       'URL recupera o cliente selecionado ao reabrir',
     );
   }
+  // A conta fica em uma caixinha ancorada ao perfil, sem ocupar a navegação horizontal.
+  await route('');
+  await cdp('Page.bringToFront');
+  await check('!document.querySelector(".header-nav a[href*=pedidos]")', 'Meus pedidos saiu da navegação horizontal');
+  for (const largura of [320, 390, 1440]) {
+    await cdp('Emulation.setDeviceMetricsOverride', {
+      width: largura, height: 844, deviceScaleFactor: 1, mobile: largura < 760,
+    });
+    await click('#conta-cabecalho > summary');
+    await check(`(()=>{
+      const conta=document.querySelector('#conta-cabecalho'),r=document.querySelector('#opcoes-conta').getBoundingClientRect();
+      return conta.open && conta.querySelector('summary').getAttribute('aria-expanded')==='true' &&
+        r.left>=0 && r.right<=document.documentElement.clientWidth &&
+        document.documentElement.scrollWidth<=document.documentElement.clientWidth &&
+        !!conta.querySelector('a[href="#/pedidos"]') && !!conta.querySelector('[data-action=conta-sair]');
+    })()`, 'caixinha da conta com pedidos e saída dentro da tela em ' + largura);
+    await screenshot('lua-kids-conta-' + largura + '.png');
+    await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await check('!document.querySelector("#conta-cabecalho").open && document.activeElement.matches("#conta-cabecalho > summary")', 'Escape fecha a conta e devolve o foco');
+    await click('#conta-cabecalho > summary');
+    await click('.perks');
+    await check('!document.querySelector("#conta-cabecalho").open', 'clicar fora fecha a conta');
+  }
+  await click('#conta-cabecalho > summary');
+  await click('#opcoes-conta a');
+  await check('location.hash==="#/pedidos" && !document.querySelector("#conta-cabecalho").open', 'Meus pedidos abre pelo perfil e fecha a caixinha');
+  await set('#demo-profile', 'demo-ana');
+  await route('produto/vestido-flor-de-lua');
+  await click('[data-action=add-detail]');
+  await click('[data-action=add-detail]');
+  await click('[data-action=add-detail]');
+  if (!(await state()).favorites.includes('vestido-flor-de-lua'))
+    await click('[data-action=favorite]');
+  await route('finalizar');
+  if (await evaluate('document.querySelector("#dialogo-aviso").open'))
+    await click('[data-action=dialogo-confirmar]');
+  const antesDeSair = await state();
+  await set('[name=notes]', 'Rascunho antes de sair', 'input');
+  await click('#conta-cabecalho > summary');
+  await click('[data-action=conta-sair]');
+  await delay(350);
+  const visitante = await state();
+  if (visitante.profile.id || visitante.checkoutDraft.notes || visitante.profile.street)
+    throw new Error('A saída deixou dados do cliente na projeção do visitante');
+  if (visitante.draftsByCustomer['demo-ana'].notes !== 'Rascunho antes de sair')
+    throw new Error('O rascunho não ficou no perfil correto');
+  for (const campo of ['orders', 'cart', 'stock', 'favoritesByCustomer', 'addressesByCustomer'])
+    if (JSON.stringify(visitante[campo]) !== JSON.stringify(antesDeSair[campo]))
+      throw new Error('A saída alterou ' + campo);
+  await check('location.hash==="#/" && document.querySelector(".perks") && !document.querySelector("[data-action=conta-sair]")', 'Sair volta ao início como visitante sem apagar os dados');
+  await cdp('Page.reload');
+  await delay(300);
+  await ready();
+  if ((await state()).profile.id) throw new Error('Reabrir restaurou o perfil encerrado');
+  await click('#conta-cabecalho > summary');
+  await click('#opcoes-conta a');
+  await check('document.querySelector("#demo-profile").value==="" && !document.querySelector(".order-card")', 'visitante pode escolher um perfil sem exibir pedidos de outro');
+  await set('#demo-profile', 'demo-ana');
+  await check('!!document.querySelector(".order-card") && !!document.querySelector("[data-action=conta-sair]")', 'selecionar o cliente retoma a demonstração');
+  if (JSON.stringify((await state()).favorites) !== JSON.stringify(antesDeSair.favorites))
+    throw new Error('Favoritos não recuperados após retomar o perfil');
   if (errors.length) throw new Error('Erros de runtime: ' + JSON.stringify(errors));
   if (badResponses.length)
     throw new Error('Recursos faltando: ' + JSON.stringify(badResponses));

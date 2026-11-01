@@ -1,6 +1,6 @@
 # Lua Kids · contexto e continuidade
 
-Atualizado em 28/10/2026. Este documento registra o contexto necessário para continuar o projeto nesta conversa ou com outra IA. As decisões mais recentes do usuário prevalecem sobre respostas amplas ou ambíguas do checklist.
+Atualizado em 30/10/2026. Este documento registra o contexto necessário para continuar o projeto nesta conversa ou com outra IA. As decisões mais recentes do usuário prevalecem sobre respostas amplas ou ambíguas do checklist.
 
 Proteções, testes e critérios para publicação: [guia de segurança](SEGURANCA.md). Consulte-o ao alterar acessos, banco, pedidos ou anexos e registre as evidências pertinentes; as decisões comerciais e pendências permanecem neste contexto.
 
@@ -51,7 +51,8 @@ O dono destacou grades, cores sortidas, conta para incentivar retorno, filtros, 
 ### Clientes, pedidos e estoque
 
 - Desejados: conta do cliente, histórico, favoritos e acompanhamento do pedido, incluindo anexo de despacho.
-- Login continua **pendente**. O dono preferiu telefone e senha; o desenvolvedor verificará a conveniência, integração e custo de mensagens antes de decidir. E-mail e senha foi considerado, mas **não foi aprovado como escolha final**.
+- Login dos clientes definido em 30/10/2026: **celular + código por SMS, sem senha e sem e-mail**, usando Supabase Auth. Esta decisão substitui as alternativas anteriores. A implementação, escolha do provedor, contratação e custos continuam pendentes. Primeiro passo e etapas em [integração com Supabase](INTEGRACAO-SUPABASE.md).
+- Projeto Supabase de desenvolvimento criado pelo usuário em 30/10/2026: `emzmtlpibcripzhzgrgx`. URL e chave publicável registradas em `js/configuracao.js`; `node testes/verificar-conexao-supabase.cjs` confirmou HTTP 200 em `GET /auth/v1/settings`, com telefone desativado. A aplicação continua demonstrativa, sem sessão real ou migrações aplicadas. Titularidade, MFA, permissões e proteções continuam pendentes de verificação; nenhum dado demonstrativo foi importado.
 - Com login real, o fechamento deve recuperar nome e contato da conta, sem exigir novo preenchimento da etapa “Quem está comprando?”. Mostrar apenas um resumo (“Comprando como…”) com opção de editar e solicitar somente dados necessários que estiverem faltando. O formulário atual dessa etapa atende à demonstração sem login.
 - Não criar login fictício como se fosse seguro nem colocar o protótipo aberto em produção com dados de clientes.
 - Pedido nasce aguardando confirmação, sem reserva do estoque.
@@ -113,7 +114,7 @@ Dois administradores previstos: desenvolvedor e dono. **Cadastro de produtos, ed
 ## Pendências para produção
 
 1. Avaliação visual e funcional do desenvolvedor e do dono.
-2. Escolher login, recuperação de conta e confirmação de contato; avaliar serviço de SMS ou e-mail e custos.
+2. Implementar login por celular + código SMS, sessão e saída; escolher provedor e alinhar custos. Definir recuperação em caso de perda/troca do número. Não usar e-mail/senha para o login dos clientes.
 3. Receber catálogo real com preço por grade, composição, quantidade disponível, fotos e descrições; esclarecer contagem de conjuntos e métrica de vendidos.
 4. Confirmar dados públicos da empresa, telefone definitivo e textos de atendimento, privacidade, trocas, cancelamentos e entrega. “Resolver no particular” não fornece os textos finais da loja.
 5. Criar/configurar projeto Supabase e titularidade das contas do cliente; usar convites, sem registrar senhas em documentos.
@@ -130,6 +131,8 @@ Dois administradores previstos: desenvolvedor e dono. **Cadastro de produtos, ed
 - Logo após `perks`, incluir carrossel “Mais vendidos” com quatro produtos e parte do próximo cartão visível, navegação manual por arraste/setas e vendas explicitamente demonstrativas. Nesta prévia, ordena por grades vendidas fictícias, com nome como desempate. Futuramente, a classificação deve vir do banco com critério/período aprovado; não implementar rankings reais nem criar tabelas Supabase nesta etapa.
 - Diagnóstico da prévia pública: em 28/10/2026, `https://guizinj.github.io/lua-kids/` ainda servia o primeiro `index.html`, sem referência a `ajustes-previa.css`; o arquivo público `base.css` não continha Nunito nem as correções de rolagem e `ajustes-previa.css` retornava 404. O HEAD local continuava em `c9e326a`, com as revisões na árvore de trabalho. Não confundir testes locais com o conteúdo efetivamente publicado; conferir commit/publicação antes de investigar uma regressão que só ocorre no Pages.
 - Menu lateral com acessos rápidos, categorias derivadas do catálogo, endereço e atendimento. Painel demo agora acessível pelo rodapé, sem link na navegação principal. Isso não representa proteção de acesso.
+- “Meus pedidos” saiu da navegação horizontal global e fica na caixinha do ícone de perfil, junto de “Sair”. A caixinha fecha ao navegar, clicar fora, mover o foco para fora ou pressionar Escape. Rodapé e menu lateral mantêm seus acessos.
+- “Sair” nesta prévia encerra somente a seleção do perfil demonstrativo, volta ao início como visitante e preserva sacola, pedidos, favoritos, endereços e rascunhos por cliente. O rascunho em edição é salvo no perfil anterior antes da saída. Reabrir mantém o visitante; é possível escolher novamente um cliente de teste em Meus pedidos. Isto não é autenticação nem revogação de sessão: o logout real será integrado junto do login e validado nessa etapa.
 - Refinamento móvel: “Filtrar e ordenar” usa uma janela central com margens, até 70% da altura da tela e limite de 560px, campos com rolagem interna e cabeçalho/ações sempre visíveis. O atalho “Meu endereço” ocupa as duas colunas da área do perfil, sem ficar comprimido na coluna do avatar.
 - Painel mantém a tabela no celular com rolagem horizontal somente dentro da seção de pedidos. O usuário esclareceu que a rolagem indesejada era da página inteira; a apresentação em cartões foi retirada. Filtros do catálogo abrem em um painel móvel com aplicar/limpar; buscas enviadas levam aos resultados.
 - Após novo relato de deslocamento do documento no celular, foram reforçados os limites de largura do painel e da área rolável, a coluna móvel usa `minmax(0, 1fr)` e o documento restringe transbordamento horizontal. Em 28/10/2026, `node testes/verificar-navegacao.cjs` passou com movimentos de toque dentro da tabela, nas duas bordas e fora dela: a tabela rola e o documento permanece na posição horizontal zero. Chromium emulado não comprova comportamento em Safari físico.
@@ -150,6 +153,6 @@ Dois administradores previstos: desenvolvedor e dono. **Cadastro de produtos, ed
 
 ## Como orientar a próxima IA ou agente
 
-> Leia este contexto, o README e o código atual antes de propor alterações. O objetivo imediato é avaliar e evoluir o protótipo da Lua Kids sem aumentar o escopo da V1. Preserve grades fechadas, preço por grade, mínimo de 10 peças, cores sortidas, Caruaru com entrega grátis, demais destinos com frete a combinar e pagamento pelo WhatsApp. O painel da V1 acompanha pedidos e anexos; cadastro de produtos e edição manual de estoque no painel ficam para depois. Não escolha uma forma de login sem consultar a pendência registrada. Separe demonstração local de funcionalidade real, confirme os pontos de negócio ainda abertos e proponha etapas pequenas e verificáveis para a integração com Supabase. Nunca trate os dados fictícios como catálogo ou clientes reais.
+> Leia este contexto, o README, SEGURANCA.md, ORGANIZACAO-DO-CODIGO.md e o código atual antes de propor alterações. O objetivo imediato é iniciar a integração Supabase pelo login dos clientes com celular + código SMS, sem senha e sem e-mail, conforme INTEGRACAO-SUPABASE.md. Preserve o visual, grades fechadas, preço por grade, mínimo de 10 peças, cores sortidas, Caruaru com entrega grátis, demais destinos com frete a combinar e pagamento pelo WhatsApp. O painel da V1 acompanha pedidos e anexos; cadastro de produtos e edição manual de estoque no painel ficam para depois. Separe demonstração local de funcionalidade real, confirme os pontos de negócio ainda abertos e conduza etapas pequenas com objetivo, motivo, participação do usuário e testes. Nunca trate os dados fictícios como catálogo ou clientes reais. Versione migrações e só marque proteções como verificadas com evidências, inclusive chamadas diretas à API.
 
 Não é necessário reconstruir o projeto ou passar por outra IA. Este documento permite continuar em qualquer uma das duas situações.

@@ -113,6 +113,81 @@
   margin: 8px 0 0;
 }
 
+/* Conta: menu compacto ancorado ao perfil, sem cobrir toda a tela no celular. */
+.conta-cabecalho {
+  position: relative;
+  flex-shrink: 0;
+}
+.conta-cabecalho > summary {
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 8px;
+}
+.conta-cabecalho > summary::-webkit-details-marker {
+  display: none;
+}
+.conta-cabecalho[open] > summary,
+.conta-cabecalho > summary:hover {
+  color: var(--rose);
+}
+.opcoes-conta {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10;
+  width: 250px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 8px 28px #57373f20;
+  color: var(--ink);
+}
+.identificacao-conta {
+  padding: 8px 10px 12px;
+  margin: 0 0 4px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.identificacao-conta strong,
+.identificacao-conta small {
+  display: block;
+}
+.identificacao-conta strong {
+  font-size: 14px;
+}
+.identificacao-conta small {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.opcoes-conta a,
+.opcoes-conta button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.opcoes-conta a:hover,
+.opcoes-conta button:hover,
+.opcoes-conta [aria-current='page'] {
+  color: var(--rose);
+  background: var(--blush);
+}
+
 /* Fechamento: cada etapa preserva seus campos no formulário ao ser recolhida. */
 .etapa-fechamento {
   padding: 20px;
@@ -794,6 +869,7 @@ dialog::backdrop {
 }
 
 @media print {
+  .opcoes-conta,
   .whatsapp-flutuante,
   #menu-lateral,
   #painel-filtros,

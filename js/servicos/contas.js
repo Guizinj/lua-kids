@@ -60,5 +60,20 @@
     });
   }
 
-  window.LuaKids.contas = { chavePerfil, extrairEndereco, projetarPerfil, salvarEndereco, UFS };
+  /**
+   * Sai somente do perfil fictício. Mantém sacola, pedidos e mapas por cliente,
+   * projetando os dados do visitante. Não encerra sessão de autenticação real.
+   */
+  function sairDaDemonstracao() {
+    alterarEstado((estado) => projetarPerfil(estado, {}));
+  }
+
+  window.LuaKids.contas = {
+    chavePerfil,
+    extrairEndereco,
+    projetarPerfil,
+    salvarEndereco,
+    sairDaDemonstracao,
+    UFS,
+  };
 })();

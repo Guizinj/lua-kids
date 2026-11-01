@@ -85,7 +85,7 @@ Verificado em 28/10/2026, com dados fictícios:
 - Chrome headless no Windows; páginas representativas em 1440, 768, 390 e 320 pixels, sem transbordamento horizontal. Também conferidos arquivo direto, HTTP local e armazenamento bloqueado, sem erros de execução ou recursos ausentes.
 - O teste de navegador mantém capturas na pasta temporária indicada ao terminar. Ele usa um perfil separado e não compartilha os dados do navegador pessoal.
 
-Essas evidências são de regressão funcional. Os controles de produção do guia de segurança permanecem pendentes; o login continua sem decisão final.
+Essas evidências são de regressão funcional. Os controles de produção do guia de segurança permanecem pendentes. Em 30/10/2026, o login dos clientes foi definido como celular + código SMS, sem senha/e-mail; implementação e provedor ainda pendentes, conforme [integração com Supabase](INTEGRACAO-SUPABASE.md).
 
 O teste de navegador também exercita menu, filtros e cancelamento com eventos de toque do Chromium, sem `window.confirm`, além de isolamento entre perfis e endereço salvo. A revisão anterior está preservada conforme [RESTAURACAO.md](RESTAURACAO.md). A avaliação final no Safari/Chrome do aparelho do usuário continua necessária: emulação não equivale ao teste em aparelho físico.
 

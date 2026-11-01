@@ -109,6 +109,21 @@ pedidos.selecionarCliente('demo-beatriz');
 assert.deepEqual(copiar(armazenamento.obterEstado().favorites), ['conjunto-brisa']);
 assert.equal(armazenamento.obterEstado().profile.city, 'Recife');
 assert.deepEqual(copiar(armazenamento.obterEstado().orders), legado.orders);
+// Sair troca somente a projeção ativa. Não apaga dados nem seleciona outro cliente.
+const antesDaSaida = copiar(armazenamento.obterEstado());
+contexto.window.LuaKids.contas.sairDaDemonstracao();
+assert.equal(armazenamento.obterEstado().profile.id, '');
+assert.equal(armazenamento.obterEstado().profile.street, undefined);
+assert.deepEqual(copiar(armazenamento.obterEstado().favorites), []);
+assert.deepEqual(copiar(armazenamento.obterEstado().checkoutDraft), {});
+for (const campo of ['orders', 'cart', 'stock', 'favoritesByCustomer', 'draftsByCustomer', 'addressesByCustomer', 'customersById'])
+  assert.deepEqual(copiar(armazenamento.obterEstado()[campo]), antesDaSaida[campo]);
+armazenamento.carregarEstado();
+assert.equal(armazenamento.obterEstado().profile.id, '');
+pedidos.selecionarCliente(antesDaSaida.profile.id);
+assert.deepEqual(copiar(armazenamento.obterEstado()), antesDaSaida);
+console.log('OK: saída demonstrativa persiste como visitante e preserva os dados dos clientes.');
+
 // Retoma a amostra anterior para os testes de estoque abaixo.
 gravacoes.set(chave, JSON.stringify(migrado));
 armazenamento.carregarEstado();

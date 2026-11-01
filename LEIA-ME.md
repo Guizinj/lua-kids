@@ -53,7 +53,7 @@ O HTML usa um identificador de revisão nas URLs de CSS/JavaScript para evitar q
 - Pedidos, favoritos, rascunho do formulário e anexos ficam em `localStorage`, neste navegador e origem. Não existe sincronização entre dispositivos.
 - Se o navegador bloquear o armazenamento, a prévia funciona em memória e avisa que os dados serão perdidos ao fechar.
 - O link de acompanhamento da mensagem é demonstrativo/local; um cliente em outro dispositivo não receberá os mesmos dados.
-- Não há Supabase conectado, pagamento online, envio automático de WhatsApp ou cálculo de frete nacional.
+- Há URL e chave publicável do Supabase de desenvolvimento em `js/configuracao.js`, com consulta pública do Auth validada. O site ainda usa os dados locais, sem login ou persistência Supabase. Não há pagamento online, envio automático de WhatsApp ou cálculo de frete nacional.
 - O painel não cadastra produtos nem oferece edição manual de estoque. O catálogo demonstrativo está em `js/dados/demonstracao.js`.
 - A reserva de estoque local serve para validar o fluxo; controle concorrente e transações reais dependerão do Supabase.
 
@@ -91,6 +91,8 @@ node testes/verificar-navegacao.cjs
 ```
 
 O primeiro verifica módulos, referências, compatibilidade dos dados e operações locais sem abrir navegador. O segundo usa Chrome ou Edge instalado, com perfil temporário e janela oculta, para percorrer a interface. Não precisa instalar pacotes. Se o navegador estiver em outro local, informe o caminho em `NAVEGADOR_EXECUTAVEL` antes de rodar o segundo teste. Ele usa as portas locais 5188 e 9243; deixe-as livres e aguarde o encerramento antes de repetir.
+
+Para conferir somente o endereço e a chave publicável do Supabase de desenvolvimento, execute `node testes/verificar-conexao-supabase.cjs`, com acesso à internet. O comando consulta as configurações públicas do Auth; não cria usuários, não envia SMS e não verifica RLS. Veja o resultado e os próximos passos em [integração com Supabase](INTEGRACAO-SUPABASE.md).
 
 ## Verificação realizada
 
