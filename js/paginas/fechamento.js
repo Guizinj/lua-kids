@@ -196,7 +196,14 @@
                   attrs: 'maxlength="160"',
                   autocomplete: 'address-line2',
                   placeholder: 'Apartamento, referência…',
-                })}</div
+                })}<label class="check-inline field full"
+                  ><input
+                    type="checkbox"
+                    name="saveAddress"
+                    ${draft.saveAddress === true ? 'checked' : ''}
+                  />
+                  ${loginLocal ? 'Salvar ou atualizar este endereço na minha conta.' : 'Salvar ou atualizar este endereço na minha conta demonstrativa.'}</label
+                ></div
               ><div id="delivery-notice" style="margin-top:22px"></div></div></details
           ><details class="panel-card etapa-fechamento" id="etapa-transporte"
             ><summary
@@ -224,13 +231,6 @@
                   >
 ${escaparHTML(draft.notes || '')}</textarea
                   ></label
-                ><label class="check-inline field full"
-                  ><input
-                    type="checkbox"
-                    name="saveAddress"
-                    ${draft.saveAddress === true ? 'checked' : ''}
-                  />
-                  ${loginLocal ? 'Salvar ou atualizar este endereço na minha conta.' : 'Salvar ou atualizar este endereço na minha conta demonstrativa.'}</label
                 ></div
               ></div
             ></details

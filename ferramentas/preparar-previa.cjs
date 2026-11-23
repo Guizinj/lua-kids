@@ -41,7 +41,11 @@ No ícone de cliente, Minha conta reúne os dados, endereço e escolha de perfil
 Fechamento, pedidos, painel e anexos são demonstrações neste navegador.
 Use nomes, telefones e endereços fictícios. Não há login por SMS nesta prévia.
 Nenhum pedido, reserva de estoque ou comprovante é enviado ao banco online.
-O WhatsApp só abre quando você solicita; a mensagem identifica a demonstração.
+No painel, Entrega e rastreamento permite salvar o transporte e o rastreio de exemplo.
+A cliente consulta os dados nos detalhes do mesmo pedido, neste navegador.
+Preparar aviso pelo WhatsApp sugere um texto conforme o andamento e o transporte.
+Você pode editar ou restaurar o texto antes de abrir o WhatsApp; o envio é manual.
+O aviso de demonstração aparece fora do texto de atendimento, para aprovação.
 Não envie mensagens de teste ao proprietário sem combinar com ele.
 
 Não precisa de Docker, Supabase CLI ou npm install.

@@ -1,5 +1,11 @@
 # Lua Kids · primeira versão navegável
 
+**Rastreamento preparado no banco online em 23/11/2026:** a estrutura de pedidos já existia; agora `entregas_pedidos` também foi criada, com leitura por cliente dono e salvamento exclusivo de administrador validado no banco. Nenhum pedido/conta de teste foi levado para o online. Fluxo completo com sessões reais conferido somente no Docker; **a prévia estática continua demonstrativa até ativar/testar o login online com Verify e as proteções combinadas**. São 15 migrações online/20 locais, mantendo cinco de Realtime/coleta pendentes. [Conferência online e limites](supabase/evidencias/20261123_entregas_online.json), [API/interface locais](supabase/evidencias/20261123_entregas_locais.json), [controle e comandos](supabase/ONLINE-DESENVOLVIMENTO.md#entregas-e-rastreamento-preparados-em-23112026). Recursos/ZIP atualizados para revisão `20261123-6`; nenhuma publicação do site foi realizada.
+
+**Ajustes de interface em 23/11/2026:** “Salvar ou atualizar este endereço” fica na etapa **02 · Onde você quer receber?**. O aviso da sacola reaparece com uma animação curta a cada clique, inclusive quando o anterior ainda está visível; respeita a preferência por menos movimento. Recarregue para a revisão `20261123-5`; ZIP atualizado. [Conferência: 12 cenários e limites](supabase/evidencias/20261123_endereco_avisos.json).
+
+**Entrega e avisos em 23/11/2026:** no **Painel demo → pedido → Entrega e rastreamento**, escolha o transporte e salve os dados opcionais. Depois use **Preparar aviso pelo WhatsApp**: o texto segue o status/transporte e permite editar ou restaurar antes da abertura manual. A cliente consulta o envio nos detalhes do mesmo pedido, usando o perfil correspondente em Minha conta. Caruaru continua com entrega gratuita da loja; outros destinos têm transporte por conta da cliente. Tudo permanece demonstrativo no navegador, sem gravar no banco ou consultar transportadoras. Recarregue para a revisão `20261123-4`; [ZIP atualizado para o Mac](previa/Lua-Kids-previa.zip), [44 cenários e limites da conferência](supabase/evidencias/20261123_entrega_previa.json). Não há compartilhamento desses dados entre aparelhos nesta etapa.
+
 **Minha conta em 23/11/2026:** dados, endereço e escolha do perfil demonstrativo ficam em **ícone de cliente → Minha conta**, liberando as telas de Pedidos/Favoritos. As duas abas e o coração continuam funcionando sem voltar ao topo ao alternar. Recarregue para a revisão `20261123-3`; o ZIP já inclui a mudança. [Conferência e limites](supabase/evidencias/20261123_minha_conta.json).
 
 **Abas atualizadas em 23/11/2026:** “Meus pedidos” e “Favoritos” compartilham a área do cliente, permitindo alternar sem abrir o menu nem voltar ao topo. O coração do cabeçalho abre essa mesma área. Recarregue para receber a revisão `20261123-2`; o ZIP abaixo já inclui a mudança. [Conferência e limites](supabase/evidencias/20261123_abas_cliente.json).
@@ -87,7 +93,7 @@ O ambiente Docker de testes de login foi preparado em 19/11/2026, com testes de 
 6. Volte a **Meus pedidos**, selecione o perfil correspondente e consulte o mesmo anexo e o histórico atualizado.
 7. Experimente cancelar um pedido confirmado, antes do envio: sua reserva é devolvida ao estoque demonstrativo.
 8. Favorite um produto e recarregue a página para conferir a persistência.
-9. O botão de WhatsApp primeiro mostra uma prévia da mensagem. A abertura do WhatsApp é manual e o texto identifica explicitamente a demonstração.
+9. No painel, salve o transporte/rastreio em **Entrega e rastreamento**. O botão de WhatsApp mostra uma mensagem editável conforme o andamento; use **Restaurar texto sugerido** para desfazer a edição. O aviso de demonstração fica fora do texto administrativo para aprovação do proprietário. A abertura e o envio no WhatsApp são manuais.
 
 Use **Reiniciar demonstração**, no rodapé, para recuperar o catálogo e os pedidos de exemplo. O checklist da reunião tem outra chave de armazenamento e é preservado.
 

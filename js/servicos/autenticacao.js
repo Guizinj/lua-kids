@@ -296,6 +296,27 @@
   const cancelarPedidoAdministrativo = (pedidoId, administradorId) => alterarPedidoAdministrativo(pedidoId, administradorId, 'cancelar');
   const avancarPedidoAdministrativo = (pedidoId, administradorId, status) => alterarPedidoAdministrativo(pedidoId, administradorId, 'avancar', status);
 
+  async function salvarEntregaAdministrativa(pedidoId, administradorId, dados, versaoBase) {
+    const id = conta.id, geracao = geracaoConta;
+    if (!cliente || !id || conta.erro || id !== administradorId) throw new Error('Confira a conta administrativa.');
+    const identidade = await cliente.auth.getUser();
+    if (identidade.error || identidade.data.user?.id !== id || conta.id !== id || geracao !== geracaoConta)
+      throw new Error('A conta mudou. Confira o acesso antes de salvar a entrega.');
+    const { data, error } = await cliente.rpc('salvar_entrega_pedido', {
+      p_administrador_id: id, p_pedido_id: pedidoId, p_dados: dados, p_versao_base: versaoBase || null,
+    }).abortSignal(AbortSignal.timeout(15000)).single();
+    if (conta.id !== id || geracao !== geracaoConta) throw new Error('A conta mudou. Confira o resultado no painel da conta administrativa.');
+    if (error) {
+      const erro = new Error(['22023', '42501', '40001', 'PT409'].includes(error.code) ? error.message :
+        'Não foi possível conferir o resultado. Atualize o pedido antes de repetir o salvamento da entrega.');
+      erro.conflito = ['40001', 'PT409'].includes(error.code);
+      throw erro;
+    }
+    if (data?.pedido_id !== pedidoId || typeof data.versao !== 'string' || !Number.isFinite(Date.parse(data.alterado_em)))
+      throw new Error('Atualize o pedido para conferir os dados de entrega.');
+    return data;
+  }
+
   /** Arquivo trafega pela função autenticada. JWT/SDK continuam privados a este módulo. */
   async function solicitarComprovante(metodo, pedidoId, referencia, { arquivo, base, contaEsperada } = {}) {
     const id = conta.id, geracao = geracaoConta;
@@ -344,5 +365,5 @@
   LuaKids.autenticacao = { ativa, inicializar, obterConta, obterDesafio, acompanhar, acompanharAtualizacoes,
     solicitarCodigo, confirmarCodigo, salvarNome, salvarEndereco, sair, atualizarSessao, trocarNumero,
     restaurarProjecao, consultarFavoritos, salvarFavorito, consultarPedidos, registrarPedido,
-    consultarAcessoAdministrativo, consultarPedidosAdministrativos, confirmarPedidoAdministrativo, cancelarPedidoAdministrativo, avancarPedidoAdministrativo, solicitarComprovante };
+    consultarAcessoAdministrativo, consultarPedidosAdministrativos, confirmarPedidoAdministrativo, cancelarPedidoAdministrativo, avancarPedidoAdministrativo, salvarEntregaAdministrativa, solicitarComprovante };
 })();

@@ -1,0 +1,115 @@
+{
+  "data": "2026-11-23T19:44:49.305Z",
+  "resultado": "aprovado na prévia demonstrativa; sem alterações de banco ou envio de mensagens",
+  "ambiente": "Chromium isolado no Windows; demonstração HTTP e ZIP extraído por arquivo",
+  "cenarios": [
+    "Pedido antigo de Caruaru mantém entrega da loja sem preencher/gravar campos automaticamente",
+    "Aviso local pronto para aprovação, editável, com demonstração fora do texto e sem link local",
+    "Destinatário do aviso é o telefone fictício do pedido",
+    "Link de abertura usa exatamente o texto editado, incluindo acentos, emoji, quebras e caracteres especiais",
+    "Restaurar recupera a sugestão e o link originais",
+    "Mensagem vazia não prepara um link para envio",
+    "Fechar/reabrir descarta edição temporária sem alterar pedidos ou registrar envio",
+    "Destino externo começa a combinar, sem transformar preferência da cliente em transporte contratado",
+    "Rastreio preenchido não anuncia despacho enquanto pedido está confirmado",
+    "Mensagem de preparação segue a transição feita no painel",
+    "Dados de entrega e orientações persistem após recarregar",
+    "Aviso de transporte usa nome, código, link e orientações salvos",
+    "Troca de pedido não reaproveita rascunho, texto ou destinatário anterior",
+    "Texto de envio conforme transporte: correios",
+    "Texto de envio conforme transporte: transportadora",
+    "Texto de envio conforme transporte: loteiro",
+    "Texto de envio conforme transporte: combinar",
+    "Transporte sem dados opcionais produz mensagem completa sem campos vazios",
+    "Seis estados sugerem textos de atendimento sem inventar pagamento, prazo ou reembolso",
+    "Recusa link inválido sem gravar: javascript",
+    "Recusa link inválido sem gravar: data",
+    "Recusa link inválido sem gravar: http",
+    "Recusa link inválido sem gravar: /rastreio",
+    "Recusa link inválido sem gravar: https",
+    "Recusa link inválido sem gravar: https",
+    "Recusa link inválido sem gravar: https",
+    "Destino externo não aceita entrega gratuita da loja",
+    "Validação inválida preserva integralmente o estado anterior",
+    "Formulário mostra erro de link e mantém a entrega salva",
+    "Cliente consulta o envio sem controles administrativos; HTML é exibido como texto",
+    "Botão de rastreio usa somente link HTTPS validado e abre com proteção da janela",
+    "Dado inválido já persistido não cria botão de rastreamento",
+    "Dados com HTML não fecham a área de edição nem executam código no diálogo",
+    "Formulário sem transbordamento em 390px",
+    "Prévia editável cabe na tela em 390px",
+    "Consulta da cliente sem transbordamento em 390px",
+    "Formulário sem transbordamento em 1440px",
+    "Prévia editável cabe na tela em 1440px",
+    "Consulta da cliente sem transbordamento em 1440px",
+    "Preferência original e histórico preservados; salvar envio não muda andamento, sacola ou estoque",
+    "Consulta do cliente de banco continua sem formulário administrativo",
+    "Serviço recusa gravação demonstrativa no modo de pedidos do banco",
+    "ZIP extraído abre catálogo real e permite simular entrega/aviso sem Docker ou Auth",
+    "Dados demonstrativos do ZIP persistem na recarga do mesmo navegador"
+  ],
+  "limites": [
+    "Entrega/rastreio são simulações no navegador; não há migração, autorização/RLS ou sincronização entre aparelhos nesta etapa.",
+    "Combinações de mensagens são testadas com estados fictícios; transições demonstrativas também conferidas pela interface.",
+    "Não abre o WhatsApp nem envia mensagens; confere texto, destinatário e URL preparados para abertura manual.",
+    "ZIP conferido no Chromium Windows; macOS/Safari físico e serviços de transporte não testados."
+  ],
+  "rodadasAnteriores": [
+    {
+      "data": "2026-11-23T19:13:36.220Z",
+      "resultado": "interrompido",
+      "falha": "Expressão de teste falhou no navegador: TypeError: Cannot read properties of null (reading 'value')",
+      "cenariosConcluidos": 42
+    },
+    {
+      "data": "2026-11-23T19:15:17.637Z",
+      "resultado": "aprovado na prévia demonstrativa; sem alterações de banco ou envio de mensagens",
+      "cenariosConcluidos": 44
+    }
+  ],
+  "requisicoesOnline": {
+    "total": 8,
+    "somenteLeituraPublica": true,
+    "mensagensOuRastreiosConsultados": 0
+  },
+  "excecoesJavascript": 0,
+  "zip": {
+    "arquivo": "previa/Lua-Kids-previa.zip",
+    "sha256": "e6f49aa9a5ce8a40216359ed0cc6dcbaa4c7afbc5e951a60622852d038fbd8f3",
+    "extraidoEConferido": true
+  },
+  "fontes": [
+    {
+      "arquivo": "js/servicos/despachos.js",
+      "sha256": "a58880c902b27e4304c74d7c1fc75dee38fae20944f5547440ed107238e8e666"
+    },
+    {
+      "arquivo": "js/componentes/entrega-pedido.js",
+      "sha256": "6f58d1d03bfe20c5cd8a0fd05cb373192ed3fcaaa94f8a3a7d421a89fcad9500"
+    },
+    {
+      "arquivo": "js/componentes/mensagem-whatsapp.js",
+      "sha256": "10e4465b15f7850d093c8f408da2157824c651acd90d22f9bab38d9e28e9c941"
+    },
+    {
+      "arquivo": "js/paginas/pedidos.js",
+      "sha256": "2e63080fa78458251e645140a2ea57bbe3dd43845f3fc200464264179360756f"
+    },
+    {
+      "arquivo": "js/eventos.js",
+      "sha256": "838b33bc4e5f7cc38ee792ea3fb7aa448d06863f5362e8525bc5092d26c923c5"
+    },
+    {
+      "arquivo": "index.html",
+      "sha256": "47889d5c82acdc7da486fbb3e3cb5d5a7eecac730069fe59843df8a44926de68"
+    },
+    {
+      "arquivo": "estilos/ajustes-previa.css",
+      "sha256": "bea59b1f2c905318dc8956cbf792b5631d4c177258fb9cd84ecc7cb6a7905406"
+    },
+    {
+      "arquivo": "ferramentas/preparar-previa.cjs",
+      "sha256": "c32bfd7e0b5c9bc2bb5ff75c5dd7d91b55e3b2351f222f26ad841ced5edb5661"
+    }
+  ]
+}

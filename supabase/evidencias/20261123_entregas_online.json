@@ -1,0 +1,356 @@
+{
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "ambiente": "Supabase online de desenvolvimento",
+  "resultado": "preparação online aprovada para estrutura/metadados e recusa de visitante; clientes autenticados pendentes",
+  "simulacoes": [
+    {
+      "data": "2026-11-23T19:43:30.002Z",
+      "migracoes": [
+        "20261123000000_criar_entregas_pedidos.sql",
+        "20261123000100_conferir_porta_rastreamento.sql",
+        "20261123000200_sinalizar_conflito_entrega.sql"
+      ],
+      "upToDate": false
+    },
+    {
+      "data": "2026-11-23T19:44:30.321Z",
+      "migracoes": [
+        "20261123000000_criar_entregas_pedidos.sql",
+        "20261123000100_conferir_porta_rastreamento.sql",
+        "20261123000200_sinalizar_conflito_entrega.sql"
+      ],
+      "upToDate": false
+    },
+    {
+      "data": "2026-11-23T19:45:18.913Z",
+      "migracoes": [],
+      "upToDate": true
+    }
+  ],
+  "chamadasDiretas": [
+    {
+      "data": "2026-11-23T19:44:48.352Z",
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "data": "2026-11-23T19:44:48.488Z",
+      "metodo": "POST",
+      "rota": "/rest/v1/entregas_pedidos",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "data": "2026-11-23T19:44:48.580Z",
+      "metodo": "PATCH",
+      "rota": "/rest/v1/entregas_pedidos",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "data": "2026-11-23T19:44:48.670Z",
+      "metodo": "DELETE",
+      "rota": "/rest/v1/entregas_pedidos",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "data": "2026-11-23T19:44:48.771Z",
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "data": "2026-11-23T19:44:48.867Z",
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "status": 401,
+      "codigo": "PGRST301",
+      "credencial": "JWT inválido de teste"
+    },
+    {
+      "data": "2026-11-23T19:44:49.011Z",
+      "metodo": "GET",
+      "rota": "/rest/v1/alteracoes_entregas_pedidos",
+      "status": 404,
+      "codigo": "PGRST205",
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "data": "2026-11-23T19:44:49.094Z",
+      "metodo": "GET",
+      "rota": "/rest/v1/pedidos_clientes",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "data": "2026-11-23T19:44:49.217Z",
+      "metodo": "GET",
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "data": "2026-11-23T19:44:49.369Z",
+      "metodo": "GET",
+      "rota": "/auth/v1/settings",
+      "status": 200,
+      "codigo": null,
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "data": "2026-11-23T19:44:49.466Z",
+      "metodo": "GET",
+      "rota": "/rest/v1/produtos",
+      "status": 200,
+      "codigo": null,
+      "credencial": "chave publicável, sem sessão"
+    }
+  ],
+  "limites": [
+    "Nenhum cliente, pedido, entrega ou administrador criado/importado; Auth/Verify/CAPTCHA permanecem inalterados.",
+    "A/B/admin autenticados no projeto hospedado aguardam ativar o login; a evidência local não comprova autorização online.",
+    "Somente três migrações de entregas; cinco migrações anteriores de Realtime/coleta seguem pendentes online.",
+    "Não publica o frontend nem ativa o login; a prévia estática continua demonstrativa."
+  ],
+  "migracoes": [
+    {
+      "nome": "20261119000000_criar_perfis_clientes.sql",
+      "sha256": "92c81541c323aeaab70613be48c5e511f2248ed26d8406227aacfcecb277f078"
+    },
+    {
+      "nome": "20261119000100_criar_enderecos_clientes.sql",
+      "sha256": "cb011f2886da3a520798d8fd29a6d232992212cf522394eedd106ba739e6622d"
+    },
+    {
+      "nome": "20261119000200_criar_catalogo_produtos.sql",
+      "sha256": "011501b186a344e8cfecba5ad5b7f9d2431d89f6cad13a479408c65c4072fda4"
+    },
+    {
+      "nome": "20261119000300_identificar_unidades_comerciais.sql",
+      "sha256": "e2624c65e061772c378ca562dacd3495d357a360f25db0c90d886cc3c2effa21"
+    },
+    {
+      "nome": "20261119000400_identificar_premium_e_cor_unica.sql",
+      "sha256": "1ee4d68a49995d09233d9c4a3488bcffb9d37525a03a75e6c03f9d35b5b7d340"
+    },
+    {
+      "nome": "20261119000500_criar_favoritos_clientes.sql",
+      "sha256": "afbda572dade8be91b6a8133439248b23636f6ad5004ce014e2a825bfc8822ff"
+    },
+    {
+      "nome": "20261120000000_criar_pedidos_clientes.sql",
+      "sha256": "6f807e64695dd9c3838572b6e244b95e48399846bd8dacdf8f1882cbeee63282"
+    },
+    {
+      "nome": "20261120000100_administracao_e_reserva_pedidos.sql",
+      "sha256": "99758d876f5883aede4a4ef4a808c48f416abd45fec5e1359eccc164f7f96727"
+    },
+    {
+      "nome": "20261120000200_cancelar_pedidos_e_devolver_reservas.sql",
+      "sha256": "0ea8305a3b79a50b6432f93dc95435b279a10397e5eeeb037ffcec1da63911f5"
+    },
+    {
+      "nome": "20261120000300_avancar_andamento_pedidos.sql",
+      "sha256": "4d9df2e9e6882712422aa2ee3af2c2521999167b2a4d8617e4c2e1363b097612"
+    },
+    {
+      "nome": "20261121000000_criar_comprovantes_privados.sql",
+      "sha256": "6d4f996a97ae9069f3f2e1076e3bccfb7e7fb7279588847c628bd1cbd1b274a0"
+    },
+    {
+      "nome": "20261121000100_serializar_limpeza_comprovantes.sql",
+      "sha256": "430ce34fa630445e2740adb4d35ad45ce2f201daa7fb733ac6998d866621b138"
+    },
+    {
+      "nome": "20261123000000_criar_entregas_pedidos.sql",
+      "sha256": "c6751b595d6b530126295270f95d83d87f17d0e39d5d19325912de0a21def64c"
+    },
+    {
+      "nome": "20261123000100_conferir_porta_rastreamento.sql",
+      "sha256": "d8dea5d60ae15a3aa291fefee3f844a5404db72863935e484ff56e2fe5cc8970"
+    },
+    {
+      "nome": "20261123000200_sinalizar_conflito_entrega.sql",
+      "sha256": "7d2e5d2f98466a470f56c610069f7bee48e1356a75465e25a5f42c8ba6ba4102"
+    }
+  ],
+  "antes": {
+    "contas": 0,
+    "privadas": [
+      "administradores",
+      "andamentos_pedidos",
+      "cancelamentos_pedidos",
+      "operacoes_comprovantes",
+      "reservas_pedidos"
+    ],
+    "publicas": [
+      "comprovantes_pedidos",
+      "enderecos_clientes",
+      "favoritos_clientes",
+      "fotos_produtos",
+      "itens_pedidos_clientes",
+      "pedidos_clientes",
+      "perfis_clientes",
+      "produtos"
+    ],
+    "versoes": [
+      "20261119000000",
+      "20261119000100",
+      "20261119000200",
+      "20261119000300",
+      "20261119000400",
+      "20261119000500",
+      "20261120000000",
+      "20261120000100",
+      "20261120000200",
+      "20261120000300",
+      "20261121000000",
+      "20261121000100"
+    ]
+  },
+  "patrimonioAntes": {
+    "buckets": "6123e486d405de776e82436144b09ca1",
+    "fotos": "ef9ef047c663e002bcfc33a95e5bf5ae",
+    "objetos": "fd38acb4e699ef8ea82a7b4c394af5c5",
+    "produtos": "dec620fdee002cf1fe9aaecb0f881056"
+  },
+  "atualizadoEm": "2026-11-23T19:45:18.915Z",
+  "aplicacao": {
+    "data": "2026-11-23T19:44:36.421Z",
+    "migracoes": [
+      "20261123000000_criar_entregas_pedidos.sql",
+      "20261123000100_conferir_porta_rastreamento.sql",
+      "20261123000200_sinalizar_conflito_entrega.sql"
+    ],
+    "semSeeds": true,
+    "semDadosImportados": true
+  },
+  "auditoria": {
+    "conta_pode_consultar": true,
+    "conta_sem_escrita_direta": true,
+    "entrega_com_rls_forcado": true,
+    "entrega_unica_por_pedido": true,
+    "leitura_exige_sessao_ativa": true,
+    "migracao_unica": true,
+    "operacao_com_caminho_fixo": true,
+    "operador_api_sem_escrita_direta": true,
+    "schema_privado_fechado": true,
+    "sem_execute_publico": true,
+    "sessao_chama_operacao_validada": true,
+    "somente_politica_leitura": true,
+    "trilha_com_rls_forcado": true,
+    "trilha_privada": true,
+    "trilha_sem_operador_api": true,
+    "visitante_sem_acesso": true,
+    "visitante_sem_operacao": true
+  },
+  "telefoneAuthDesativado": true,
+  "depois": {
+    "contas": 0,
+    "privadas": [
+      "administradores",
+      "alteracoes_entregas_pedidos",
+      "andamentos_pedidos",
+      "cancelamentos_pedidos",
+      "operacoes_comprovantes",
+      "reservas_pedidos"
+    ],
+    "publicas": [
+      "comprovantes_pedidos",
+      "enderecos_clientes",
+      "entregas_pedidos",
+      "favoritos_clientes",
+      "fotos_produtos",
+      "itens_pedidos_clientes",
+      "pedidos_clientes",
+      "perfis_clientes",
+      "produtos"
+    ],
+    "versoes": [
+      "20261119000000",
+      "20261119000100",
+      "20261119000200",
+      "20261119000300",
+      "20261119000400",
+      "20261119000500",
+      "20261120000000",
+      "20261120000100",
+      "20261120000200",
+      "20261120000300",
+      "20261121000000",
+      "20261121000100",
+      "20261123000000",
+      "20261123000100",
+      "20261123000200"
+    ]
+  },
+  "contagensFinais": {
+    "privado_administradores": 0,
+    "privado_alteracoes_entregas_pedidos": 0,
+    "privado_andamentos_pedidos": 0,
+    "privado_cancelamentos_pedidos": 0,
+    "privado_operacoes_comprovantes": 0,
+    "privado_reservas_pedidos": 0,
+    "public_comprovantes_pedidos": 0,
+    "public_enderecos_clientes": 0,
+    "public_entregas_pedidos": 0,
+    "public_favoritos_clientes": 0,
+    "public_itens_pedidos_clientes": 0,
+    "public_pedidos_clientes": 0,
+    "public_perfis_clientes": 0
+  },
+  "patrimonioDepois": {
+    "buckets": "6123e486d405de776e82436144b09ca1",
+    "fotos": "ef9ef047c663e002bcfc33a95e5bf5ae",
+    "objetos": "fd38acb4e699ef8ea82a7b4c394af5c5",
+    "produtos": "dec620fdee002cf1fe9aaecb0f881056"
+  },
+  "versoesPendentes": [
+    "20261121000200_criar_atualizacoes_contas.sql",
+    "20261121000300_agendar_limpeza_comprovantes.sql",
+    "20261121000400_restringir_extensoes_da_coleta.sql",
+    "20261121000500_permitir_disparo_privado_da_coleta.sql",
+    "20261121000600_permitir_trabalhador_http_da_coleta.sql"
+  ],
+  "fontes": [
+    {
+      "arquivo": "ferramentas/entregas-online.cjs",
+      "sha256": "8786e50c84b323d261f5b540d0c18a31728a106fc80cdc56861729fa515a8c64"
+    },
+    {
+      "arquivo": "supabase/verificacoes/entregas_pedidos.sql",
+      "sha256": "da8a75c3c71adb95d96bc1aecf2e8c18801c4072daeb72510c9d1a475b8b47d0"
+    }
+  ],
+  "verificacoesFinais": {
+    "data": "2026-11-23T19:47:26.085Z",
+    "fontesEMigracoesConferidas": true,
+    "interfaceLocal": {
+      "saida": 0,
+      "chamadas": 66
+    },
+    "modulos": {
+      "saida": 0,
+      "total": 50
+    },
+    "regressaoPrevia": {
+      "saida": 0,
+      "cenarios": 44,
+      "zipExtraidoConferido": true
+    },
+    "gitDiffCheck": 0,
+    "linksDocumentacao": true,
+    "authOnlineNaoAtivado": true
+  }
+}

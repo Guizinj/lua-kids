@@ -38,13 +38,23 @@
       attachment: linha.comprovantes_pedidos ? { real: true, id: linha.comprovantes_pedidos.id,
         uploadedAt: linha.comprovantes_pedidos.criado_em, size: linha.comprovantes_pedidos.tamanho } : null,
       delivery: { type: linha.entrega_tipo === 'local' ? 'local' : 'third-party', fee: linha.frete_centavos,
-        preference: linha.preferencia_transporte, notes: linha.observacoes } };
+        preference: linha.preferencia_transporte, notes: linha.observacoes,
+        ...(linha.entregas_pedidos ? { despacho: adaptarEntrega(linha.entregas_pedidos) } : {}) } };
+  }
+
+  function adaptarEntrega(entrega) {
+    if (typeof entrega.versao !== 'string' || !/^[a-f0-9-]{36}$/i.test(entrega.versao) ||
+        !Number.isFinite(Date.parse(entrega.alterado_em)) ||
+        ['tipo_transporte', 'responsavel', 'codigo_rastreio', 'link_rastreio', 'orientacoes'].some(c => typeof entrega[c] !== 'string'))
+      throw new Error('Não foi possível conferir os dados de entrega. Atualize o pedido.');
+    return { tipo: entrega.tipo_transporte, nome: entrega.responsavel, codigo: entrega.codigo_rastreio,
+      link: entrega.link_rastreio, orientacoes: entrega.orientacoes, versao: entrega.versao, alteradoEm: entrega.alterado_em };
   }
 
   async function consultar(cliente, id, { administracao = false } = {}) {
     const pedidos = [];
     for (let pagina = 0; pagina < 100; pagina++) {
-      let leitura = cliente.from('pedidos_clientes').select(colunas + ',comprovantes_pedidos(id,criado_em,tamanho)');
+      let leitura = cliente.from('pedidos_clientes').select(colunas + ',comprovantes_pedidos(id,criado_em,tamanho),entregas_pedidos(tipo_transporte,responsavel,codigo_rastreio,link_rastreio,orientacoes,versao,alterado_em)');
       if (!administracao) leitura = leitura.eq('cliente_id', id);
       const { data, error } = await leitura.order('criado_em', { ascending: false }).order('id')
         .range(pagina * 100, pagina * 100 + 99).abortSignal(AbortSignal.timeout(10000));

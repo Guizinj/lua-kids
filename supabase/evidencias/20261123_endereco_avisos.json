@@ -1,0 +1,52 @@
+{
+  "data": "2026-11-23T19:25:12.170Z",
+  "ambiente": "Chromium isolado no Windows; catálogo demonstrativo sem Docker",
+  "cenarios": [
+    "Três cliques rápidos adicionam três grades e cancelam as animações anteriores no mesmo aviso",
+    "Entrada termina com o aviso totalmente visível",
+    "Repetir o aviso renova o tempo, mesmo após vencer o temporizador da primeira exibição",
+    "Aviso desaparece após o tempo da última exibição",
+    "Preferência por movimento reduzido mantém a mensagem sem animar",
+    "Novo sucesso remove a aparência de erro anterior",
+    "Salvar endereço aparece somente na etapa 02",
+    "Escolha de salvar endereço permanece marcada na recarga",
+    "Etapa do endereço sem transbordamento em 390px",
+    "Etapa do endereço sem transbordamento em 1440px",
+    "Fechamento continua salvando o endereço marcado e a cópia do pedido",
+    "Pedido permanece aguardando, sem reservar estoque; sacola limpa somente após criação"
+  ],
+  "limites": [
+    "Conferência de interface demonstrativa; sem teste de Auth, banco/RLS, SMS ou Mac/Safari físico.",
+    "Nenhuma chamada online ou mensagem enviada."
+  ],
+  "resultado": "aprovado na interface",
+  "excecoesJavascript": 0,
+  "chamadasOnline": 0,
+  "fontes": [
+    {
+      "arquivo": "js/paginas/fechamento.js",
+      "sha256": "22325cdedd5ab20ff87c1556df105be1daf424a4be1734ecda7b2b8711245e5a"
+    },
+    {
+      "arquivo": "js/componentes/avisos.js",
+      "sha256": "6a0c045aacadfde8dc7ce2993656166051f6b97b20d41ef531236a8d5c4b298d"
+    },
+    {
+      "arquivo": "index.html",
+      "sha256": "c1d608d12a5adeb9c43a517efc6ab5ecf8055730dddb404acb516ca8c0b66a71"
+    }
+  ],
+  "zip": {
+    "arquivo": "previa/Lua-Kids-previa.zip",
+    "sha256": "188c069e17d7a5546e0f0b2c48201dc173e94debe93609cf33a222e6bfd8ba9e",
+    "extraidoEConferido": true
+  },
+  "verificacoesFinais": {
+    "modulos": 50,
+    "saidaModulos": 0,
+    "saidaInterface": 0,
+    "gitDiffCheck": 0,
+    "fontesConferidas": true,
+    "revisaoVisual": ".cache/endereco-opcao-390.png"
+  }
+}

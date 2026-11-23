@@ -4,6 +4,20 @@ Projeto autorizado: `emzmtlpibcripzhzgrgx`. Não usar este procedimento em produ
 
 ## Estado e objetivo
 
+### Entregas e rastreamento preparados em 23/11/2026
+
+O usuário esclareceu que “colocar online” significa guardar pedidos/rastreamento no Supabase, e não publicar o site. A estrutura anterior de pedidos já existia. Acrescentadas somente `20261123000000`, `20261123000100` e `20261123000200`, com hashes iguais aos testes locais. Total: **15 migrações online / 20 locais**; as cinco versões de Realtime/coleta permanecem pendentes. Não houve publicação do frontend, ativação de Auth, alteração de origens/Edge, CAPTCHA/SMS ou importação de registros do Docker.
+
+`entregas_pedidos` guarda transporte efetivo, responsável, código/link e orientações separadamente da preferência/endereço histórico. Cliente lê somente sua entrega; administrador ativo pode consultar e salvar pela RPC `salvar_entrega_pedido`. A escrita direta é negada inclusive ao administrador. Sessão durável obrigatória, campos/HTTPS validados no banco, versão esperada evita sobrescrever edições e repetição recupera a gravação sem duplicar a trilha privada `privado.alteracoes_entregas_pedidos`. Salvar envio não confirma pagamento, não muda status/frete/endereço nem movimenta estoque. Dados podem ser preparados/corrigidos pelo administrador em qualquer status; a mensagem continua obedecendo ao status registrado, sem anunciar despacho antes do envio.
+
+`npm.cmd run testar:entregas-local` aprovado: 66 chamadas diretas, 17 indicadores de auditoria e dois navegadores com A/B/C. Isolamento, identidade forjada, escrita direta, URLs/campos inválidos, idempotência, edição concorrente, revogação administrativa/sessão, falhas antes/depois de gravar, recarga, outro navegador, conta trocada durante resposta e 390/1440px. Fixtures removidas e dados anteriores preservados. Primeira rodada encontrou HTTP 500 no conflito de versão; uma nova migração passou a sinalizar HTTP 409, preservando os SQL já aplicados. [Evidência local](evidencias/20261123_entregas_locais.json).
+
+`ferramentas/entregas-online.cjs` prepara pasta mínima com as doze versões anteriores e as três de entregas, sem seeds/roles/Auth/OTPs/funções/jobs. Comandos `npm.cmd run entregas:online -- simular|migrar|conferir`. Aplicação concluída com 11 chamadas diretas: tabela/RPC recusam visitante e JWT inválido, trilha privada fora da API, pedidos/itens continuam negados, catálogo público conserva três modelos/seis fotos e telefone Auth permanece desativado. Auditoria aprovada; hashes de catálogo, fotos, buckets e objetos iguais antes/depois; contas/perfis/pedidos/entregas/trilhas vazios, nenhum administrador concedido. Simulação final sem pendências nesse conjunto. [Evidência online](evidencias/20261123_entregas_online.json).
+
+**O que continua pendente:** ligar e testar o login online com Verify/CAPTCHA/limites, criar acessos reais individualmente e conferir A/B/administrador autenticados no projeto hospedado. A interface oficial de entrega foi integrada/testada no Docker; a abertura estática e o ZIP continuam demonstrativos. O frontend não foi liberado para escritas anônimas. As proteções autenticadas locais não são evidência de produção ou do runtime hospedado. Para conferir agora: Table Editor → `entregas_pedidos`, vazia; a trilha administrativa permanece no schema privado.
+
+**Histórico e recuperação:** SQL são aditivos; nenhum pedido existente foi alterado ou preenchido. Os hashes/contagens preservam evidência dos dados anteriores, não substituem backup/restauração integral. Em falha, manter Auth online desativado e corrigir com nova migração; não resetar o banco nem apagar histórico/dados. As cinco versões mais antigas ainda pendentes exigirão plano explícito e simulação própria de inclusão; não executar `db push` genérico nem `--include-all` sem revisar o conjunto. Ferramentas anteriores recusam o novo histórico por projeto/versão, intencionalmente. As notas anteriores abaixo são históricas.
+
 ### Vitrine pública em 23/11/2026
 
 `index.html` e servidor padrão agora leem o catálogo online público sem Docker ou login. Três produtos/seis fotos reais, usando somente chave publicável. Pedidos, painel, reservas, endereços e anexos dessa apresentação são simulações neste navegador; nenhum registro fictício é enviado ao projeto. A chave `:catalogo-online` separa os dados da prévia dos exemplos antigos e do Docker. O erro de conexão não troca produtos reais por fictícios nem remove a sacola. O modo `--login-local` conserva o Docker; `--catalogo-demo` conserva a regressão demonstrativa anterior.
@@ -16,7 +30,7 @@ Não houve SQL, alteração de Auth/provedor, CAPTCHA, chaves, permissões ou Ed
 
 ### Controle das migrações em 20/11/2026
 
-Lista atualizada em **22/11/2026**, após a preparação autorizada dos comprovantes. O título anterior foi mantido para preservar os links existentes. O histórico foi consultado diretamente no destino; **12 versões estão aplicadas online, contra 17 no Docker**. As cinco seguintes continuam pendentes online.
+Lista atualizada em **23/11/2026**, após a preparação autorizada das entregas. O título anterior foi mantido para preservar os links existentes. O histórico foi consultado diretamente no destino; **15 versões estão aplicadas online, contra 20 no Docker**. As cinco versões de Realtime/coleta identificadas como pendentes abaixo continuam somente locais.
 
 | Versão | Alteração | Docker local | Online de desenvolvimento |
 | --- | --- | --- | --- |
@@ -37,6 +51,9 @@ Lista atualizada em **22/11/2026**, após a preparação autorizada dos comprova
 | `20261121000400` | Restrição das concessões de filas/Cron/Vault | Aplicada/testada | Pendente; exige proprietário das extensões |
 | `20261121000500` | Enfileiramento privado pelo operador | Aplicada/testada | Pendente; exige proprietário das extensões |
 | `20261121000600` | Direitos mínimos do trabalhador HTTP | Aplicada/testada | Pendente; conferir papel do trabalhador |
+| `20261123000000` | Entrega/rastreamento por pedido, RLS e trilha privada | Aplicada/testada | Aplicada; estrutura vazia, auditoria/recusa de visitante verificadas; A/B/admin pendentes |
+| `20261123000100` | Validação de porta HTTPS em links de rastreamento | Aplicada/testada | Aplicada; testes de conteúdo autenticados online pendentes |
+| `20261123000200` | Conflito de edição de entrega como HTTP 409 | Aplicada/testada | Aplicada; concorrência autenticada online pendente |
 
 Os SQL estão em `supabase/migrations/`, na ordem de versão; relatórios ficam em `supabase/evidencias/`. Migrações preparam estrutura/permissões, sem importar clientes ou pedidos fictícios. Os três produtos reais e suas seis fotos foram cadastrados online separadamente dos SQL, a partir de `catalogo/recebidos/`, conforme o resultado abaixo. Configuração Auth/Verify/CAPTCHA, remoção dos OTPs fixos e criação dos acessos reais exigem conferência própria. Não copiar `supabase/config.toml` local para a nuvem.
 

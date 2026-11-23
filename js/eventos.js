@@ -299,6 +299,7 @@
     },
     status: atualizarStatus,
     message: (botao) => whatsapp.mostrarMensagemWhatsApp(botao.dataset.id, botao.dataset.kind),
+    'message-restore': () => whatsapp.restaurarMensagem(),
     'message-close': () => selecionar('#message-dialog').close(),
     'comprovante-ver': botao => LuaKids.comprovantesConta.carregar(botao.dataset.id, botao.dataset.admin === 'sim'),
     'comprovante-recolher': () => LuaKids.comprovantesConta.recolher(),
@@ -370,6 +371,11 @@
    */
   function tratarEnvio(evento) {
     const formulario = evento.target;
+    if (formulario.id === 'formulario-entrega-pedido') {
+      evento.preventDefault();
+      LuaKids.entregaPedido.enviarFormulario(formulario);
+      return;
+    }
     if (['formulario-celular', 'formulario-codigo', 'formulario-perfil'].includes(formulario.id)) {
       evento.preventDefault();
       LuaKids.acesso.enviarFormulario(formulario);
@@ -403,6 +409,7 @@
    */
   function tratarDigitacao(evento) {
     const campo = evento.target;
+    if (campo.id === 'message-text') whatsapp.atualizarLink();
     const endereco = campo.closest('#formulario-endereco');
     if (endereco) endereco.dataset.sujo = 'true';
     if (campo.matches('input[data-filter]')) catalogo.atualizarFiltro(campo);

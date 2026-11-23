@@ -123,6 +123,7 @@
         ? '<p class="notice">Estoque já contabilizado.</p>' : order.reserved ? '<p class="notice">Estoque reservado.</p>' : ''}
       ${['aguardando','confirmado','preparando'].includes(order.status)
         ? `<button class="button danger" data-action="administracao-cancelar" data-id="${id}" ${desabilitado}>Cancelar pedido</button>` : ''}
+      <button class="button secondary" data-action="message" data-id="${id}" data-kind="shipping" ${desabilitado}>${montarIcone('chat')} Preparar aviso pelo WhatsApp</button>
       <button class="button secondary" data-action="administracao-recarregar">Atualizar pedido</button></div>
       <p class="small-print">O pagamento e o transporte são combinados pelo atendimento.</p>`;
   }
@@ -206,7 +207,7 @@
                 )
                 .join('')}</ol
             ></section
-          ><section class="panel-card"
+          >${LuaKids.entregaPedido.montar(order, admin)}<section class="panel-card"
             ><h2>Comprovante de despacho</h2>${montarComprovante(order)}${admin && !adminBanco
               ? `<hr class="form-divider"><label class="upload" for="dispatch-file">${montarIcone('upload')}Anexar foto do despacho<small>JPG, PNG ou WebP · até 1 MB · visível na área deste cliente</small></label><input id="dispatch-file" type="file" accept="image/jpeg,image/png,image/webp" data-order="${escaparHTML(order.id)}" aria-label="Foto do comprovante de despacho">${order.attachment ? `<button class="text-link" data-action="remove-attachment" data-id="${escaparHTML(order.id)}">Remover anexo</button>` : ''}`
               : ''}</section

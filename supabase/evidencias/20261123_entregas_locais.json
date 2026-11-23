@@ -1,0 +1,541 @@
+{
+  "data": "2026-11-23T19:42:11.489Z",
+  "ambiente": "Docker local",
+  "resultado": "aprovado",
+  "cenarios": [
+    "Visitante e clientes A/B não gravam envios, mesmo forjando o identificador administrativo.",
+    "Administrador grava; A/B leem apenas a própria entrega; repetição recupera a mesma versão e trilha.",
+    "Até administrador é impedido de escrever diretamente na tabela; autoria/histórico ficam privados.",
+    "Banco recusa URLs/tamanhos/tipos/campos indevidos sem gravação parcial e preserva Caruaru como entrega local.",
+    "Versão antiga não sobrescreve o envio; duas edições simultâneas geram um sucesso e um conflito.",
+    "Revogação administrativa bloqueia escrita e leitura com o mesmo JWT.",
+    "Interface: Visitante/cliente não têm formulário administrativo; cliente consulta o envio do próprio pedido.",
+    "Interface: Administrador salva pela RPC; recarga e outro navegador recuperam a mesma entrega; aviso segue o pedido oficial.",
+    "Interface: Falha antes da API não grava; resposta perdida após gravação é recuperada pela leitura do banco.",
+    "Interface: Formulário oficial preserva o layout em 390/1440px.",
+    "Interface: Operação em andamento desabilita o formulário; troca de conta descarta a resposta administrativa.",
+    "Sessão encerrada perde leitura e operação de entrega, mesmo com o JWT anterior.",
+    "Fixtures removidas, dados anteriores preservados e auditoria aprovada."
+  ],
+  "chamadasDiretas": [
+    {
+      "metodo": "POST",
+      "rota": "/auth/v1/verify",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/v1/verify",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/v1/verify",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "visitante",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "visitante",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "PATCH",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "visitante",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "DELETE",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "visitante",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "visitante",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "PATCH",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "DELETE",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "PATCH",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "DELETE",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "PATCH",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "DELETE",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "GET",
+      "rota": "/rest/v1/alteracoes_entregas_pedidos",
+      "perfil": "C",
+      "status": 404,
+      "codigo": "PGRST205"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 409,
+      "codigo": "PT409"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 409,
+      "codigo": "PT409"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/v1/logout",
+      "perfil": "C",
+      "status": 204,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "rota": "/rest/v1/entregas_pedidos",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/rest/v1/rpc/salvar_entrega_pedido",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/v1/logout",
+      "perfil": "A",
+      "status": 204,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/v1/logout",
+      "perfil": "B",
+      "status": 204,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/v1/logout",
+      "perfil": "C",
+      "status": 403,
+      "codigo": 403
+    }
+  ],
+  "auditoria": {
+    "conta_pode_consultar": true,
+    "conta_sem_escrita_direta": true,
+    "entrega_com_rls_forcado": true,
+    "entrega_unica_por_pedido": true,
+    "leitura_exige_sessao_ativa": true,
+    "migracao_unica": true,
+    "operacao_com_caminho_fixo": true,
+    "operador_api_sem_escrita_direta": true,
+    "schema_privado_fechado": true,
+    "sem_execute_publico": true,
+    "sessao_chama_operacao_validada": true,
+    "somente_politica_leitura": true,
+    "trilha_com_rls_forcado": true,
+    "trilha_privada": true,
+    "trilha_sem_operador_api": true,
+    "visitante_sem_acesso": true,
+    "visitante_sem_operacao": true
+  },
+  "interface": {
+    "cenarios": [
+      "Visitante/cliente não têm formulário administrativo; cliente consulta o envio do próprio pedido.",
+      "Administrador salva pela RPC; recarga e outro navegador recuperam a mesma entrega; aviso segue o pedido oficial.",
+      "Falha antes da API não grava; resposta perdida após gravação é recuperada pela leitura do banco.",
+      "Formulário oficial preserva o layout em 390/1440px.",
+      "Operação em andamento desabilita o formulário; troca de conta descarta a resposta administrativa."
+    ],
+    "excecoesJavascript": 0,
+    "navegadores": 2
+  },
+  "dadosAnterioresPreservados": true,
+  "sha256": {
+    "supabase/migrations/20261123000000_criar_entregas_pedidos.sql": "c6751b595d6b530126295270f95d83d87f17d0e39d5d19325912de0a21def64c",
+    "supabase/migrations/20261123000100_conferir_porta_rastreamento.sql": "d8dea5d60ae15a3aa291fefee3f844a5404db72863935e484ff56e2fe5cc8970",
+    "supabase/migrations/20261123000200_sinalizar_conflito_entrega.sql": "7d2e5d2f98466a470f56c610069f7bee48e1356a75465e25a5f42c8ba6ba4102",
+    "supabase/verificacoes/entregas_pedidos.sql": "da8a75c3c71adb95d96bc1aecf2e8c18801c4072daeb72510c9d1a475b8b47d0",
+    "js/servicos/autenticacao.js": "b11de4e280fc9c45e9ec5cd7c390c4cb8fa87cd19cdfb23b6cc08598dd87b551",
+    "js/servicos/administracao.js": "4cf15924f1af881c58e347be16d3877ed4fdb57bb5956792b6a96619d7b0c4ee",
+    "js/servicos/pedidos-dados.js": "538c21774c8edbf639b3ed2e505fe06453f77e85ce58e449c29e57d75034bee4",
+    "js/servicos/despachos.js": "a58880c902b27e4304c74d7c1fc75dee38fae20944f5547440ed107238e8e666",
+    "js/componentes/entrega-pedido.js": "6f58d1d03bfe20c5cd8a0fd05cb373192ed3fcaaa94f8a3a7d421a89fcad9500",
+    "js/componentes/mensagem-whatsapp.js": "10e4465b15f7850d093c8f408da2157824c651acd90d22f9bab38d9e28e9c941",
+    "js/paginas/pedidos.js": "2e63080fa78458251e645140a2ea57bbe3dd43845f3fc200464264179360756f",
+    "testes/verificar-entregas-locais.cjs": "9682eed4264046ded90d0fc243da9461e57f9fb7203704ad9af53362449aeac9",
+    "testes/apoio/entregas-interface.cjs": "75a3e68d7f96467178fc40e33ce7c382e184e9dd1376ab7dad4c0e70190cd233"
+  },
+  "rodadasAnteriores": [
+    {
+      "data": "2026-11-23T19:40:13.735Z",
+      "resultado": "interrompido",
+      "falha": "Expected values to be strictly equal:\n\n500 !== 409\n"
+    }
+  ],
+  "limites": [
+    "Sem teste autenticado online, SMS/CAPTCHA ou produção.",
+    "Interface usa contas fictícias apenas no Docker, sem copiar registros para o projeto online."
+  ]
+}
