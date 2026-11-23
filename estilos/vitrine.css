@@ -180,6 +180,12 @@
 .product-card:hover .product-photo img {
   transform: scale(1.025);
 }
+/* Preenche o cartão com a fotografia, sem faixas laterais nem zoom no hover. */
+.product-card .product-photo.foto-produto-real img {
+  object-fit: cover;
+  object-position: center top;
+  transform: none;
+}
 .product-tag {
   position: absolute;
   top: 13px;
@@ -209,6 +215,60 @@
 }
 .favorite-button.selected svg {
   fill: #f2d2dc;
+}
+/* Galeria no próprio cartão; controles visíveis também em telas de toque. */
+.seta-foto-card {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 44px;
+  min-width: 36px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--rose-dark);
+  box-shadow: none;
+}
+/* O círculo visível é pequeno; a área do botão continua maior para o toque. */
+.seta-foto-card::before {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffffd9;
+  pointer-events: none;
+}
+.seta-foto-card:hover {
+  background: transparent;
+}
+.seta-foto-card:hover::before {
+  background: #ffffff;
+}
+.seta-foto-card.anterior {
+  left: 0;
+}
+.seta-foto-card.proxima {
+  right: 0;
+}
+.seta-foto-card .icon {
+  position: relative;
+  width: 13px;
+  height: 13px;
+}
+.contador-fotos-card {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border-radius: 20px;
+  background: #ffffffed;
+  color: var(--ink);
+  font-size: 9px;
+  line-height: 1.4;
+  pointer-events: none;
 }
 .product-category {
   font-size: 9px;

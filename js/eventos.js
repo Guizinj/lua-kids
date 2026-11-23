@@ -63,8 +63,8 @@
   /**
    * Salva o favorito, atualiza os corações e conserva a posição de leitura da página.
    */
-  function alternarFavorito(id) {
-    const selecionado = favoritos.alternarFavorito(id);
+  async function alternarFavorito(id) {
+    const selecionado = await favoritos.alternarFavorito(id);
     estrutura.renderizarCabecalho();
     const posicao = window.scrollY;
     const posicaoCarrossel = selecionar('#lista-mais-vendidos')?.scrollLeft;
@@ -115,9 +115,16 @@
    */
   async function receberComprovante(campo) {
     const arquivo = campo.files?.[0];
+    if (campo.dataset.real === 'sim') LuaKids.comprovantesConta.fecharSeletor(campo);
     if (!arquivo) return;
     campo.disabled = true;
     try {
+      if (campo.dataset.real === 'sim') {
+        const conta = campo.dataset.contaUpload || LuaKids.autenticacao.obterConta().id;
+        const concluido = await LuaKids.comprovantesConta.alterar(campo.dataset.order, arquivo, conta, campo.dataset.comprovanteId);
+        if (concluido) mostrarAviso('Comprovante anexado ao pedido.');
+        return;
+      }
       await anexos.anexarComprovante(campo.dataset.order, arquivo);
       renderizarPagina(false);
       mostrarAviso('Comprovante anexado. Ele já aparece na demonstração da área do cliente.');
@@ -135,12 +142,16 @@
   function reiniciarDemonstracao() {
     LuaKids.dialogos.abrir({
       titulo: 'Reiniciar a demonstração?',
-      texto:
-        'Isso apaga os pedidos de teste, anexos, favoritos, endereços e sacola, restaurando os exemplos iniciais. O checklist da reunião será preservado.',
+      texto: LuaKids.catalogoDados.ativo
+        ? 'Isso apaga a sacola, os favoritos de visitante e os testes antigos deste navegador. Sua conta, endereço, favoritos, pedidos registrados, envios em conferência e checklist serão preservados.'
+        : LuaKids.autenticacao.ativa
+        ? 'Isso apaga os pedidos de teste, anexos, favoritos e sacola deste navegador, restaurando os exemplos iniciais. Sua conta, o endereço salvo e o checklist serão preservados.'
+        : 'Isso apaga os pedidos de teste, anexos, favoritos, endereços e sacola, restaurando os exemplos iniciais. O checklist da reunião será preservado.',
       confirmar: 'Reiniciar',
       perigo: true,
       acao: () => {
         armazenamento.reiniciarDemonstracao();
+        LuaKids.autenticacao.restaurarProjecao();
         estrutura.renderizarCabecalho();
         navegar('');
         mostrarAviso('Demonstração reiniciada.');
@@ -163,7 +174,77 @@
 
   /** Mapa entre as intenções do HTML e os serviços/telas responsáveis por executá-las. */
   const acoesDeClique = {
-    'conta-sair': sairDaContaDemo,
+    'administracao-cancelar': botao => {
+      const codigo = botao.dataset.id, conta = LuaKids.autenticacao.obterConta().id;
+      LuaKids.dialogos.abrir({ titulo: 'Cancelar este pedido?',
+        texto: 'O pedido será cancelado. Se houver grades reservadas, elas serão devolvidas ao estoque uma única vez.',
+        confirmar: 'Cancelar pedido', perigo: true,
+        acao: async () => {
+          try {
+            const resultado = await LuaKids.administracao.cancelar(codigo, conta);
+            mostrarAviso(resultado.devolveu_estoque ? 'Pedido cancelado. A reserva foi devolvida ao estoque.' : 'Pedido cancelado. Não havia reserva; o estoque foi mantido.');
+          } catch (erro) { mostrarAviso(erro.message, true); }
+        } });
+    },
+    'administracao-recarregar': () => LuaKids.administracao.carregar(),
+    'administracao-avancar': botao => {
+      const codigo = botao.dataset.id, status = botao.dataset.status, conta = LuaKids.autenticacao.obterConta().id;
+      const etapa = {
+        preparando: ['Marcar em preparação?', 'Confirme que o pedido entrou em preparação. A reserva existente será mantida.', 'Marcar em preparação', 'Pedido em preparação.'],
+        enviado: ['Marcar como enviado?', 'Confirme que o pedido já foi despachado. Depois desta etapa, o cancelamento pelo painel fica bloqueado.', 'Marcar como enviado', 'Pedido marcado como enviado.'],
+        entregue: ['Marcar como entregue?', 'Confirme que a entrega foi concluída antes de finalizar o acompanhamento.', 'Marcar como entregue', 'Pedido marcado como entregue.'],
+      }[status];
+      if (!etapa) throw new Error('Etapa de andamento inválida.');
+      LuaKids.dialogos.abrir({ titulo: etapa[0], texto: etapa[1], confirmar: etapa[2],
+        acao: async () => {
+          try { await LuaKids.administracao.avancar(codigo, conta, status); mostrarAviso(etapa[3]); }
+          catch (erro) { mostrarAviso(erro.message, true); }
+        } });
+    },
+    'administracao-confirmar': botao => {
+      const codigo = botao.dataset.id, conta = LuaKids.autenticacao.obterConta().id;
+      LuaKids.dialogos.abrir({ titulo: 'Confirmar este pedido?',
+        texto: 'As grades serão reservadas no estoque. Confira antes o combinado com o cliente. Esta ação não registra pagamento.',
+        confirmar: 'Confirmar e reservar',
+        acao: async () => {
+          try { await LuaKids.administracao.confirmar(codigo, conta); mostrarAviso('Pedido confirmado e estoque reservado no banco local.'); }
+          catch (erro) { mostrarAviso(erro.message, true); }
+        } });
+    },
+    'pedidos-recarregar': () => LuaKids.pedidosConta.carregar(),
+    'atualizacoes-recarregar': () => LuaKids.atualizacoesConta.retomar(),
+    'pedido-retomar': async () => {
+      const formulario = selecionar('#checkout-form');
+      if (formulario) fechamento.salvarRascunho(formulario);
+      const id = await LuaKids.pedidosConta.retomarEnvio();
+      if (formulario) formulario.dataset.enviado = 'true';
+      navegar('pedido/' + id + '?novo=1');
+      if (LuaKids.pedidosConta.obterSituacao().aviso) mostrarAviso(LuaKids.pedidosConta.obterSituacao().aviso, true);
+    },
+    'favoritos-recarregar': () => favoritos.carregar(),
+    'catalogo-recarregar': async () => {
+      if (LuaKids.catalogoDados.obterSituacao().carregando) return;
+      const carregamento = LuaKids.catalogoDados.carregar();
+      renderizarPagina(false);
+      if (await carregamento) armazenamento.atualizarCatalogo();
+      estrutura.renderizarCabecalho();
+      renderizarPagina(false);
+      if (selecionar('#cart-dialog').open) telaSacola.renderizarSacola();
+    },
+    'produto-foto': botao => LuaKids.produto.selecionarFoto(botao.dataset.id, Number(botao.dataset.indice)),
+    'card-foto': botao => LuaKids.cartaoProduto.trocarFoto(botao),
+    'conta-sair': async () => {
+      if (!LuaKids.autenticacao.ativa) return sairDaContaDemo();
+      try {
+        await LuaKids.autenticacao.sair();
+        LuaKids.dialogos.fecharTodos();
+        navegar('');
+        mostrarAviso('Você saiu da sua conta.');
+      } catch (erro) { mostrarAviso(erro.message, true); }
+    },
+    'acesso-reenviar': () => LuaKids.acesso.reenviar(),
+    'acesso-trocar': () => { LuaKids.autenticacao.trocarNumero(); renderizarPagina(false); },
+    'acesso-recuperar': () => LuaKids.autenticacao.atualizarSessao(),
     'mais-vendidos-rolar': (botao) =>
       LuaKids.maisVendidos.rolarMaisVendidos(Number(botao.dataset.step)),
     'menu-abrir': () => LuaKids.menu.abrirMenu(),
@@ -219,6 +300,18 @@
     status: atualizarStatus,
     message: (botao) => whatsapp.mostrarMensagemWhatsApp(botao.dataset.id, botao.dataset.kind),
     'message-close': () => selecionar('#message-dialog').close(),
+    'comprovante-ver': botao => LuaKids.comprovantesConta.carregar(botao.dataset.id, botao.dataset.admin === 'sim'),
+    'comprovante-recolher': () => LuaKids.comprovantesConta.recolher(),
+    'comprovante-remover': botao => {
+      const codigo = botao.dataset.id, conta = LuaKids.autenticacao.obterConta().id;
+      LuaKids.dialogos.abrir({ titulo: 'Remover comprovante?',
+        texto: 'O comprovante deixará de aparecer neste pedido. Status, estoque e pagamento serão preservados.',
+        confirmar: 'Remover anexo', perigo: true, acao: async () => {
+          try {
+            if (await LuaKids.comprovantesConta.alterar(codigo, null, conta)) mostrarAviso('Comprovante removido.');
+          } catch (erro) { mostrarAviso(erro.message, true); }
+        } });
+    },
     'remove-attachment': (botao) => {
       LuaKids.dialogos.abrir({
         titulo: 'Remover comprovante?',
@@ -239,6 +332,7 @@
    * Localiza o botão mesmo ao clicar num ícone interno; mantém a navegação normal dos links.
    */
   function tratarClique(evento) {
+    if (evento.target.matches('#dispatch-file[data-real="sim"]')) LuaKids.comprovantesConta.abrirSeletor(evento.target);
     const conta = selecionar('#conta-cabecalho');
     if (
       conta?.open &&
@@ -253,6 +347,7 @@
       const mesmoDestino = evento.target.closest('a[href^="#/"]');
       if (mesmoDestino && mesmoDestino.hash === location.hash && !linkMenu) {
         evento.preventDefault();
+        if (mesmoDestino.closest('.account-tabs')) return;
         renderizarPagina();
       }
       if (evento.target.closest('.skip-link')) {
@@ -263,7 +358,8 @@
     }
     if (botao.dataset.action !== 'close-on-navigate') evento.preventDefault();
     try {
-      acoesDeClique[botao.dataset.action]?.(botao);
+      const resultado = acoesDeClique[botao.dataset.action]?.(botao);
+      if (resultado?.catch) resultado.catch(erro => mostrarAviso(erro.message, true));
     } catch (erro) {
       mostrarAviso(erro.message, true);
     }
@@ -274,6 +370,11 @@
    */
   function tratarEnvio(evento) {
     const formulario = evento.target;
+    if (['formulario-celular', 'formulario-codigo', 'formulario-perfil'].includes(formulario.id)) {
+      evento.preventDefault();
+      LuaKids.acesso.enviarFormulario(formulario);
+      return;
+    }
     if (formulario.id === 'header-search' || formulario.id === 'menu-search') {
       evento.preventDefault();
       const busca = String(new FormData(formulario).get('q') || '').trim();
@@ -283,18 +384,13 @@
     }
     if (formulario.id === 'formulario-endereco') {
       evento.preventDefault();
-      if (!formulario.reportValidity()) return;
-      try {
-        LuaKids.contas.salvarEndereco(Object.fromEntries(new FormData(formulario)));
-        mostrarAviso('Endereço salvo para este perfil demonstrativo.');
-      } catch (erro) {
-        mostrarAviso(erro.message, true);
-      }
+      LuaKids.enderecoConta.enviarFormulario(formulario).catch(erro => mostrarAviso(erro.message, true));
     }
     if (formulario.id === 'checkout-form') {
       evento.preventDefault();
       try {
-        fechamento.enviarFormulario(formulario);
+        Promise.resolve(fechamento.enviarFormulario(formulario))
+          .catch(erro => mostrarAviso(erro.message, true));
       } catch (erro) {
         mostrarAviso(erro.message, true);
       }
@@ -307,6 +403,8 @@
    */
   function tratarDigitacao(evento) {
     const campo = evento.target;
+    const endereco = campo.closest('#formulario-endereco');
+    if (endereco) endereco.dataset.sujo = 'true';
     if (campo.matches('input[data-filter]')) catalogo.atualizarFiltro(campo);
     if (campo.id === 'admin-search') painel.atualizarTabelaPedidos();
     const formulario = campo.closest('#checkout-form');
@@ -321,12 +419,15 @@
    */
   function tratarMudanca(evento) {
     const campo = evento.target;
+    const endereco = campo.closest('#formulario-endereco');
+    if (endereco) endereco.dataset.sujo = 'true';
     try {
       if (campo.matches('select[data-filter], input[type=checkbox][data-filter]')) {
         catalogo.atualizarFiltro(campo);
       }
       if (campo.id === 'admin-status') painel.atualizarTabelaPedidos();
       if (campo.id === 'demo-profile') {
+        if (LuaKids.autenticacao.ativa) return;
         pedidos.selecionarCliente(campo.value);
         estrutura.renderizarCabecalho();
         renderizarPagina(false);
@@ -349,6 +450,9 @@
    */
   function registrarEventos() {
     document.addEventListener('click', tratarClique);
+    document.addEventListener('cancel', evento => {
+      if (evento.target.matches('#dispatch-file[data-real="sim"]')) LuaKids.comprovantesConta.fecharSeletor(evento.target);
+    }, true);
     document.addEventListener('submit', tratarEnvio);
     // toggle não propaga; a captura mantém o estado acessível do summary atualizado.
     document.addEventListener(
@@ -434,7 +538,14 @@
     matchMedia('(min-width: 761px)').addEventListener('change', (evento) => {
       if (evento.matches) selecionar('#painel-filtros').close();
     });
-    window.addEventListener('hashchange', () => {
+    window.addEventListener('hashchange', (evento) => {
+      const abas = ['#/pedidos', '#/favoritos'];
+      const alternandoAbas = abas.includes(new URL(evento.oldURL).hash.split('?')[0]) &&
+        abas.includes(location.hash.split('?')[0]);
+      const conteudo = selecionar('#conteudo');
+      const posicao = { x: window.scrollX, y: window.scrollY };
+      const focoNaAba = Boolean(document.activeElement?.closest('.account-tabs'));
+      conteudo.style.minHeight = '';
       const formularioAnterior = selecionar('#checkout-form');
       if (formularioAnterior && formularioAnterior.dataset.enviado !== 'true') {
         try {
@@ -444,10 +555,17 @@
         }
       }
       LuaKids.dialogos.fecharTodos();
-      renderizarPagina();
+      renderizarPagina(!alternandoAbas);
+      if (alternandoAbas) {
+        // Reserva somente o espaço necessário para a aba curta manter a rolagem.
+        const faltaAltura = Math.max(0, posicao.y + window.innerHeight - document.documentElement.scrollHeight);
+        if (faltaAltura) conteudo.style.minHeight = conteudo.offsetHeight + faltaAltura + 'px';
+        window.scrollTo(posicao.x, posicao.y);
+        if (focoNaAba) selecionar('.account-tabs [aria-current="page"]')?.focus({ preventScroll: true });
+      }
     });
     window.addEventListener('storage', (evento) => {
-      if (evento.key === configuracao.CHAVE_ARMAZENAMENTO && evento.newValue) {
+      if (evento.key === armazenamento.chaveArmazenamento && evento.newValue) {
         armazenamento.carregarEstado();
         estrutura.renderizarCabecalho();
         renderizarPagina(false);

@@ -7,7 +7,7 @@
   'use strict';
   const LuaKids = window.LuaKids;
   const { escaparHTML } = LuaKids.utilitarios;
-  const { produtos } = LuaKids.demonstracao;
+  const { listarProdutos } = LuaKids.utilitarios;
   const { montarIcone } = LuaKids.icones;
   const { montarCartaoProduto } = LuaKids.cartaoProduto;
 
@@ -16,6 +16,8 @@
    * retorna HTML; os eventos são registrados separadamente.
    */
   function montarInicio() {
+    const produtos = listarProdutos();
+    const categorias = LuaKids.catalogoDados.ativo ? ['Todos', ...new Set(produtos.map(p => p.category))] : ['Todos', 'Vestidos', 'Conjuntos', 'Bebê'];
     return /* HTML */ `<div class="container"
       ><div class="perks"
         ><div class="perk"
@@ -48,20 +50,20 @@
             ><p>Conheça as grades e encontre os próximos favoritos da sua loja.</p></div
           ><a class="text-link" href="#/catalogo">Ver tudo</a></div
         ><div class="category-tabs" aria-label="Categorias"
-          >${['Todos', 'Vestidos', 'Conjuntos', 'Bebê']
+          >${categorias
             .map(
               (category, i) =>
                 `<a class="chip ${i === 0 ? 'active' : ''}" href="#/catalogo${i ? '?categoria=' + encodeURIComponent(category) : ''}">${escaparHTML(category)}</a>`,
             )
             .join('')}</div
-        ><div class="product-grid">${produtos.map(montarCartaoProduto).join('')}</div></section
+        ><div class="product-grid">${produtos.length ? produtos.map(montarCartaoProduto).join('') : LuaKids.componentes.montarEstadoVazio('box', 'Catálogo em preparação', 'Os modelos publicados aparecerão aqui.')}</div></section
       >
       <section class="split-banner"
         ><div
           ><p class="eyebrow">Sua loja, cheia de possibilidades</p
           ><h2>Escolha as grades.<br />O encanto vem junto.</h2
           ><p
-            >Uma peça de cada tamanho, cores sortidas e um atendimento próximo para acompanhar a
+            >Uma unidade de cada tamanho, cores conforme o modelo e um atendimento próximo para acompanhar a
             sua compra.</p
           ><a class="text-link" href="#/como-comprar"
             >Entenda como comprar ${montarIcone('arrow')}</a

@@ -1,0 +1,53 @@
+{
+  "data": "2026-11-22T01:24:19.802Z",
+  "hashComercialPreservado": true,
+  "segredoReutilizado": true,
+  "pausaPreservada": true,
+  "auditoria": {
+    "agendamento_privado": true,
+    "cabecalhos_privados": true,
+    "coleta_serializada_e_reconfere_arquivo": true,
+    "configuracao_privada": true,
+    "correcoes_de_concessoes_registradas": true,
+    "cron_unico_sem_segredo": true,
+    "disparo_privado_do_operador": true,
+    "disparo_so_operador": true,
+    "funcoes_com_caminho_fixo_e_restritas": true,
+    "historico_privado": true,
+    "migracao_unica": true,
+    "respostas_http_privadas": true,
+    "segredo_fora_dos_clientes": true,
+    "segredo_somente_por_funcao": true,
+    "servidor_confere_resultado": true,
+    "servidor_inicia": true,
+    "servidor_sem_escrita_direta": true,
+    "tabelas_com_rls_forcado": true,
+    "trabalhador_http_operante": true
+  },
+  "ambiente": "Docker Lua Kids",
+  "resultado": "aprovado",
+  "codigoSaida": 0,
+  "comando": "limpeza:pausar-local; parada sem remover volumes; banco:iniciar; limpeza:configurar-local; disparo pelo banco e conferência",
+  "retomada": {
+    "http": 200,
+    "situacao": "concluida",
+    "cronAtivo": true,
+    "configuracaoAtiva": true
+  },
+  "arquivosAtuaisConferidosPorHash": 1,
+  "fixturesRestantes": {
+    "jobs_temporarios": 0,
+    "pedidos": 0,
+    "produtos": 0
+  },
+  "sha256": {
+    "ferramentas/iniciar-stack-local.cjs": "57d285abf44306af11bf8802c8a5283353814838e9f5dc05a96f1e1d7b1709b9",
+    "ferramentas/configurar-limpeza-local.cjs": "a9509268294d39555255c21ad4df66548ca65dccec5d191ab9c0407d091cda00",
+    "ferramentas/conferir-limpeza-local.cjs": "60cce0edac1783d84e48ebf3cb6fdb036ddbd1928fed16ca277bf5f52dc78f6d",
+    "ferramentas/preparar-extensoes-coleta-local.cjs": "525b0fa1923939c8a9d1369463a765bf9267980df9a003e3cef0a5835d28f77a"
+  },
+  "limites": [
+    "Somente Docker; sem aplicação online.",
+    "Retomada de pilha existente e pausa testadas; instalação do zero, carga/custos e indisponibilidade prolongada não verificados."
+  ]
+}

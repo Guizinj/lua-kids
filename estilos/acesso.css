@@ -1,0 +1,8 @@
+/* Apenas os novos formulários; preserva a identidade e as telas existentes. */
+.painel-acesso { max-width: 540px; margin: 0 auto; }
+.painel-acesso > .notice { margin-bottom: 24px; }
+.acesso-formulario { display: grid; gap: 18px; }
+.acesso-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 18px; }
+#acesso-mensagem:not(:empty) { margin-bottom: 18px; }
+.comprador-confirmado { display: grid; gap: 12px; }
+.comprador-confirmado p { margin: 0; overflow-wrap: anywhere; }

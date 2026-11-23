@@ -3,10 +3,39 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 // A raiz é a pasta deste arquivo; o servidor só escuta a própria máquina.
 const root = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 5173);
+const loginLocal = process.argv.includes('--login-local');
+const catalogoDemo = process.argv.includes('--catalogo-demo');
+let configuracaoLogin;
+if (loginLocal) {
+  try {
+    // A saída contém segredos: extrair só URL/chave pública, sem gravar ou imprimir.
+    const resultado = JSON.parse(execFileSync(process.execPath, [
+      path.join(root, 'node_modules/supabase/dist/supabase.js'),
+      'status', '--output-format', 'json',
+    ], {
+      cwd: root, encoding: 'utf8', windowsHide: true, timeout: 20000,
+      env: { ...process.env, SUPABASE_TELEMETRY_DISABLED: '1', DO_NOT_TRACK: '1' },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }));
+    const estado = resultado.env || resultado.data?.env || resultado.result?.env || resultado;
+    if (new URL(estado.API_URL).origin !== 'http://127.0.0.1:54321' ||
+        !estado.PUBLISHABLE_KEY?.startsWith('sb_publishable_')) throw new Error();
+    configuracaoLogin = {
+      habilitada: true, ambiente: 'local', url: estado.API_URL,
+      chavePublicavel: estado.PUBLISHABLE_KEY,
+      // O modo de regressão conserva o catálogo fictício, sem alterar o padrão da loja local.
+      catalogoLocal: !catalogoDemo,
+    };
+  } catch {
+    console.error('Supabase local indisponível. Inicie com npm.cmd run banco:iniciar antes de abrir o login local.');
+    process.exit(1);
+  }
+}
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -28,6 +57,14 @@ const server = http.createServer(async (request, response) => {
   try {
     // Normaliza o caminho e bloqueia pastas ocultas e saídas da pasta do projeto.
     const requested = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    if ((loginLocal || catalogoDemo) && requested === '/js/configuracao-autenticacao.js') {
+      const codigo = 'window.LuaKids.configuracaoAutenticacao = Object.freeze(' +
+        JSON.stringify(configuracaoLogin || { habilitada: false, catalogoDemonstrativo: true }) + ');';
+      response.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8',
+        'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+      response.end(request.method === 'HEAD' ? undefined : codigo);
+      return;
+    }
     if (
       requested.includes('\0') ||
       requested.split(/[\\/]/).some((part) => part.startsWith('.') && part !== '')
@@ -57,6 +94,6 @@ server.on('error', (error) => {
 });
 server.listen(port, '127.0.0.1', () =>
   console.log(
-    `Lua Kids: http://127.0.0.1:${port}\nEncerre com Ctrl+C. Esta prévia usa dados locais de demonstração.`,
+    `Lua Kids: http://127.0.0.1:${port}\nEncerre com Ctrl+C. ${loginLocal ? 'Login conectado somente ao Supabase local. Use números fictícios.' : catalogoDemo ? 'Esta prévia usa produtos e pedidos de demonstração.' : 'Catálogo público online; pedidos e painel demonstrativos. Sem Docker.'}`,
   ),
 );

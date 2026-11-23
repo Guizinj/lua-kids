@@ -10,10 +10,12 @@ window.LuaKids = {
     /**
      * Projeto de desenvolvimento. A chave publicável identifica o site, não o cliente.
      * As permissões reais dependerão da sessão e das regras no banco/API.
-     * Esta configuração sozinha não ativa login nem envia dados da demonstração.
+     * O catálogo publicado pode ser lido por visitantes. Login e escritas da conta
+     * continuam desativados na prévia; nenhum dado demonstrativo é enviado ao banco.
      */
     SUPABASE: Object.freeze({
       AMBIENTE: 'desenvolvimento',
+      CATALOGO_PUBLICO: true,
       URL: 'https://emzmtlpibcripzhzgrgx.supabase.co',
       CHAVE_PUBLICAVEL: 'sb_publishable_ZIA1uMfwbyLGJKAq9FjFKA_wgADkX8O',
     }),

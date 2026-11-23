@@ -6,17 +6,40 @@
 (() => {
   'use strict';
   const LuaKids = window.LuaKids;
-  const { CHAVE_ARMAZENAMENTO } = LuaKids.configuracao;
+  const chaveArmazenamento = LuaKids.configuracao.CHAVE_ARMAZENAMENTO +
+    (LuaKids.catalogoDados?.ativo ? ':catalogo-' + (LuaKids.catalogoDados.ambiente || 'local') : '');
   const { criarEstadoInicial } = LuaKids.demonstracao;
   const { encontrarProduto } = LuaKids.utilitarios;
 
   let estado;
   let armazenamentoDisponivel = true;
+  /** A prévia com catálogo real tem sacola/pedidos de teste próprios, sem importar exemplos. */
+  function criarEstadoDaPrevia() {
+    const inicial = criarEstadoInicial();
+    if (LuaKids.catalogoDados?.ativo)
+      Object.assign(inicial, { profile: {}, orders: [], stock: {}, sold: {} });
+    return reconciliarCatalogo(inicial);
+  }
+  function reconciliarCatalogo(copia) {
+    if (!LuaKids.catalogoDados?.ativo || !LuaKids.catalogoDados.obterSituacao().pronto) return copia;
+    // Na loja integrada o estoque já vem do banco; exemplos antigos não o reduzem.
+    copia.stock = Object.fromEntries(LuaKids.catalogoDados.listar().map(produto => {
+      const reservado = LuaKids.pedidosConta?.ativo ? 0 : copia.orders.filter(pedido => pedido.reserved).reduce((soma, pedido) =>
+        soma + pedido.items.filter(item => item.productId === produto.id)
+          .reduce((total, item) => total + item.quantity, 0), 0);
+      return [produto.id, Math.max(0, produto.stock - reservado)];
+    }));
+    return copia;
+  }
+  function atualizarCatalogo() { alterarEstado(reconciliarCatalogo); }
   /**
    * Migração aditiva: os dados globais antigos pertencem só ao perfil então ativo.
    * Não altera pedidos/anexos; accountRevision independe da versão legada do estado.
    */
   function prepararContas(salvo) {
+    // Referências de envios reais locais aguardando confirmação; não são pedidos importados.
+    if (!salvo.pedidosPendentesPorConta || typeof salvo.pedidosPendentesPorConta !== 'object' || Array.isArray(salvo.pedidosPendentesPorConta))
+      salvo.pedidosPendentesPorConta = {};
     const chave = salvo.profile.id || 'visitante';
     if (salvo.accountRevision !== 2) {
       salvo.favoritesByCustomer = { [chave]: [...salvo.favorites] };
@@ -51,11 +74,11 @@
    * avisa.
    */
   function carregarEstado() {
-    const inicial = criarEstadoInicial();
+    const inicial = criarEstadoDaPrevia();
     estado = null;
     armazenamentoDisponivel = true;
     try {
-      const salvo = JSON.parse(localStorage.getItem(CHAVE_ARMAZENAMENTO) || 'null');
+      const salvo = JSON.parse(localStorage.getItem(chaveArmazenamento) || 'null');
       if (
         salvo &&
         salvo.version === 1 &&
@@ -68,14 +91,15 @@
         estado = { ...inicial, ...salvo };
         for (const id of Object.keys(estado.cart))
           if (
-            !encontrarProduto(id) ||
+            (!LuaKids.catalogoDados?.ativo && !encontrarProduto(id)) ||
             !Number.isInteger(estado.cart[id]) ||
             estado.cart[id] < 1
           )
             delete estado.cart[id];
       } else estado = inicial;
       prepararContas(estado);
-      localStorage.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify(estado));
+      reconciliarCatalogo(estado);
+      localStorage.setItem(chaveArmazenamento, JSON.stringify(estado));
     } catch {
       // Se apenas a gravação falhou (por exemplo, limite ao migrar), conserva os
       // registros já recuperados em memória em vez de substituí-los por exemplos.
@@ -97,6 +121,24 @@
     return estado;
   }
   /**
+   * Antes de uma atualização assíncrona de conta, lê gravações recentes de outra aba.
+   * Não grava, não troca por exemplos em caso de falha e não simula transação real.
+   */
+  function sincronizarEstadoPersistido() {
+    if (!armazenamentoDisponivel) return;
+    try {
+      const salvo = JSON.parse(localStorage.getItem(chaveArmazenamento) || 'null');
+      if (salvo?.version === 1 && Array.isArray(salvo.orders) && salvo.cart &&
+          salvo.stock && salvo.profile && Array.isArray(salvo.favorites)) {
+        const recente = prepararContas({ ...estado, ...salvo });
+        for (const id of Object.keys(recente.cart))
+          if ((!LuaKids.catalogoDados?.ativo && !encontrarProduto(id)) || !Number.isInteger(recente.cart[id]) || recente.cart[id] < 1)
+            delete recente.cart[id];
+        estado = reconciliarCatalogo(recente);
+      }
+    } catch { /* Mantém a cópia atual se a leitura não estiver disponível. */ }
+  }
+  /**
    * Altera uma cópia e salva antes de substituir o estado em memória. Se a função ou gravação
    * falhar,
    * descarta a cópia. Isso evita movimentos parciais nesta sessão; não resolve concorrência
@@ -108,7 +150,7 @@
     alterar(copia);
     if (armazenamentoDisponivel) {
       try {
-        localStorage.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify(copia));
+        localStorage.setItem(chaveArmazenamento, JSON.stringify(copia));
       } catch {
         throw new Error(
           'Não foi possível salvar. O armazenamento pode estar cheio. Tente um anexo menor ou reinicie os dados de demonstração.',
@@ -123,10 +165,13 @@
    */
   function reiniciarDemonstracao() {
     alterarEstado((copia) => {
+      const pendentes = copia.pedidosPendentesPorConta;
       for (const chave of Object.keys(copia)) delete copia[chave];
-      Object.assign(copia, prepararContas(criarEstadoInicial()));
+      Object.assign(copia, prepararContas(criarEstadoDaPrevia()));
+      copia.pedidosPendentesPorConta = pendentes;
     });
   }
 
-  LuaKids.armazenamento = { carregarEstado, obterEstado, alterarEstado, reiniciarDemonstracao };
+  LuaKids.armazenamento = { carregarEstado, obterEstado, alterarEstado, reiniciarDemonstracao,
+    sincronizarEstadoPersistido, atualizarCatalogo, chaveArmazenamento };
 })();

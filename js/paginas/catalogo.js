@@ -7,7 +7,7 @@
   'use strict';
   const LuaKids = window.LuaKids;
   const { selecionar, escaparHTML, normalizarTexto } = LuaKids.utilitarios;
-  const { produtos } = LuaKids.demonstracao;
+  const { listarProdutos } = LuaKids.utilitarios;
   const { lerRota } = LuaKids.navegacao;
   const { montarCaminho, montarEstadoVazio } = LuaKids.componentes;
   const { montarCartaoProduto } = LuaKids.cartaoProduto;
@@ -47,6 +47,7 @@
    * depois por atualizarResultadosCatalogo, preservando o foco no campo de busca.
    */
   function montarCatalogo() {
+    const produtos = listarProdutos();
     const { params } = lerRota();
     const categoria = params.get('categoria') || '';
     return /* HTML */ `<div class="container"
@@ -56,8 +57,8 @@
             categoria ? [['Catálogo', '#/catalogo'], [categoria]] : [['Catálogo']],
           )}</div
         ><p
-          >Escolha seus modelos em grades completas. O valor apresentado é sempre por grade; as
-          cores são sortidas.</p
+          >Escolha seus modelos em grades completas. O valor apresentado é sempre por grade.
+          Confira as cores indicadas em cada modelo.</p
         ></div
       ><div class="catalog-layout"
         ><aside class="filters" aria-label="Filtros do catálogo"
@@ -75,13 +76,13 @@
             ${montarFiltro(
               'categoria',
               'Categoria',
-              [['', 'Todas'], ...['Vestidos', 'Conjuntos', 'Bebê'].map((x) => [x, x])],
+              [['', 'Todas'], ...[...new Set(produtos.map(p => p.category))].map(x => [x, x])],
               params.get('categoria') || '',
             )}
             ${montarFiltro(
               'tecido',
               'Tipo de tecido',
-              [['', 'Todos'], ...['Tricoline', 'Algodão', 'Musseline'].map((x) => [x, x])],
+              [['', 'Todos'], ...[...new Set(produtos.map(p => p.fabric))].map(x => [x, x])],
               params.get('tecido') || '',
             )}
             ${montarFiltro(
@@ -100,9 +101,7 @@
               'Peças por grade',
               [
                 ['', 'Todas'],
-                ['3', '3 peças'],
-                ['4', '4 peças'],
-                ['5', '5 peças'],
+                ...[...new Set(produtos.map(p => p.sizes.length))].sort((a,b) => a-b).map(n => [String(n), `${n} ${LuaKids.catalogoDados.ativo ? 'unidades' : 'peças'}`]),
               ],
               params.get('pecas') || '',
             )}
@@ -123,7 +122,7 @@
                 ><option value="nome">Nome A–Z</option></select
               ></label
             ><p class="filter-note"
-              >As cores são enviadas de forma sortida. Não há escolha de cor individual.</p
+              >Confira se o modelo tem cor única ou cores sortidas. Não há escolha de cor individual.</p
             ></div
           ></aside
         ><section id="resultados-catalogo" tabindex="-1" aria-labelledby="titulo-catalogo"
@@ -163,9 +162,9 @@
     );
     document.title = `${categoria || 'Catálogo'} · Lua Kids`;
     const q = normalizarTexto(params.get('q'));
-    let filtered = produtos.filter(
+    let filtered = listarProdutos().filter(
       (p) =>
-        (!q || normalizarTexto(`${p.name} ${p.category} ${p.fabric}`).includes(q)) &&
+        (!q || normalizarTexto(`${p.name} ${p.category} ${p.fabric} ${p.theme || ''}`).includes(q)) &&
         (!params.get('categoria') || p.category === params.get('categoria')) &&
         (!params.get('tecido') || p.fabric === params.get('tecido')) &&
         (!params.get('pecas') || p.sizes.length === Number(params.get('pecas'))) &&

@@ -1,0 +1,904 @@
+{
+  "data": "2026-11-20T17:30:24.633Z",
+  "ambiente": "Docker local",
+  "resultado": "aprovado",
+  "comando": "node testes/verificar-pedidos-locais.cjs",
+  "migracao": "20261120000000",
+  "sha256Migracao": "6f807e64695dd9c3838572b6e244b95e48399846bd8dacdf8f1882cbeee63282",
+  "cenarios": [
+    "Visitante sem leitura/escrita nas duas tabelas e sem execução da operação de registro.",
+    "Pedido/itens criados juntos; nome/celular do servidor, R$250/10 unidades, aguardando sem reservar estoque.",
+    "Seis repetições concorrentes recuperam o mesmo pedido; mesma referência com conteúdo diferente é recusada.",
+    "Conjunto conta uma unidade por tamanho: 12/R$360; sacola mista 11/R$305; frete externo fica desconhecido, sem somar zero.",
+    "A/B não consultam pedido/código/itens alheios, não forjam dono e não escrevem preço/status/reserva diretamente.",
+    "32 pedidos inválidos/forjados recusados sem cabeçalho ou itens parciais; duas roupas do conjunto não completam o mínimo.",
+    "Metadados administrativos em JWT renovado não concedem acesso; assinatura adulterada é recusada.",
+    "Preço, composição, foto, nome/contato e destino históricos não dependem de editar/excluir o catálogo ou editar a conta.",
+    "Interface: login preserva sacola e o histórico do banco não importa pedidos antigos do navegador.",
+    "Interface: falha antes da API mantém campos/sacola; repetição registra uma vez, limpa só após confirmar e mantém exemplos separados.",
+    "Interface: mensagem de WhatsApp usa o pedido do banco, identifica teste e depende de abertura/envio manual.",
+    "Interface: resposta perdida após commit conserva referência na recarga; conferir recupera o mesmo pedido e preserva sacola/endereço alterados.",
+    "Interface: outro navegador sem armazenamento da loja recupera os pedidos da mesma conta.",
+    "Interface: erro de histórico não usa exemplos; troca A/B descarta consulta antiga e link de A não revela o pedido para B.",
+    "Interface: troca de conta durante registro não aplica resposta nem limpa sacola de B; A recupera o registro sem duplicar.",
+    "Interface: erro de armazenamento após commit mantém pedido confirmado/sacola e permite recuperar sem duplicar; HTML no endereço é texto.",
+    "Interface: painel demo não opera pedido do banco; reinício preserva pedidos e saída oculta dados; 390/1440px sem transbordamento.",
+    "Fixtures/pedidos deste teste removidos; catálogo, fotos, contas, endereços, favoritos e pedidos anteriores preservados.",
+    "Auditorias 17/15/14/13/13 aprovadas; versão da migração única."
+  ],
+  "chamadasDiretas": [
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 401,
+      "codigo": "42501",
+      "perfil": "visitante"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "POST",
+      "status": 401,
+      "codigo": "42501",
+      "perfil": "visitante"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "PATCH",
+      "status": 401,
+      "codigo": "42501",
+      "perfil": "visitante"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "DELETE",
+      "status": 401,
+      "codigo": "42501",
+      "perfil": "visitante"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "GET",
+      "status": 401,
+      "codigo": "42501",
+      "perfil": "visitante"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "POST",
+      "status": 401,
+      "codigo": "42501",
+      "perfil": "visitante"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "PATCH",
+      "status": 401,
+      "codigo": "42501",
+      "perfil": "visitante"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "DELETE",
+      "status": 401,
+      "codigo": "42501",
+      "perfil": "visitante"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 401,
+      "codigo": "42501",
+      "perfil": "visitante"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 200,
+      "codigo": null,
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "PATCH",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "DELETE",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "PATCH",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "DELETE",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "PATCH",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "DELETE",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "PATCH",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "DELETE",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "23514",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "23514",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "23514",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "23514",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "23514",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 400,
+      "codigo": "22023",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 404,
+      "codigo": "PGRST202",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "PATCH",
+      "status": 403,
+      "codigo": "42501",
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 401,
+      "codigo": "PGRST301",
+      "perfil": "JWT adulterado"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "B"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null,
+      "perfil": "A"
+    }
+  ],
+  "auditorias": {
+    "pedidos_clientes": {
+      "cliente_pode_chamar_operacao": true,
+      "cliente_pode_consultar": true,
+      "cliente_sem_escrita_direta": true,
+      "colunas_sem_escrita_direta": true,
+      "historico_independente_do_catalogo": true,
+      "migracao_registrada_uma_vez": true,
+      "modelo_unico_por_pedido": true,
+      "operacao_privilegiada_com_caminho_fixo": true,
+      "publico_sem_concessoes": true,
+      "publico_sem_operacao": true,
+      "repeticao_unica_por_cliente": true,
+      "rls_forcado_nas_duas_tabelas": true,
+      "sequencia_nao_exposta": true,
+      "somente_duas_politicas_leitura": true,
+      "totais_dos_itens_gerados": true,
+      "visitante_sem_concessoes": true,
+      "visitante_sem_operacao": true
+    },
+    "favoritos_clientes": {
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_pode_inserir_produto": true,
+      "cliente_pode_remover": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "colunas_sem_atualizacao": true,
+      "data_gerada_no_banco": true,
+      "favorito_unico_por_conta": true,
+      "publico_sem_concessoes": true,
+      "referencias_com_exclusao_em_cascata": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    },
+    "catalogo": {
+      "bucket_fotos_publico_com_limites": true,
+      "clientes_sem_escrita_fotos": true,
+      "clientes_sem_escrita_produtos": true,
+      "fotos_rls_forcado": true,
+      "leitura_catalogo_concedida": true,
+      "leitura_fotos_concedida": true,
+      "migracao_catalogo_unica": true,
+      "preco_e_pecas_gerados": true,
+      "produtos_rls_forcado": true,
+      "sem_produtos_demonstrativos": true,
+      "somente_politica_leitura_fotos": true,
+      "somente_politica_leitura_produtos": true,
+      "storage_sem_politicas_para_clientes": true,
+      "validacao_interna_sem_acesso_cliente": true
+    },
+    "perfis_clientes": {
+      "cliente_pode_atualizar_nome": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_id": true,
+      "cliente_pode_inserir_nome": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "visitante_sem_concessoes": true
+    },
+    "enderecos_clientes": {
+      "campos_endereco_editaveis": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    }
+  },
+  "interface": {
+    "resultado": "aprovado",
+    "verificacoes": [
+      "login preserva sacola e o histórico do banco não importa pedidos antigos do navegador.",
+      "falha antes da API mantém campos/sacola; repetição registra uma vez, limpa só após confirmar e mantém exemplos separados.",
+      "mensagem de WhatsApp usa o pedido do banco, identifica teste e depende de abertura/envio manual.",
+      "resposta perdida após commit conserva referência na recarga; conferir recupera o mesmo pedido e preserva sacola/endereço alterados.",
+      "outro navegador sem armazenamento da loja recupera os pedidos da mesma conta.",
+      "erro de histórico não usa exemplos; troca A/B descarta consulta antiga e link de A não revela o pedido para B.",
+      "troca de conta durante registro não aplica resposta nem limpa sacola de B; A recupera o registro sem duplicar.",
+      "erro de armazenamento após commit mantém pedido confirmado/sacola e permite recuperar sem duplicar; HTML no endereço é texto.",
+      "painel demo não opera pedido do banco; reinício preserva pedidos e saída oculta dados; 390/1440px sem transbordamento."
+    ],
+    "capturas": [
+      ".cache/pedidos-banco-pedidos-390.png",
+      ".cache/pedidos-banco-pedidos-1440.png",
+      ".cache/pedidos-banco-pedido-390.png",
+      ".cache/pedidos-banco-pedido-1440.png"
+    ],
+    "excecoesJavascript": 0,
+    "chamadasOnline": 0,
+    "nota": "Sessões de OTP local reutilizadas só em memória; falhas/atrasos simulados não substituem a API/RLS."
+  },
+  "dadosAnterioresPreservados": true,
+  "sessoesDeTesteEncerradas": true,
+  "saidas": [
+    {
+      "status": 403,
+      "codigo": "session_not_found"
+    },
+    {
+      "status": 204,
+      "codigo": null
+    }
+  ],
+  "limites": [
+    "Sem aplicação online, SMS real, CAPTCHA, confirmação administrativa, reserva ou pagamento.",
+    "A disponibilidade é conferida na criação; pedidos aguardando não disputam/reservam estoque.",
+    "Somente a criação e leitura foram liberadas; status/anexos/administração seguem em etapas próprias."
+  ],
+  "regressoes": [
+    {
+      "comando": "node testes/verificar-modulos.cjs",
+      "saida": 0,
+      "resultado": "43 módulos, recursos e regras/compatibilidade demonstrativas aprovados"
+    },
+    {
+      "comando": "node testes/verificar-navegacao.cjs",
+      "saida": 0,
+      "registro": ".cache/navegacao-pedidos.log"
+    },
+    {
+      "comando": "node testes/verificar-catalogo-interface.cjs",
+      "saida": 0,
+      "registro": ".cache/catalogo-pedidos.log",
+      "pedidoDesteTesteRemovido": true
+    },
+    {
+      "comando": "git -c core.safecrlf=false diff --check",
+      "saida": 0
+    }
+  ],
+  "revisaoVisual": {
+    "data": "2026-11-20T17:35:49.141Z",
+    "larguras": [
+      390,
+      1440
+    ],
+    "telas": [
+      "Meus pedidos",
+      "Detalhe do pedido"
+    ],
+    "resultado": "Capturas inspecionadas: composição/totais/endereço legíveis, fotos reais e estrutura visual preservada; sem transbordamento horizontal no teste.",
+    "limite": "Emulação Chromium; não substitui conferência em celular físico. Capturas incluem aviso transitório do teste de armazenamento."
+  },
+  "sha256Fontes": {
+    "js/servicos/pedidos-dados.js": "1d110cf3bd7e0f63478a38b35922c91c80a7bfe73a3af22b1511355c513b2959",
+    "js/servicos/pedidos-conta.js": "4e9d11198fbdfe13ac95d4bb82e060187b2151517e835eb3d80a29381b9d3b0a",
+    "supabase/verificacoes/pedidos_clientes.sql": "878e26f2c881ec9a9f0120281d86c48d3058961b9d6444c9704a4b86c2bee54d",
+    "testes/verificar-pedidos-locais.cjs": "af9724a27824f7dbf2e573b62100f2f06c14d09988d252234617b25b7ba8f793",
+    "testes/apoio/pedidos-interface.cjs": "1672968be0bca72fffb50dfffc2ecae705d63a7502af679a0cb51bdd0b58cbe3"
+  }
+}

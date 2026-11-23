@@ -1,0 +1,466 @@
+{
+  "data": "2026-11-21T21:45:59.998Z",
+  "ambiente": "Docker Lua Kids",
+  "resultado": "aprovado",
+  "codigoSaida": 0,
+  "comando": "npm.cmd run testar:limpeza-local",
+  "cenarios": [
+    "19 indicadores de RLS, Vault/filas privados, funções restritas, confirmação e agendamento aprovados.",
+    "API direta recusa visitante/A/B/C, segredo errado e origem de navegador; clientes não consultam configuração/Vault nem disparam/confirmam coleta. Sem execução criada pelas recusas.",
+    "Coleta real remove arquivos sem uso e intenção expirada, fecha a intenção e impede publicação tardia; conserva comprovante atual e upload válido.",
+    "Arquivo que chegou após remoção já confirmada foi reencontrado e removido pela próxima rodada.",
+    "Seis chamadas simultâneas respeitam execução em andamento e não iniciam coletas sobrepostas.",
+    "Crash simulado após exclusão física/antes da confirmação: prazo vencido libera próxima rodada, confirma ausência e recusa conclusão antiga. Tempo acelerado por fixtures.",
+    "Storage realmente pausado no Docker causa falha registrada sem confirmação falsa; após retomada, a próxima coleta conclui com segurança.",
+    "Conclusão válida concorrente com a coleta mantém arquivo e referência ativos.",
+    "55 sobras fictícias drenadas em lotes de 50 e 5, sem alterar as cotas de envio. Ausência de objeto é confirmada idempotentemente.",
+    "Arquivo sem trilha não é escolhido por adivinhação; fica para revisão do operador.",
+    "Cron real → pg_net → função protegida → Storage: arquivo removido sem ação da loja. Job temporário de um segundo removido; configuração normal de 15 minutos preservada.",
+    "Comprovante atual íntegro e acessível a A; B continua sem acesso. Metadados atuais, pedidos e estoque preservados.",
+    "Fixtures e arquivos removidos; registros comerciais e objetos anteriores preservados. Histórico técnico da coleta retido."
+  ],
+  "chamadas": [
+    {
+      "rota": "/auth/v1/verify",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200
+    },
+    {
+      "rota": "/auth/v1/verify",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200
+    },
+    {
+      "rota": "/auth/v1/verify",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 401
+    },
+    {
+      "rota": "/rest/v1/rpc/iniciar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 401
+    },
+    {
+      "rota": "/rest/v1/rpc/finalizar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 401
+    },
+    {
+      "rota": "/rest/v1/configuracao_coleta_comprovantes",
+      "metodo": "GET",
+      "perfil": "visitante",
+      "status": 406
+    },
+    {
+      "rota": "/rest/v1/decrypted_secrets",
+      "metodo": "GET",
+      "perfil": "visitante",
+      "status": 406
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 401
+    },
+    {
+      "rota": "/rest/v1/rpc/iniciar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/rpc/finalizar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/configuracao_coleta_comprovantes",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 406
+    },
+    {
+      "rota": "/rest/v1/decrypted_secrets",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 406
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 401
+    },
+    {
+      "rota": "/rest/v1/rpc/iniciar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/rpc/finalizar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/configuracao_coleta_comprovantes",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 406
+    },
+    {
+      "rota": "/rest/v1/decrypted_secrets",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 406
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 401
+    },
+    {
+      "rota": "/rest/v1/rpc/iniciar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/rpc/finalizar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/configuracao_coleta_comprovantes",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 406
+    },
+    {
+      "rota": "/rest/v1/decrypted_secrets",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 406
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "token_invalido",
+      "status": 401
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 401
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/operar_comprovante",
+      "metodo": "POST",
+      "perfil": "operador_local",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/operar_comprovante",
+      "metodo": "POST",
+      "perfil": "operador_local",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/operar_comprovante",
+      "metodo": "POST",
+      "perfil": "operador_local",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/iniciar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "operador_local",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 202
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 202
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 202
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 202
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 202
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 202
+    },
+    {
+      "rota": "/rest/v1/rpc/finalizar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "operador_local",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/iniciar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "operador_local",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/finalizar_coleta_comprovantes",
+      "metodo": "POST",
+      "perfil": "operador_local",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 503
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/operar_comprovante",
+      "metodo": "POST",
+      "perfil": "operador_local",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 200
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 200
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 200
+    },
+    {
+      "rota": "/functions/v1/limpeza-comprovantes",
+      "metodo": "POST",
+      "perfil": "manutencao",
+      "status": 200
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 404
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 204
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 204
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 204
+    }
+  ],
+  "auditorias": {
+    "coleta_comprovantes": {
+      "agendamento_privado": true,
+      "cabecalhos_privados": true,
+      "coleta_serializada_e_reconfere_arquivo": true,
+      "configuracao_privada": true,
+      "correcoes_de_concessoes_registradas": true,
+      "cron_unico_sem_segredo": true,
+      "disparo_privado_do_operador": true,
+      "disparo_so_operador": true,
+      "funcoes_com_caminho_fixo_e_restritas": true,
+      "historico_privado": true,
+      "migracao_unica": true,
+      "respostas_http_privadas": true,
+      "segredo_fora_dos_clientes": true,
+      "segredo_somente_por_funcao": true,
+      "servidor_confere_resultado": true,
+      "servidor_inicia": true,
+      "servidor_sem_escrita_direta": true,
+      "tabelas_com_rls_forcado": true,
+      "trabalhador_http_operante": true
+    },
+    "comprovantes_pedidos": {
+      "bucket_privado_e_limitado": true,
+      "cliente_admin_sem_operacao_privilegiada": true,
+      "cliente_consulta_sob_rls": true,
+      "cliente_sem_coleta": true,
+      "cliente_sem_escrita_direta": true,
+      "coleta_trava_envio": true,
+      "correcao_de_coleta_registrada": true,
+      "envio_pendente_unico": true,
+      "funcoes_com_caminho_fixo": true,
+      "metadados_com_rls_forcado": true,
+      "migracao_unica": true,
+      "servidor_usa_operacao_validada": true,
+      "sessao_duravel_conferida": true,
+      "somente_servidor_opera": true,
+      "trilha_com_rls_forcado": true,
+      "trilha_privada": true,
+      "trilha_somente_por_funcao": true,
+      "visitante_sem_metadados": true,
+      "visitante_sem_operacao": true
+    }
+  },
+  "periodico": {
+    "cronReal": true,
+    "intervaloDoTeste": "1 second",
+    "intervaloConfigurado": "*/15 * * * *",
+    "http": 200
+  },
+  "dadosAnterioresPreservados": true,
+  "armazenamentoRetomado": true,
+  "agendamentoOriginalRestaurado": true,
+  "sha256": {
+    "supabase/migrations/20261121000300_agendar_limpeza_comprovantes.sql": "e4f8e99c40de28f0c91a811d5a054693add68e92e75c9359cc7b0d70044a0bd7",
+    "supabase/migrations/20261121000400_restringir_extensoes_da_coleta.sql": "fa4b68b15d11a36cc3cd331f366902323154a4740b7a7289f83c001bb60df8d0",
+    "supabase/migrations/20261121000500_permitir_disparo_privado_da_coleta.sql": "cbf4be65cf4ecc9f6c7fc6f12a16d3cb3d18d02252464fcea094c75825af0f83",
+    "supabase/migrations/20261121000600_permitir_trabalhador_http_da_coleta.sql": "b7bc6058ba8ae60d37b7f84c7eb9adf2d39be3c714d7faed42ce0eaa9f0e8d0c",
+    "supabase/functions/limpeza-comprovantes/index.js": "69552115134e8fc12d2eaa713396fca216ec28bb5d6e88f8389a658f1b73385a",
+    "supabase/config.toml": "4fdaaea232f583e1170cb22d6986ad625fb3b6138042f62f885c6a113561489a",
+    "ferramentas/configurar-limpeza-local.cjs": "a9509268294d39555255c21ad4df66548ca65dccec5d191ab9c0407d091cda00",
+    "ferramentas/preparar-extensoes-coleta-local.cjs": "525b0fa1923939c8a9d1369463a765bf9267980df9a003e3cef0a5835d28f77a",
+    "ferramentas/conferir-limpeza-local.cjs": "60cce0edac1783d84e48ebf3cb6fdb036ddbd1928fed16ca277bf5f52dc78f6d",
+    "ferramentas/iniciar-stack-local.cjs": "57d285abf44306af11bf8802c8a5283353814838e9f5dc05a96f1e1d7b1709b9",
+    "supabase/verificacoes/coleta_comprovantes.sql": "0b6edec251ada11b8ba7993f9e5b2028a9689471f3ae5150c698aee01ed66fc1",
+    "testes/verificar-limpeza-local.cjs": "ea10b8c080838c795f2460df8062e2d71ef4b94f90161e8b1266265a53aaebb2"
+  },
+  "limites": [
+    "Somente Docker; sem aplicação online, SMS ou CAPTCHA.",
+    "Cron testado com tarefa temporária de um segundo; não houve espera de 15 minutos.",
+    "Prazo de execução vencida acelerado por fixtures; não simula indisponibilidade de dias.",
+    "Arquivos sem trilha requerem revisão; teste não valida carga, custos nem recuperação de backup.",
+    "Histórico técnico e sequências de avisos podem avançar; registros comerciais comparados integralmente."
+  ]
+}

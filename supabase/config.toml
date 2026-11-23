@@ -1,0 +1,112 @@
+# Ambiente local exclusivo para desenvolvimento. Não publicar esta configuração
+# no projeto hospedado: ela contém códigos fixos que dão acesso às contas de teste.
+project_id = "lua-kids-local"
+
+[experimental]
+# Isola os contêineres de cada projeto. Os proxies da CLI no Windows escutam
+# também na rede: aplicar a proteção local documentada antes de manter ativo.
+# Recurso experimental: a versão da CLI está fixada no package-lock.json.
+stack = true
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 100
+# Cada tabela precisará de concessões explícitas e RLS em uma migração.
+auto_expose_new_tables = false
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+health_timeout = "2m"
+
+[db.migrations]
+enabled = true
+schema_paths = []
+
+[db.seed]
+# Não importar catálogo, clientes, pedidos ou anexos da demonstração.
+enabled = false
+sql_paths = []
+
+[studio]
+enabled = true
+port = 54323
+api_url = "http://127.0.0.1"
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+enable_anonymous_sign_ins = false
+enable_manual_linking = false
+
+[auth.email]
+# Clientes usarão celular, sem e-mail.
+enabled = false
+
+[auth.sms]
+enabled = true
+enable_confirmations = true
+template = "Seu código Lua Kids é {{ .Code }}"
+max_frequency = "60s"
+
+[auth.sms.test_otp]
+# Números fictícios reservados para exemplos; nenhum SMS será enviado a eles.
+# Clientes A/B e administrador C. Usar somente neste ambiente local.
+12025550101 = "246810"
+12025550102 = "135790"
+12025550103 = "112233"
+
+[auth.sms.twilio]
+# Valores de exemplo aceitos no ambiente local para os números de teste.
+# Não são credenciais reais e não permitem enviar SMS. Não copiar para a nuvem.
+enabled = true
+account_sid = "placeholder"
+message_service_sid = "placeholder"
+auth_token = "placeholder"
+
+[auth.rate_limit]
+email_sent = 0
+sms_sent = 10
+anonymous_users = 0
+sign_in_sign_ups = 30
+token_verifications = 30
+token_refresh = 150
+
+# Serviços que serão preparados nas etapas correspondentes do projeto.
+[realtime]
+enabled = true
+
+[storage]
+enabled = true
+# Fotos de divulgação do catálogo; anexos de pedidos serão preparados à parte.
+file_size_limit = "5MiB"
+
+[local_smtp]
+enabled = false
+
+[edge_runtime]
+enabled = true
+
+[functions.comprovantes]
+# A função valida a sessão no Auth e a permissão no banco em toda requisição.
+# Permite chaves publicáveis novas; não dispensa autenticação dentro da função.
+verify_jwt = false
+entrypoint = "./functions/comprovantes/index.js"
+static_files = ["./functions/comprovantes/magick.wasm"]
+
+[functions.limpeza-comprovantes]
+# Segredo dedicado validado no banco; JWT de cliente/chave pública não autorizam coleta.
+verify_jwt = false
+entrypoint = "./functions/limpeza-comprovantes/index.js"
+
+[analytics]
+enabled = false

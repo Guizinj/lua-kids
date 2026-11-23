@@ -1,0 +1,14 @@
+# Dependências e arquivos temporários usados somente no desenvolvimento.
+node_modules/
+.cache/
+/previa/
+
+# Segredos locais nunca devem entrar no repositório.
+.env
+.env.*
+!.env.exemplo
+
+# Estado gerado pela ferramenta local do Supabase.
+/supabase/.temp/
+/supabase/.branches/
+/supabase/signing_keys.json

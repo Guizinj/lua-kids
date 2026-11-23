@@ -22,7 +22,7 @@
           ><div class="step-number">01.</div><h2>Escolha suas grades.</h2
           ><p
             >Cada modelo tem uma composição fechada, com uma unidade de cada tamanho. Os valores do
-            catálogo são por grade e as cores são sortidas.</p
+            catálogo são por grade. Confira as cores indicadas em cada modelo.</p
           ></article
         ><article class="step-card"
           ><div class="step-number">02.</div><h2>Complete 10 peças.</h2
@@ -41,11 +41,15 @@
         ><h2>Alguns detalhes antes de escolher.</h2>${[
           [
             'Posso escolher as cores ou mudar os tamanhos?',
-            'As cores são sortidas e a composição da grade é fechada. Consulte os tamanhos indicados em cada modelo antes de adicionar à sacola.',
+            'Cada modelo informa se tem cor única ou cores sortidas, sem escolha individual de cor. A composição da grade é fechada. Consulte os tamanhos indicados antes de adicionar à sacola.',
           ],
           [
             'O preço é por peça ou por grade?',
             'O preço principal é pela grade completa. Na página do produto, o equivalente por unidade é apenas uma referência; a compra é feita em grades.',
+          ],
+          [
+            'Como os conjuntos contam no pedido mínimo?',
+            'Cada conjunto completo conta como uma peça para atingir o mínimo de 10, mesmo quando contém duas ou mais peças de roupa. A grade informa quantos conjuntos completos você recebe.',
           ],
           [
             'Como funciona a entrega?',
@@ -61,7 +65,9 @@
           ],
           [
             'Posso pagar por aqui?',
-            'Nesta primeira versão, o pagamento é tratado pelo WhatsApp. Esta prévia usa produtos e pedidos fictícios e não processa compras ou cobranças reais.',
+            window.LuaKids.catalogoDados.ativo
+              ? 'O pagamento será tratado pelo WhatsApp. Nesta avaliação, o catálogo tem produtos reais, mas os pedidos continuam sendo testes, sem compras ou cobranças reais.'
+              : 'Nesta primeira versão, o pagamento é tratado pelo WhatsApp. Esta prévia usa produtos e pedidos fictícios e não processa compras ou cobranças reais.',
           ],
           [
             'Como ficam trocas e cancelamentos?',

@@ -1,0 +1,99 @@
+{
+  "data": "2026-11-19",
+  "ambiente": "desenvolvimento_online",
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "classificacao_ambiente": "Projeto de desenvolvimento indicado pelo usuário; CLI informa environment=unverified.",
+  "cli_versao": "3.2.0",
+  "migracao": "20261119000000_criar_perfis_clientes.sql",
+  "sha256_migracao": "92c81541c323aeaab70613be48c5e511f2248ed26d8406227aacfcecb277f078",
+  "login_cli_reconhecido": true,
+  "antes": {
+    "consulta": "supabase/verificacoes/antes_da_migracao_online.sql",
+    "confirmado_pela_captura_e_consulta_cli": true,
+    "auth_disponivel": true,
+    "ficha_ja_existe": false,
+    "historico_existe": false,
+    "tabelas_publicas": "(nenhuma)"
+  },
+  "simulacao_antes": {
+    "comando": "node node_modules/supabase/dist/supabase.js db push --remote=emzmtlpibcripzhzgrgx --skip-vault --dry-run",
+    "saida": 0,
+    "migrations": [
+      "20261119000000_criar_perfis_clientes.sql"
+    ],
+    "seeds": [],
+    "roles": []
+  },
+  "aplicacao": {
+    "comando": "node node_modules/supabase/dist/supabase.js db push --remote=emzmtlpibcripzhzgrgx --skip-vault --yes --output-format json",
+    "saida": 0,
+    "dryRun": false,
+    "migrations": [
+      "20261119000000_criar_perfis_clientes.sql"
+    ],
+    "seeds": [],
+    "roles": []
+  },
+  "auditoria_metadados": {
+    "consulta": "supabase/verificacoes/perfis_clientes.sql",
+    "saida": 0,
+    "rls_habilitado": true,
+    "rls_forcado": true,
+    "visitante_sem_concessoes": true,
+    "publico_sem_concessoes": true,
+    "cliente_pode_consultar": true,
+    "cliente_sem_escrita_irrestrita": true,
+    "cliente_pode_inserir_id": true,
+    "cliente_pode_inserir_nome": true,
+    "cliente_pode_atualizar_nome": true,
+    "identidade_imutavel": true,
+    "data_gerada_no_banco": true,
+    "data_imutavel": true,
+    "tres_politicas": true
+  },
+  "auditoria_estrutura_historico": {
+    "consulta": "supabase/verificacoes/depois_da_migracao_online.sql",
+    "saida": 0,
+    "versao_registrada_uma_vez": true,
+    "apenas_primeira_migracao": true,
+    "ficha_sem_registros": true,
+    "apenas_colunas_previstas": true,
+    "apenas_uma_tabela_publica": true
+  },
+  "api_visitante": {
+    "comando": "node testes/verificar-leitura-visitante-online.cjs",
+    "saida": 0,
+    "metodo": "GET",
+    "caminho": "/rest/v1/perfis_clientes?select=id&limit=1",
+    "credencial": "Somente chave publicável, sem sessão de cliente.",
+    "http": 401,
+    "codigo": "42501",
+    "resultado": "Leitura recusada por permissão do banco."
+  },
+  "api_auth": {
+    "comando": "node testes/verificar-conexao-supabase.cjs",
+    "saida": 0,
+    "http": 200,
+    "external_phone": false
+  },
+  "simulacao_depois": {
+    "comando": "node node_modules/supabase/dist/supabase.js db push --remote=emzmtlpibcripzhzgrgx --skip-vault --dry-run --output-format json",
+    "saida": 0,
+    "upToDate": true,
+    "dryRun": true,
+    "migrations": [],
+    "seeds": [],
+    "roles": []
+  },
+  "nao_executado": [
+    "Importação de registros demonstrativos ou configuração local de Auth.",
+    "Configuração de provedor, ativação de telefone, envio de SMS ou contratação de serviços.",
+    "Alterações no frontend, pedidos, catálogo, administração ou anexos."
+  ],
+  "pendencias_online": [
+    "Configurar provedor válido e proteções antes de liberar envios reais.",
+    "Testes diretos autenticados A/B, operações próprias/alheias e tentativas de autopromoção.",
+    "Login, confirmação, reenvio, sessão, saída e sacola contra o ambiente hospedado.",
+    "CAPTCHA, limites, restrições de destinos, acompanhamento de custos e remoção dos códigos fixos antes da publicação."
+  ]
+}

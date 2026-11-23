@@ -1,0 +1,1281 @@
+{
+  "data": "2026-11-22T01:20:09.285Z",
+  "ambiente": "Docker local",
+  "resultado": "aprovado",
+  "codigoSaida": 0,
+  "comando": "node testes/verificar-comprovantes-local.cjs --apos-limpeza",
+  "migracoes": [
+    "20261121000000",
+    "20261121000100",
+    "20261121000300",
+    "20261121000400",
+    "20261121000500",
+    "20261121000600"
+  ],
+  "sha256": {
+    "supabase/migrations/20261121000000_criar_comprovantes_privados.sql": "6d4f996a97ae9069f3f2e1076e3bccfb7e7fb7279588847c628bd1cbd1b274a0",
+    "supabase/migrations/20261121000100_serializar_limpeza_comprovantes.sql": "430ce34fa630445e2740adb4d35ad45ce2f201daa7fb733ac6998d866621b138",
+    "supabase/functions/comprovantes/index.js": "1bbc9d5a3a5ccebbdeb60133940c76fd5b28b0029dcee214e4878b085f79acd6",
+    "supabase/functions/comprovantes/magick.wasm": "9d4d47d8cce4317c8dd2c05a57d896d71d99af454ac5d2ab51b43058cee417ae",
+    "js/servicos/comprovantes-conta.js": "1126214fd193127691b9c5f3f1eef2d775b36c98bbd72e5b719e4a94686de5b7",
+    "js/servicos/autenticacao.js": "15fa0dedc7b6fcbffeb3ea52b3dd9734e4bec362ac41ef865fd4d4223e64c48e",
+    "js/servicos/pedidos-dados.js": "a6e60c691cb743082ba980792fc269135e32a7ddf5b9d0ef3c270e964db109e3",
+    "js/servicos/administracao.js": "8e54894591a7e2c11970a07013adfbd13813c00896cdcb1db586b8fae7ceb286",
+    "js/servicos/pedidos-conta.js": "115b43fdc5c3ee0e8b299c81640005bbd30c596fb8813cd9dfe899105f41f119",
+    "js/paginas/pedidos.js": "b3b27305815626a8ebcfa6f24eb2f690b77fc5da3bad752cf9fbdc477b626de8",
+    "js/eventos.js": "f97315625c63e4604b09bc0adf990a9a90a2441d5a5a71d4426ac981d764cafb",
+    "js/aplicacao.js": "55dbb8211093edc826ada6ce7da20d5308609a67d055107300893d41d534620a",
+    "index.html": "3507a9678230516d1782022f698614bab68212b034202982694e5a9b423e951d",
+    "testes/verificar-comprovantes-local.cjs": "7dd91208e0a8702c11ecfd86238b1a37d0488ca522db89da7a8317ababec923a",
+    "testes/apoio/comprovantes-interface.cjs": "4ace6f4bc1199b948e27d6738fe91b0fc9aeb1004ff67f8cd02c5aad2a0f8381",
+    "supabase/verificacoes/comprovantes_pedidos.sql": "bfbf5aac89f9f66133d5efb68199c74ed9177dda460063706a71b3be41d8fa23",
+    "supabase/migrations/20261121000300_agendar_limpeza_comprovantes.sql": "e4f8e99c40de28f0c91a811d5a054693add68e92e75c9359cc7b0d70044a0bd7",
+    "supabase/migrations/20261121000400_restringir_extensoes_da_coleta.sql": "fa4b68b15d11a36cc3cd331f366902323154a4740b7a7289f83c001bb60df8d0",
+    "supabase/migrations/20261121000500_permitir_disparo_privado_da_coleta.sql": "cbf4be65cf4ecc9f6c7fc6f12a16d3cb3d18d02252464fcea094c75825af0f83",
+    "supabase/migrations/20261121000600_permitir_trabalhador_http_da_coleta.sql": "b7bc6058ba8ae60d37b7f84c7eb9adf2d39be3c714d7faed42ce0eaa9f0e8d0c",
+    "supabase/functions/limpeza-comprovantes/index.js": "69552115134e8fc12d2eaa713396fca216ec28bb5d6e88f8389a658f1b73385a"
+  },
+  "cenarios": [
+    "Visitante/A/B, JWT adulterado e metadados administrativos forjados recusados. Nem C escreve metadados, trilha ou chama funções privilegiadas diretamente.",
+    "A/C leem cópia JPEG regravada e conferida por hash; visitante/B não. URL pública, download direto, listagem, link assinado e upload direto negados inclusive a C. Repetir a operação não duplica.",
+    "JPG/PNG/WebP reais aceitos; SVG disfarçado, bytes corrompidos, MIME divergente, vazio, resolução excessiva e excesso de 1 MB recusados no servidor sem substituir o comprovante.",
+    "Seis substituições concorrentes publicam uma versão; referência antiga não lê nem remove a nova. Remoção repetida é idempotente; autoria/data registradas.",
+    "Banco limita a 10 operações/hora e 30/dia por administrador, contando tentativas inválidas; limites não foram elevados. Cota diária usa fixtures de tempo, não espera de um dia.",
+    "Revogar administrador bloqueia leitura de pedido alheio e novos uploads com o mesmo JWT.",
+    "Intenção expirada coletada fica encerrada e não publica depois; cancelamento entre upload e conclusão também bloqueia a publicação. Contratos internos exercitados com operador local.",
+    "Interface: A/B sem controles administrativos; upload real por C e leitura privada por A; recarga recupera metadados sem guardar bytes no localStorage.",
+    "Interface: Rede antes da gravação preserva ausência; resposta perdida recupera substituição oficial. Voltar conserva anexo; remover limpa acesso e imagem do cliente ao retomar foco.",
+    "Interface: Resposta atrasada C→B é descartada; B não abre o pedido de A. Saída remove imagem e revoga a URL em memória.",
+    "Comprovantes não alteram status, destino, preços, estoque ou pagamento. Função recusa JWT de sessão encerrada.",
+    "Arquivos/fixtures removidos, dados anteriores preservados e nove auditorias aprovadas."
+  ],
+  "chamadasDiretas": [
+    {
+      "rota": "/auth/v1/otp",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/auth/v1/verify",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/auth/v1/otp",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/auth/v1/verify",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/auth/v1/otp",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/auth/v1/verify",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 401,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "PATCH",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "DELETE",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/rpc/operar_comprovante",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/rpc/limpar_comprovantes",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "PATCH",
+      "perfil": "A",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "DELETE",
+      "perfil": "A",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "PATCH",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "DELETE",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/rpc/operar_comprovante",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/rpc/limpar_comprovantes",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "PATCH",
+      "perfil": "B",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "DELETE",
+      "perfil": "B",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "PATCH",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "DELETE",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/rpc/operar_comprovante",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/rpc/limpar_comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "PATCH",
+      "perfil": "C",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/operacoes_comprovantes",
+      "metodo": "DELETE",
+      "perfil": "C",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "JWT adulterado",
+      "status": 401,
+      "codigo": null
+    },
+    {
+      "rota": "/auth/v1/user",
+      "metodo": "PUT",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/auth/v1/token",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403,
+      "codigo": null
+    },
+    {
+      "rota": "/auth/v1/user",
+      "metodo": "PUT",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "visitante",
+      "status": 401,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 404,
+      "codigo": null
+    },
+    {
+      "rota": "/storage/v1/object/public/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "GET",
+      "perfil": "visitante",
+      "status": 400,
+      "codigo": "NoSuchBucket"
+    },
+    {
+      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "GET",
+      "perfil": "visitante",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/storage/v1/object/list/comprovantes-despacho",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/4241117c-e397-4722-b123-2a6729e3f5ca.jpg",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 400,
+      "codigo": "AccessDenied"
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "PUT",
+      "perfil": "visitante",
+      "status": 400,
+      "codigo": "AccessDenied"
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho",
+      "metodo": "DELETE",
+      "perfil": "visitante",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/storage/v1/object/move",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/storage/v1/object/public/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 400,
+      "codigo": "NoSuchBucket"
+    },
+    {
+      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/storage/v1/object/list/comprovantes-despacho",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/deb567c7-5317-4869-a0d6-5ac187e6d04d.jpg",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 400,
+      "codigo": "AccessDenied"
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "PUT",
+      "perfil": "A",
+      "status": 400,
+      "codigo": "AccessDenied"
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho",
+      "metodo": "DELETE",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/storage/v1/object/move",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/storage/v1/object/public/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 400,
+      "codigo": "NoSuchBucket"
+    },
+    {
+      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/storage/v1/object/list/comprovantes-despacho",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/ca8df364-c9cd-4514-8a3a-c904781dd2c5.jpg",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 400,
+      "codigo": "AccessDenied"
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "PUT",
+      "perfil": "B",
+      "status": 400,
+      "codigo": "AccessDenied"
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho",
+      "metodo": "DELETE",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/storage/v1/object/move",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/storage/v1/object/public/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "NoSuchBucket"
+    },
+    {
+      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/storage/v1/object/list/comprovantes-despacho",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/8675b598-b9b0-43de-bc1e-55e8723ca422.jpg",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "AccessDenied"
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/7165da4a-4001-4255-b8e5-00e5d94cd8c8/e1ee3789-613d-48ac-aab6-389bc61dcef4.jpg",
+      "metodo": "PUT",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "AccessDenied"
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho",
+      "metodo": "DELETE",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/storage/v1/object/move",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "NoSuchKey"
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 413,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 409,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 409,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 409,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 409,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 409,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 404,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "DELETE",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "DELETE",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "DELETE",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 404,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 429,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 429,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 404,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 403,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/cancelar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 204,
+      "codigo": null
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 401,
+      "codigo": null
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403,
+      "codigo": 403
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403,
+      "codigo": 403
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 204,
+      "codigo": null
+    }
+  ],
+  "auditorias": {
+    "comprovantes_pedidos": {
+      "bucket_privado_e_limitado": true,
+      "cliente_admin_sem_operacao_privilegiada": true,
+      "cliente_consulta_sob_rls": true,
+      "cliente_sem_coleta": true,
+      "cliente_sem_escrita_direta": true,
+      "coleta_trava_envio": true,
+      "correcao_de_coleta_registrada": true,
+      "envio_pendente_unico": true,
+      "funcoes_com_caminho_fixo": true,
+      "metadados_com_rls_forcado": true,
+      "migracao_unica": true,
+      "servidor_usa_operacao_validada": true,
+      "sessao_duravel_conferida": true,
+      "somente_servidor_opera": true,
+      "trilha_com_rls_forcado": true,
+      "trilha_privada": true,
+      "trilha_somente_por_funcao": true,
+      "visitante_sem_metadados": true,
+      "visitante_sem_operacao": true
+    },
+    "andamento_pedidos": {
+      "cliente_sem_trilha_direta": true,
+      "coerencia_das_datas_e_etapas": true,
+      "datas_historicas_disponiveis": true,
+      "escrita_direta_de_status_e_estoque_negada": true,
+      "evento_unico_por_etapa": true,
+      "migracao_unica": true,
+      "operacao_com_caminho_fixo": true,
+      "operacao_sem_execute_publico": true,
+      "operador_api_sem_edicao_direta_da_trilha": true,
+      "schema_privado_restrito": true,
+      "sessao_chama_operacao_validada": true,
+      "trilha_com_rls_forcado": true,
+      "trilha_sem_concessao_publica": true,
+      "trilha_sem_politica_direta": true,
+      "visitante_sem_operacao": true,
+      "visitante_sem_trilha_direta": true
+    },
+    "cancelamento_pedidos": {
+      "cancelamento_unico_por_pedido": true,
+      "cancelamentos_com_rls_forcado": true,
+      "cliente_nao_escreve_devolucao": true,
+      "clientes_sem_acesso_direto_ao_registro": true,
+      "devolucao_data_autor_coerentes": true,
+      "funcao_com_caminho_fixo": true,
+      "funcao_sem_execute_publico": true,
+      "migracao_unica": true,
+      "registro_sem_concessao_publica": true,
+      "registro_sem_politicas_diretas": true,
+      "reserva_conserva_dados_da_devolucao": true,
+      "schema_privado_nao_exposto": true,
+      "sem_edicao_direta_status_estoque": true,
+      "sessao_pode_chamar_operacao_validada": true,
+      "status_data_reserva_coerentes": true,
+      "visitante_sem_operacao": true
+    },
+    "administracao_pedidos": {
+      "confirmacao_coerente": true,
+      "funcoes_com_caminho_fixo": true,
+      "funcoes_executaveis_com_sessao": true,
+      "funcoes_negadas_ao_visitante": true,
+      "funcoes_sem_public": true,
+      "migracao_unica": true,
+      "papeis_sem_acesso_a_concessoes": true,
+      "reserva_unica_por_item": true,
+      "reservas_sem_acesso_direto": true,
+      "schema_nao_concedido": true,
+      "sem_escrita_direta_estoque_pedidos": true,
+      "sem_politicas_de_escrita_privada": true,
+      "tabelas_privadas_com_rls_forcado": true,
+      "tabelas_sem_public": true
+    },
+    "pedidos_clientes": {
+      "cliente_pode_chamar_operacao": true,
+      "cliente_pode_consultar": true,
+      "cliente_sem_escrita_direta": true,
+      "colunas_sem_escrita_direta": true,
+      "historico_independente_do_catalogo": true,
+      "migracao_registrada_uma_vez": true,
+      "modelo_unico_por_pedido": true,
+      "operacao_privilegiada_com_caminho_fixo": true,
+      "publico_sem_concessoes": true,
+      "publico_sem_operacao": true,
+      "repeticao_unica_por_cliente": true,
+      "rls_forcado_nas_duas_tabelas": true,
+      "sequencia_nao_exposta": true,
+      "somente_duas_politicas_leitura": true,
+      "totais_dos_itens_gerados": true,
+      "visitante_sem_concessoes": true,
+      "visitante_sem_operacao": true
+    },
+    "favoritos_clientes": {
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_pode_inserir_produto": true,
+      "cliente_pode_remover": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "colunas_sem_atualizacao": true,
+      "data_gerada_no_banco": true,
+      "favorito_unico_por_conta": true,
+      "publico_sem_concessoes": true,
+      "referencias_com_exclusao_em_cascata": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    },
+    "catalogo": {
+      "bucket_fotos_publico_com_limites": true,
+      "clientes_sem_escrita_fotos": true,
+      "clientes_sem_escrita_produtos": true,
+      "fotos_rls_forcado": true,
+      "leitura_catalogo_concedida": true,
+      "leitura_fotos_concedida": true,
+      "migracao_catalogo_unica": true,
+      "preco_e_pecas_gerados": true,
+      "produtos_rls_forcado": true,
+      "sem_produtos_demonstrativos": true,
+      "somente_politica_leitura_fotos": true,
+      "somente_politica_leitura_produtos": true,
+      "storage_sem_politicas_para_clientes": true,
+      "validacao_interna_sem_acesso_cliente": true
+    },
+    "perfis_clientes": {
+      "cliente_pode_atualizar_nome": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_id": true,
+      "cliente_pode_inserir_nome": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "visitante_sem_concessoes": true
+    },
+    "enderecos_clientes": {
+      "campos_endereco_editaveis": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    }
+  },
+  "interface": {
+    "verificacoes": [
+      "A/B sem controles administrativos; upload real por C e leitura privada por A; recarga recupera metadados sem guardar bytes no localStorage.",
+      "Rede antes da gravação preserva ausência; resposta perdida recupera substituição oficial. Voltar conserva anexo; remover limpa acesso e imagem do cliente ao retomar foco.",
+      "Resposta atrasada C→B é descartada; B não abre o pedido de A. Saída remove imagem e revoga a URL em memória."
+    ],
+    "capturas": [
+      ".cache/comprovante-administrador-390.png",
+      ".cache/comprovante-cliente-390.png",
+      ".cache/comprovante-administrador-1440.png",
+      ".cache/comprovante-cliente-1440.png"
+    ],
+    "larguras": [
+      390,
+      1440
+    ],
+    "semExcecoes": true,
+    "semChamadasOnline": true
+  },
+  "dadosAnterioresPreservados": true,
+  "sessoesEncerradas": true,
+  "limites": [
+    "Sem aplicação/teste online, SMS, CAPTCHA ou pagamentos.",
+    "Regressão dos comprovantes após limpeza. Realtime e agendamento/falhas da coleta têm relatórios próprios; Cron pausado nesta bateria para isolar as fixtures.",
+    "Arquivo baixado pelo destinatário não pode ser recolhido; sessão/URL em memória são limpas na saída.",
+    "MFA/recuperação, HTTPS, restauração de backup e testes de carga/produção pendentes."
+  ]
+}

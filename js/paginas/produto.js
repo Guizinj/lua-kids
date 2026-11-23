@@ -8,7 +8,8 @@
   const LuaKids = window.LuaKids;
   const { encontrarProduto, escaparHTML, formatarDinheiro, caminhoImagem } =
     LuaKids.utilitarios;
-  const { produtos } = LuaKids.demonstracao;
+  const { listarProdutos } = LuaKids.utilitarios;
+  const fotosSelecionadas = new Map();
   const { obterEstado } = LuaKids.armazenamento;
   const { montarCaminho, montarPaginaNaoEncontrada } = LuaKids.componentes;
   const { montarIcone } = LuaKids.icones;
@@ -22,28 +23,33 @@
     const p = encontrarProduto(id);
     if (!p) return montarPaginaNaoEncontrada();
     const stock = obterEstado().stock[id] || 0;
-    const favorite = obterEstado().favorites.includes(id);
+    const favorite = LuaKids.favoritos.obterIds().includes(id);
+    const imagens = p.images || [{ image: p.image, alt: p.name + ' — foto ilustrativa' }];
+    const indice = Math.min(fotosSelecionadas.get(id) || 0, Math.max(0, imagens.length - 1));
+    const imagem = imagens[indice] || { image: '', alt: p.name };
+    const relacionados = listarProdutos().filter(other => other.id !== id).slice(0, 3);
     return /* HTML */ `<div class="container"
       ><div class="page-heading">${montarCaminho([['Catálogo', '#/catalogo'], [p.name]])}</div
       ><section class="product-detail"
         ><div
-          ><div class="detail-photo"
+          ><div class="detail-photo ${p.real ? 'foto-produto-real' : ''}"
             ><img
-              src="${caminhoImagem(p.image)}"
-              alt="${escaparHTML(p.name)} — foto ilustrativa"
+              id="foto-principal-produto"
+              src="${caminhoImagem(imagem.image)}"
+              alt="${escaparHTML(imagem.alt)}"
               width="800"
               height="1000"
             /><button
               class="icon-button favorite-button ${favorite ? 'selected' : ''}"
               data-action="favorite"
               data-id="${id}"
+              ${LuaKids.favoritos.atributosBotao()}
               aria-label="${favorite ? 'Remover dos' : 'Adicionar aos'} favoritos"
               aria-pressed="${favorite}"
               >${montarIcone('heart')}</button
             ></div
-          ><p class="small-print"
-            >Imagem gerada para demonstração. O catálogo real e as fotos serão fornecidos pela
-            loja.</p
+          >${imagens.length > 1 ? `<div class="fotos-produto" role="group" aria-label="Fotos do produto">${imagens.map((foto, i) => `<button type="button" data-action="produto-foto" data-id="${id}" data-indice="${i}" aria-label="Ver foto ${i + 1} de ${escaparHTML(p.name)}" aria-pressed="${indice === i}"><img src="${caminhoImagem(foto.image)}" alt="${escaparHTML(foto.alt)}" width="70" height="80"></button>`).join('')}</div>` : ''}<p class="small-print"
+            >${p.real ? 'Fotos do produto fornecidas pela loja. ' + (p.corUnica ? 'Modelo de cor única.' : 'As cores são enviadas de forma sortida.') : 'Imagem gerada para demonstração. O catálogo real e as fotos serão fornecidos pela loja.'}</p
           ></div
         ><div class="detail-copy"
           ><p class="eyebrow"
@@ -54,25 +60,23 @@
           ><div class="product-price"
             ><strong>${formatarDinheiro(p.price)} <small>/ grade completa</small></strong></div
           ><p class="per-piece"
-            >Equivalente a ${formatarDinheiro(Math.round(p.price / p.sizes.length))} por unidade
-            do modelo.</p
-          ><div class="grade-box"
-            ><h3>O que vem na sua grade · ${p.sizes.length} peças</h3
+            >Equivalente a ${formatarDinheiro(Math.round(p.price / p.sizes.length))} ${p.tipoUnidade === 'conjunto' ? 'por conjunto completo' : 'por unidade do modelo'}.</p
+          >${p.tipoUnidade === 'conjunto' ? `<p class="small-print">${p.pecasPorUnidade} peças por conjunto. Para o pedido mínimo, cada conjunto completo conta como 1 peça.</p>` : ''}<div class="grade-box"
+            ><h3>O que vem na sua grade · ${LuaKids.utilitarios.formatarUnidadesModelo(p)}</h3
             ><div class="sizes"
               >${p.sizes
                 .map(
                   (size) =>
-                    `<div class="size-box">${escaparHTML(size)}<small>1 unidade</small></div>`,
+                    `<div class="size-box">${escaparHTML(size)}<small>${p.tipoUnidade === 'conjunto' ? '1 conjunto' : '1 unidade'}</small></div>`,
                 )
                 .join('')}</div
             ><p
               >A grade é fechada: uma unidade de cada tamanho, sem alteração da composição.</p
             ></div
-          >${LuaKids.cores.montarCores(p.colors)}<p class="aviso-cores"
-            >${LuaKids.cores.AVISO_CORES}</p
+          >${LuaKids.cores.montarCores(p.colors, false, p.corUnica, p.id)}<p class="aviso-cores"
+            >${LuaKids.cores.obterAvisoCores(p)}</p
           ><div class="notice rose"
-            ><strong>Um detalhe importante:</strong> as cores são sortidas e não podem ser
-            escolhidas. A foto é ilustrativa.</div
+            ><strong>Um detalhe importante:</strong> ${p.corUnica ? 'este modelo tem cor única, conforme a foto.' : 'as cores são sortidas e não podem ser escolhidas.'}${p.real ? '' : ' A foto é ilustrativa.'}</div
           ><div class="purchase-row"
             ><div class="quantity"
               ><button
@@ -95,7 +99,7 @@
               >${montarIcone('bag')} ${stock ? 'Adicionar à sacola' : 'Indisponível'}</button
             ></div
           ><p class="detail-info"
-            >${montarIcone('box')} ${stock} grades disponíveis no estoque demonstrativo.</p
+            >${montarIcone('box')} ${stock} grades disponíveis${p.real ? '.' : ' no estoque demonstrativo.'}</p
           ><p class="detail-info"
             >${montarIcone('shield')} Pedido mínimo: 10 peças, combinando grades completas.</p
           ><hr class="form-divider" /><h3>Detalhes que fazem a diferença</h3
@@ -105,20 +109,27 @@
             >Saiba como funciona a compra ${montarIcone('arrow')}</a
           ></div
         ></section
-      ><section class="section" style="border-top:1px solid var(--line)"
+      >${relacionados.length ? `<section class="section" style="border-top:1px solid var(--line)"
         ><div class="section-heading"
           ><div
             ><h2>Para completar a sua seleção.</h2><p>Mais delicadeza para a sua loja.</p></div
           ></div
         ><div class="product-grid"
-          >${produtos
-            .filter((other) => other.id !== id)
-            .slice(0, 3)
-            .map(montarCartaoProduto)
-            .join('')}</div
+          >${relacionados.map(montarCartaoProduto).join('')}</div
         ></section
-      ></div
+      >` : ''}</div
     >`;
   }
-  LuaKids.produto = { montarPaginaProduto };
+  function selecionarFoto(id, indice) {
+    const produto = encontrarProduto(id);
+    const foto = produto?.images?.[indice];
+    const principal = document.querySelector('#foto-principal-produto');
+    if (!foto || !principal || LuaKids.navegacao.lerRota().parts[1] !== id) return;
+    principal.src = caminhoImagem(foto.image);
+    principal.alt = foto.alt;
+    fotosSelecionadas.set(id, indice);
+    document.querySelectorAll('[data-action=produto-foto]').forEach(botao =>
+      botao.setAttribute('aria-pressed', String(Number(botao.dataset.indice) === indice)));
+  }
+  LuaKids.produto = { montarPaginaProduto, selecionarFoto };
 })();

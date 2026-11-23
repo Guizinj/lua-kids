@@ -19,6 +19,8 @@
     logout: '<path d="M9 4H4v16h5M14 8l4 4-4 4M9 12h12"/>',
     arrow: '<path d="M4 12h15m-5-5 5 5-5 5"/>',
     back: '<path d="M20 12H5m5-5-5 5 5 5"/>',
+    'seta-esquerda': '<path d="m14 6-6 6 6 6"/>',
+    'seta-direita': '<path d="m10 6 6 6-6 6"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     close: '<path d="m6 6 12 12M6 18 18 6"/>',
     box: '<path d="m3 7 9-5 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5M12 12v10M7.5 4.5l9 5"/>',

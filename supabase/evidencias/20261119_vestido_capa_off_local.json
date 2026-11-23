@@ -1,0 +1,66 @@
+{
+  "data": "2026-11-19T19:36:32.000Z",
+  "ambiente": "Docker local",
+  "alteracao": "Foto off definida como capa do Vestido 3 babados, conforme confirmação do usuário",
+  "fotosAntes": [
+    {
+      "ordem": 0,
+      "caminho": "vestido-3-babados-laco/verde-e-vermelho.jpg",
+      "produto_id": "vestido-3-babados-laco",
+      "texto_alternativo": "Vestido 3 babados com laço nas cores vermelho e verde"
+    },
+    {
+      "ordem": 1,
+      "caminho": "vestido-3-babados-laco/off.jpg",
+      "produto_id": "vestido-3-babados-laco",
+      "texto_alternativo": "Vestido 3 babados com laço na cor off"
+    }
+  ],
+  "fotosDepois": [
+    {
+      "ordem": 0,
+      "caminho": "vestido-3-babados-laco/off.jpg",
+      "produto_id": "vestido-3-babados-laco",
+      "texto_alternativo": "Vestido 3 babados com laço na cor off"
+    },
+    {
+      "ordem": 1,
+      "caminho": "vestido-3-babados-laco/verde-e-vermelho.jpg",
+      "produto_id": "vestido-3-babados-laco",
+      "texto_alternativo": "Vestido 3 babados com laço nas cores vermelho e verde"
+    }
+  ],
+  "produtoEOutrosModelosPreservados": true,
+  "precoGradeCentavos": 12500,
+  "estoqueGrades": 10,
+  "origemConferidaPelaApiPublica": true,
+  "alteracaoOnline": false,
+  "conferenciaVisual": {
+    "cardECapaOff": true,
+    "amostrasDoVestido": [
+      {
+        "nome": "Verde",
+        "cor": "rgb(11, 96, 64)"
+      },
+      {
+        "nome": "Vermelho",
+        "cor": "rgb(201, 31, 55)"
+      },
+      {
+        "nome": "Off",
+        "cor": "rgb(241, 232, 218)"
+      }
+    ],
+    "amostrasNaSacola": 3,
+    "amostrasConjuntoBasico": 3,
+    "largurasSemTransbordamento": [
+      390,
+      1440
+    ],
+    "capturas": [
+      ".cache/vestido-off-cores-390.png",
+      ".cache/vestido-off-cores-1440.png"
+    ],
+    "excecoesJavascript": 0
+  }
+}

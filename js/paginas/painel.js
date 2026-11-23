@@ -20,30 +20,35 @@
   const { montarCaminho, montarEtiquetaStatus, montarEstadoVazio } = LuaKids.componentes;
   const { ROTULOS_STATUS } = LuaKids.configuracao;
   const { montarIcone } = LuaKids.icones;
+  const usarBanco = () => Boolean(LuaKids.administracao?.ativo);
+  const listarPedidos = () => usarBanco() ? LuaKids.administracao.obterLista() : obterEstado().orders;
+  const clientesDoPainel = () => usarBanco()
+    ? [...new Map(listarPedidos().map(p => [p.customer.id, p.customer])).values()] : listarClientes();
 
   /**
    * Monta indicadores e seleção de históricos por cliente. O painel continua limitado ao
    * acompanhamento de pedidos, sem cadastro de produtos ou edição manual de estoque.
    */
   function montarPainel() {
-    const all = listarClientes();
-    const pending = obterEstado().orders.filter((o) => o.status === 'aguardando').length;
-    const inProgress = obterEstado().orders.filter((o) =>
+    const banco = usarBanco();
+    if (banco) { const bloqueio = LuaKids.administracao.montarBloqueio(); if (bloqueio) return bloqueio; }
+    const all = clientesDoPainel(), pedidos = listarPedidos();
+    const pending = pedidos.filter((o) => o.status === 'aguardando').length;
+    const inProgress = pedidos.filter((o) =>
       ['confirmado', 'preparando'].includes(o.status),
     ).length;
-    const shipped = obterEstado().orders.filter((o) =>
+    const shipped = pedidos.filter((o) =>
       ['enviado', 'entregue'].includes(o.status),
     ).length;
     const selected = lerRota().params.get('cliente') || '';
     return /* HTML */ `<div class="container"
       ><div class="page-heading"
-        >${montarCaminho([['Painel demonstrativo']])}
+        >${montarCaminho([[banco ? 'Administração' : 'Painel demonstrativo']])}
         <div class="notice"
-          >Painel de demonstração aberto, sem autenticação. Use somente dados fictícios.
-          Cadastro de produtos e edição manual do estoque ficam para uma etapa futura.</div
-        ><div class="stat-grid"
+          >${banco ? 'Pedidos de teste do banco local. Confirmar reserva o estoque; pagamento é combinado pelo WhatsApp.' : 'Painel de demonstração aberto, sem autenticação. Use somente dados fictícios. Cadastro de produtos e edição manual do estoque ficam para uma etapa futura.'}</div
+        >${banco ? '<button class="button secondary small" data-action="administracao-recarregar">Atualizar pedidos</button>' : ''}<div class="stat-grid"
           >${[
-            ['Pedidos no histórico', obterEstado().orders.length],
+            ['Pedidos no histórico', pedidos.length],
             ['Aguardando confirmação', pending],
             ['Em atendimento', inProgress],
             ['Enviados ou entregues', shipped],
@@ -62,11 +67,11 @@
             data-action="customer"
             data-id=""
             aria-pressed="${!selected}"
-            >Todos os clientes<small>${all.length} perfis de demonstração</small></button
+            >Todos os clientes<small>${all.length} ${banco ? 'clientes com pedidos' : 'perfis de demonstração'}</small></button
           >${all
             .map(
               (c) =>
-                `<button class="customer-button ${selected === c.id ? 'active' : ''}" data-action="customer" data-id="${escaparHTML(c.id)}" aria-pressed="${selected === c.id}">${escaparHTML(c.name)}<small>${obterEstado().orders.filter((o) => o.customer.id === c.id).length} pedidos · ${escaparHTML(c.phone)}</small></button>`,
+                `<button class="customer-button ${selected === c.id ? 'active' : ''}" data-action="customer" data-id="${escaparHTML(c.id)}" aria-pressed="${selected === c.id}">${escaparHTML(c.name)}<small>${pedidos.filter((o) => o.customer.id === c.id).length} pedidos · ${escaparHTML(c.phone)}</small></button>`,
             )
             .join('')}</aside
         ><section class="admin-orders" aria-label="Pedidos"
@@ -119,7 +124,7 @@
       botao.setAttribute('aria-pressed', String(ativo));
     });
     const posicaoHorizontal = root.scrollLeft;
-    const orders = obterEstado().orders.filter(
+    const orders = listarPedidos().filter(
       (o) =>
         (!selected || o.customer.id === selected) &&
         (!filter || o.status === filter) &&

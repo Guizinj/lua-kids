@@ -1,0 +1,31 @@
+{
+  "id": "vestido-3-babados-laco",
+  "nome": "Vestido 3 babados + laço",
+  "categoria": "Vestidos",
+  "tecido": "Alfaiataria",
+  "cores": ["Off", "Vermelho", "Verde"],
+  "tema": "Natal",
+  "descricao": "Vestido de alfaiataria com três babados e laço. Tema natalino. Grade fechada com uma unidade de cada tamanho: 2, 4, 6, 8 e 10. Cores enviadas de forma sortida.",
+  "tamanhos": ["2", "4", "6", "8", "10"],
+  "preco_peca_centavos": 2500,
+  "estoque_grades": 10,
+  "publicado": true,
+  "confirmado_pelo_usuario": "2026-11-19",
+  "fotos": [
+    {
+      "arquivo": "fotos/off.jpg",
+      "texto_alternativo": "Vestido 3 babados com laço na cor off",
+      "ordem": 0
+    },
+    {
+      "arquivo": "fotos/vermelho-editado-ia.png",
+      "texto_alternativo": "Vestido 3 babados com laço na cor vermelha",
+      "ordem": 1
+    },
+    {
+      "arquivo": "fotos/verde-editado-ia.png",
+      "texto_alternativo": "Vestido 3 babados com laço na cor verde",
+      "ordem": 2
+    }
+  ]
+}

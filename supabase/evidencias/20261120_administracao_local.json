@@ -1,0 +1,581 @@
+{
+  "data": "2026-11-20T18:45:48.613Z",
+  "ambiente": "Docker local",
+  "resultado": "aprovado",
+  "comando": "node testes/verificar-administracao-local.cjs",
+  "migracao": "20261120000100",
+  "sha256Migracao": "99758d876f5883aede4a4ef4a808c48f416abd45fec5e1359eccc164f7f96727",
+  "cenarios": [
+    "Visitante não chama operações; A/B não são administradores e C é. Lista privada não é exposta, nem para edição de C.",
+    "A/B não consultam pedidos/itens alheios nem confirmam próprios/alheios; C consulta históricos. Nem C escreve estoque/status diretamente.",
+    "Metadados administrativos em JWT renovado não promovem cliente; JWT com assinatura adulterada é recusado.",
+    "Seis confirmações simultâneas do mesmo pedido fazem uma reserva de duas grades, com autoria/data e status visíveis ao cliente.",
+    "Dois pedidos disputam a última grade do mesmo modelo: só um confirma; o perdedor não consome nenhum outro item.",
+    "Falta de um item, composição alterada, modelo retirado/excluído recusam confirmação inteira, preservando estoque e histórico.",
+    "Revogar a permissão bloqueia novas leituras e confirmações com o mesmo JWT, sem esperar renovação.",
+    "Interface: visitante precisa entrar; contas A/B não abrem painel ou detalhe administrativo por link direto.",
+    "Interface: C consulta A/B, filtra pedidos, volta sem confirmar e confirma com reserva; recarga conserva status e histórico. Anexos permanecem indisponíveis.",
+    "Interface: cliente recupera a confirmação sem controles administrativos; perder a resposta depois de reservar permite conferir/repetir sem duplicar.",
+    "Interface: troca de C para A durante confirmação descarta resposta administrativa; o resultado já gravado fica consultável pelo dono do pedido.",
+    "Interface: falha no painel não mostra exemplos; consulta atrasada de C é descartada depois de trocar para A.",
+    "Interface: saída remove dados do painel; telas 390/1440px sem transbordamento, exceções JavaScript ou chamadas online.",
+    "Fixtures/foto removidas; pedidos/estoques/fotos/contas/permissões anteriores preservados e seis auditorias aprovadas."
+  ],
+  "chamadasDiretas": [
+    {
+      "rota": "/rest/v1/rpc/consultar_acesso_administrativo",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/consultar_acesso_administrativo",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/consultar_acesso_administrativo",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/consultar_acesso_administrativo",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/administradores",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/administradores",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/administradores",
+      "metodo": "PATCH",
+      "perfil": "A",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/administradores",
+      "metodo": "DELETE",
+      "perfil": "A",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/administradores",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/administradores",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/administradores",
+      "metodo": "PATCH",
+      "perfil": "C",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/administradores",
+      "metodo": "DELETE",
+      "perfil": "C",
+      "status": 406,
+      "codigo": "PGRST106"
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/produtos",
+      "metodo": "PATCH",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "PATCH",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/produtos",
+      "metodo": "PATCH",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "PATCH",
+      "perfil": "B",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/produtos",
+      "metodo": "PATCH",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "PATCH",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/itens_pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/consultar_acesso_administrativo",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "JWT adulterado",
+      "status": 401,
+      "codigo": "PGRST301"
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 400,
+      "codigo": "22023"
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "rota": "/rest/v1/rpc/consultar_acesso_administrativo",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200,
+      "codigo": null
+    }
+  ],
+  "auditorias": {
+    "administracao_pedidos": {
+      "confirmacao_coerente": true,
+      "funcoes_com_caminho_fixo": true,
+      "funcoes_executaveis_com_sessao": true,
+      "funcoes_negadas_ao_visitante": true,
+      "funcoes_sem_public": true,
+      "migracao_unica": true,
+      "papeis_sem_acesso_a_concessoes": true,
+      "reserva_unica_por_item": true,
+      "reservas_sem_acesso_direto": true,
+      "schema_nao_concedido": true,
+      "sem_escrita_direta_estoque_pedidos": true,
+      "sem_politicas_de_escrita_privada": true,
+      "tabelas_privadas_com_rls_forcado": true,
+      "tabelas_sem_public": true
+    },
+    "pedidos_clientes": {
+      "cliente_pode_chamar_operacao": true,
+      "cliente_pode_consultar": true,
+      "cliente_sem_escrita_direta": true,
+      "colunas_sem_escrita_direta": true,
+      "historico_independente_do_catalogo": true,
+      "migracao_registrada_uma_vez": true,
+      "modelo_unico_por_pedido": true,
+      "operacao_privilegiada_com_caminho_fixo": true,
+      "publico_sem_concessoes": true,
+      "publico_sem_operacao": true,
+      "repeticao_unica_por_cliente": true,
+      "rls_forcado_nas_duas_tabelas": true,
+      "sequencia_nao_exposta": true,
+      "somente_duas_politicas_leitura": true,
+      "totais_dos_itens_gerados": true,
+      "visitante_sem_concessoes": true,
+      "visitante_sem_operacao": true
+    },
+    "favoritos_clientes": {
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_pode_inserir_produto": true,
+      "cliente_pode_remover": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "colunas_sem_atualizacao": true,
+      "data_gerada_no_banco": true,
+      "favorito_unico_por_conta": true,
+      "publico_sem_concessoes": true,
+      "referencias_com_exclusao_em_cascata": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    },
+    "catalogo": {
+      "bucket_fotos_publico_com_limites": true,
+      "clientes_sem_escrita_fotos": true,
+      "clientes_sem_escrita_produtos": true,
+      "fotos_rls_forcado": true,
+      "leitura_catalogo_concedida": true,
+      "leitura_fotos_concedida": true,
+      "migracao_catalogo_unica": true,
+      "preco_e_pecas_gerados": true,
+      "produtos_rls_forcado": true,
+      "sem_produtos_demonstrativos": true,
+      "somente_politica_leitura_fotos": true,
+      "somente_politica_leitura_produtos": true,
+      "storage_sem_politicas_para_clientes": true,
+      "validacao_interna_sem_acesso_cliente": true
+    },
+    "perfis_clientes": {
+      "cliente_pode_atualizar_nome": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_id": true,
+      "cliente_pode_inserir_nome": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "visitante_sem_concessoes": true
+    },
+    "enderecos_clientes": {
+      "campos_endereco_editaveis": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    }
+  },
+  "interface": {
+    "resultado": "aprovado",
+    "verificacoes": [
+      "visitante precisa entrar; contas A/B não abrem painel ou detalhe administrativo por link direto.",
+      "C consulta A/B, filtra pedidos, volta sem confirmar e confirma com reserva; recarga conserva status e histórico. Anexos permanecem indisponíveis.",
+      "cliente recupera a confirmação sem controles administrativos; perder a resposta depois de reservar permite conferir/repetir sem duplicar.",
+      "troca de C para A durante confirmação descarta resposta administrativa; o resultado já gravado fica consultável pelo dono do pedido.",
+      "falha no painel não mostra exemplos; consulta atrasada de C é descartada depois de trocar para A.",
+      "saída remove dados do painel; telas 390/1440px sem transbordamento, exceções JavaScript ou chamadas online."
+    ],
+    "capturas": [
+      ".cache/admin-painel-390.png",
+      ".cache/admin-painel-1440.png",
+      ".cache/admin-pedido-390.png",
+      ".cache/admin-pedido-1440.png"
+    ],
+    "excecoesJavascript": 0,
+    "chamadasOnline": 0,
+    "limite": "Falhas/atrasos são simulações da interface; privilégios e concorrência usam API real separadamente."
+  },
+  "dadosAnterioresPreservados": true,
+  "sessoesEncerradas": true,
+  "limites": [
+    "Sem migração/teste online, SMS, CAPTCHA ou pagamento.",
+    "Administrador C usa OTP fixo local; MFA/recuperação administrativos exigem etapa antes de produção.",
+    "Cancelamento/devolução têm teste próprio; esta execução verifica consulta/confirmação. Demais status e anexos privados continuam pendentes.",
+    "Dados já entregues a um administrador autorizado não podem ser apagados remotamente; revogação bloqueia novas operações."
+  ]
+}

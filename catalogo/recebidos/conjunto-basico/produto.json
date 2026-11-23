@@ -1,0 +1,28 @@
+{
+  "id": "conjunto-basico",
+  "nome": "Conjunto básico",
+  "categoria": "Conjuntos",
+  "tecido": "Alfaiataria + poá/100% algodão",
+  "cores": ["Vermelho", "Amarelo", "Branco"],
+  "tema": "Laço / verão",
+  "descricao": "Conjunto de duas peças com camiseta estampada de laços e saia de babados com poá. Grade fechada com um conjunto completo de cada tamanho, do 2 ao 12. Cores enviadas de forma sortida.",
+  "tipo_unidade": "conjunto",
+  "pecas_por_unidade": 2,
+  "tamanhos": ["2", "4", "6", "8", "10", "12"],
+  "preco_peca_centavos": 3000,
+  "estoque_grades": 10,
+  "publicado": true,
+  "confirmado_pelo_usuario": "2026-11-19",
+  "fotos": [
+    {
+      "arquivo": "fotos/vermelho.jpg",
+      "ordem": 0,
+      "texto_alternativo": "Conjunto básico com camiseta branca estampada de laços vermelhos e saia vermelha de babados com poá."
+    },
+    {
+      "arquivo": "fotos/amarelo.jpg",
+      "ordem": 1,
+      "texto_alternativo": "Conjunto básico com camiseta branca estampada de laços amarelos e saia amarela de babados com poá."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "data": "2026-11-19T18:35:56.387Z",
+  "ambiente": "Docker local",
+  "migracao": "20261119000200",
+  "resultado": "aprovado",
+  "cenarios": [
+    "Visitante: catálogo publicado legível; rascunhos ocultos; preço/estoque/fotos sem escrita, exclusão, listagem ou movimento.",
+    "Cliente A: catálogo publicado legível; rascunhos ocultos; preço/estoque/fotos sem escrita, exclusão, listagem ou movimento.",
+    "Cliente B: catálogo publicado legível; rascunhos ocultos; preço/estoque/fotos sem escrita, exclusão, listagem ou movimento.",
+    "Metadado administrativo forjado em JWT renovado não permite ver rascunhos nem editar o catálogo.",
+    "29 valores inválidos recusados no banco; peças/preço da grade calculados e não editáveis.",
+    "Produto real: R$25/vestido, R$125/grade, cinco tamanhos, dez grades e duas fotos públicas idênticas aos originais.",
+    "Função interna de validação não está exposta como RPC pública."
+  ],
+  "fixturesRemovidas": true,
+  "sessoesDoTesteEncerradas": true,
+  "limites": [
+    "Sem alteração online ou integração do catálogo na interface nesta etapa.",
+    "Fotos de divulgação públicas por URL; não representam anexos privados de pedidos.",
+    "Reserva transacional, pedidos oficiais e administração no site continuam pendentes."
+  ],
+  "auditoriaMetadados": {
+    "catalogo": {
+      "bucket_fotos_publico_com_limites": true,
+      "clientes_sem_escrita_fotos": true,
+      "clientes_sem_escrita_produtos": true,
+      "fotos_rls_forcado": true,
+      "leitura_catalogo_concedida": true,
+      "leitura_fotos_concedida": true,
+      "migracao_catalogo_unica": true,
+      "preco_e_pecas_gerados": true,
+      "produtos_rls_forcado": true,
+      "sem_produtos_demonstrativos": true,
+      "somente_politica_leitura_fotos": true,
+      "somente_politica_leitura_produtos": true,
+      "storage_sem_politicas_para_clientes": true,
+      "validacao_interna_sem_acesso_cliente": true
+    },
+    "perfis_clientes": {
+      "cliente_pode_atualizar_nome": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_id": true,
+      "cliente_pode_inserir_nome": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "visitante_sem_concessoes": true
+    },
+    "enderecos_clientes": {
+      "campos_endereco_editaveis": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    }
+  },
+  "sha256Migracao": "011501b186a344e8cfecba5ad5b7f9d2431d89f6cad13a479408c65c4072fda4",
+  "sha256Fotos": {
+    "verdeEVermelho": "5e3a900f4e8ed9e5aad65b44e0f2ddae0b529e6f5476000baa4871dbc3f27b38",
+    "off": "2cf276b0d342e9b0cc5792c6813c41b657d7cb76ec7657a7586f3c7de031297b"
+  },
+  "cadastroRepetidoSemDuplicar": true,
+  "regressaoModulos": {
+    "comando": "node testes/verificar-modulos.cjs",
+    "saida": 0
+  }
+}

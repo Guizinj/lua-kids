@@ -1,5 +1,13 @@
 # Imagens ilustrativas da Lua Kids
 
+**Edição solicitada em 19/11/2026:** a colagem vermelho/verde do Vestido 3 babados foi editada com a ferramenta integrada `image_gen` em duas fotos individuais, com recomposição do cenário e enquadramento. A galeria local agora tem off original (capa), vermelho e verde. Originais preservados; as derivadas PNG estão na pasta do produto. [Arquivos, papéis das referências e prompts finais](catalogo/recebidos/vestido-3-babados-laco/EDICAO-FOTOS-IA.md). [Evidência local](supabase/evidencias/20261119_vestido_fotos_individuais_ia_local.json). Os registros anteriores abaixo descrevem o recebimento original; nenhuma alteração online.
+
+**Terceiro modelo real em 19/11/2026:** uma foto de Conjunto cereja, preservada sem edição em `catalogo/recebidos/conjunto-cereja/fotos/` e no Storage local. Cor única é informação explícita do usuário; nenhuma imagem ou cor adicional foi criada. SHA-256 conferido na cópia e no download público. [Evidência local](supabase/evidencias/20261119_conjunto_cereja_local.json).
+
+**Segundo modelo real em 19/11/2026:** duas fotos de Conjunto básico, nas versões vermelha/amarela, preservadas em `catalogo/recebidos/conjunto-basico/fotos/` e exibidas pela galeria/Storage local. Arquivos sem edição e conferidos por SHA-256; não foi criada uma foto adicional da cor branca. Nada publicado online. [Evidência](supabase/evidencias/20261119_conjunto_basico_local.json).
+
+**Fotos reais recebidas em 19/11/2026:** as duas fotos de Vestido 3 babados + laço fornecidas pelo usuário estão preservadas, sem edição, em `catalogo/recebidos/vestido-3-babados-laco/fotos/`. Foram cadastradas no Storage do Docker e agora aparecem na vitrine local explícita, inclusive na galeria do produto. A distribuição estática conserva os exemplos abaixo; nada foi publicado online nesta integração. São fotografias fornecidas, não imagens geradas. [Cadastro e evidências](supabase/CATALOGO.md).
+
 Geradas com a ferramenta integrada imagegen, em 28/10/2026. Os arquivos finais estão em `recursos/imagens/`. A logo `logo-original.jpg` foi fornecida pelo usuário e não foi gerada ou alterada.
 
 As imagens abaixo ilustram a prévia; devem ser substituídas pelas fotos reais dos produtos antes de vender.

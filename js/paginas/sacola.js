@@ -34,7 +34,7 @@
       <div class="cart-item-info">
         <h3>${nome}</h3>
         <p class="cart-item-meta"
-          >Grade ${produto.sizes.length} peças<span class="cart-item-tamanhos"
+          >Grade ${LuaKids.utilitarios.formatarUnidadesModelo(produto)}<span class="cart-item-tamanhos"
             >Tamanhos: ${produto.sizes.map(escaparHTML).join(' / ')}</span
           ></p
         >
@@ -76,6 +76,10 @@
    */
   function renderizarSacola() {
     const dialogo = selecionar('#cart-dialog');
+    if (LuaKids.catalogoDados.ativo && !LuaKids.catalogoDados.obterSituacao().pronto) {
+      dialogo.innerHTML = `<div class="dialog-shell"><div class="dialog-heading"><h2 id="cart-title">Sua sacola</h2><button class="icon-button" data-action="cart-close" aria-label="Fechar sacola">${montarIcone('close')}</button></div><div class="cart-body"><p class="notice">O catálogo está indisponível. Sua sacola está guardada.</p><button class="button secondary" data-action="catalogo-recarregar">Tentar novamente</button></div></div>`;
+      return;
+    }
     const posicaoLista = dialogo.querySelector('.cart-body')?.scrollTop || 0;
     const detalhesAbertos = new Set(
       [...dialogo.querySelectorAll('.detalhes-item-sacola[open]')].map(
@@ -84,7 +88,12 @@
     );
     const { total, pieces, grades } = calcularTotaisSacola();
     const items = listarItensSacola();
-    dialogo.innerHTML = `<div class="dialog-shell"><div class="dialog-heading"><div><h2 id="cart-title">Sua sacola</h2><p>${grades} ${grades === 1 ? 'grade' : 'grades'} · ${pieces} peças</p></div><button class="icon-button" data-action="cart-close" aria-label="Fechar sacola">${montarIcone('close')}</button></div><div class="cart-body">${items.length ? items.map((p) => montarItemSacola(p, detalhesAbertos.has(p.id))).join('') : `<div style="padding-top:28px">${montarEstadoVazio('bag', 'Sua seleção começa aqui.', 'Explore o catálogo e adicione suas primeiras grades.', '<button class="button secondary" data-action="browse">Conhecer o catálogo</button>')}</div>`}</div>${items.length ? `<div class="cart-bottom"><div class="cart-progress"><p>${pieces >= 10 ? 'Pedido mínimo atingido. Sua seleção está pronta!' : `Faltam ${10 - pieces} peças para atingir o mínimo de 10.`}</p><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, pieces * 10)}%"></div></div></div><div class="summary-row total"><span>Subtotal dos produtos</span><strong>${formatarDinheiro(total)}</strong></div><button class="button full" data-action="checkout" ${pieces < 10 ? 'disabled' : ''}>Continuar pedido ${montarIcone('arrow')}</button><p class="small-print">Caruaru/PE: entrega grátis. Outras cidades: frete a combinar, por conta do cliente. A disponibilidade é confirmada pela loja.</p></div>` : ''}</div>`;
+    const indisponiveis = LuaKids.sacola.listarIndisponiveis();
+    const temItens = items.length || indisponiveis.length;
+    const avisoConjuntos = items.some(item => item.tipoUnidade === 'conjunto')
+      ? '<p class="small-print">Para o pedido mínimo, cada conjunto completo conta como 1 peça.</p>' : '';
+    const linhasIndisponiveis = indisponiveis.map(id => `<article class="cart-item"><div class="cart-item-info"><h3>Modelo indisponível</h3><p>Este modelo não está publicado no catálogo. Remova-o para continuar.</p><button class="text-link" data-action="cart-remove" data-id="${escaparHTML(id)}">Remover modelo indisponível</button></div></article>`).join('');
+    dialogo.innerHTML = `<div class="dialog-shell"><div class="dialog-heading"><div><h2 id="cart-title">Sua sacola</h2><p>${grades} ${grades === 1 ? 'grade' : 'grades'} · ${pieces} peças</p></div><button class="icon-button" data-action="cart-close" aria-label="Fechar sacola">${montarIcone('close')}</button></div><div class="cart-body">${temItens ? items.map((p) => montarItemSacola(p, detalhesAbertos.has(p.id))).join('') + linhasIndisponiveis : `<div style="padding-top:28px">${montarEstadoVazio('bag', 'Sua seleção começa aqui.', 'Explore o catálogo e adicione suas primeiras grades.', '<button class="button secondary" data-action="browse">Conhecer o catálogo</button>')}</div>`}</div>${temItens ? `<div class="cart-bottom">${avisoConjuntos}<div class="cart-progress"><p>${indisponiveis.length ? 'Revise os modelos indisponíveis para continuar.' : pieces >= 10 ? 'Pedido mínimo atingido. Sua seleção está pronta!' : `Faltam ${10 - pieces} peças para atingir o mínimo de 10.`}</p><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, pieces * 10)}%"></div></div></div><div class="summary-row total"><span>Subtotal dos produtos</span><strong>${formatarDinheiro(total)}</strong></div><button class="button full" data-action="checkout" ${pieces < 10 || indisponiveis.length ? 'disabled' : ''}>Continuar pedido ${montarIcone('arrow')}</button><p class="small-print">Caruaru/PE: entrega grátis. Outras cidades: frete a combinar, por conta do cliente. A disponibilidade é confirmada pela loja.</p></div>` : ''}</div>`;
     // Ajustar a quantidade não fecha os detalhes escolhidos nem volta a lista ao topo.
     dialogo.querySelector('.cart-body').scrollTop = posicaoLista;
   }

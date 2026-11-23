@@ -1,0 +1,71 @@
+{
+  "data": "2026-11-19T20:02:21.394Z",
+  "ambiente": "Docker local",
+  "alteracao": "Ordem das cores conforme fotos e amostra bicolor de Cereja solicitadas pelo usuário",
+  "coresAntes": [
+    {
+      "id": "conjunto-basico",
+      "cores": [
+        "Amarelo",
+        "Branco",
+        "Vermelho"
+      ]
+    },
+    {
+      "id": "conjunto-cereja",
+      "cores": [
+        "Única"
+      ]
+    },
+    {
+      "id": "vestido-3-babados-laco",
+      "cores": [
+        "Verde",
+        "Vermelho",
+        "Off"
+      ]
+    }
+  ],
+  "coresDepois": [
+    {
+      "id": "conjunto-basico",
+      "cores": [
+        "Vermelho",
+        "Amarelo",
+        "Branco"
+      ]
+    },
+    {
+      "id": "conjunto-cereja",
+      "cores": [
+        "Única"
+      ]
+    },
+    {
+      "id": "vestido-3-babados-laco",
+      "cores": [
+        "Off",
+        "Vermelho",
+        "Verde"
+      ]
+    }
+  ],
+  "demaisDadosPreservados": true,
+  "ordemConferidaNaApiPublica": true,
+  "semAlteracaoOnline": true,
+  "interface": {
+    "ordemNosCardsENoDetalhe": true,
+    "rotuloCereja": "Única",
+    "preenchimentoCereja": "linear-gradient(90deg, rgb(241, 232, 218) 50%, rgb(180, 22, 54) 50%)",
+    "amostraNosFavoritosSacolaEResumo": true,
+    "outrosModelosSemCombinarCores": true,
+    "totalSacolaMistaCentavos": 46000,
+    "unidadesSacolaMista": 11,
+    "largurasSemTransbordamento": [
+      390,
+      1440
+    ],
+    "captura": ".cache/cereja-amostra-bicolor.png",
+    "excecoesJavascript": 0
+  }
+}

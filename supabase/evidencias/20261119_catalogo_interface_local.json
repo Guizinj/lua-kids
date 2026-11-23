@@ -1,0 +1,42 @@
+{
+  "data": "2026-11-20T17:32:57.511Z",
+  "ambiente": "Docker local e navegador isolado",
+  "resultado": "aprovado",
+  "cenarios": [
+    "vitrine consulta produtos reais e não inventa vendas",
+    "sacola e pedidos de exemplo ficam separados e preservados",
+    "catálogo e filtros usam os dados do banco",
+    "busca pelo tema e filtros combinados encontram o vestido",
+    "três fotos individuais disponíveis, sem recorte no detalhe",
+    "galeria troca imagem e informa seleção acessível",
+    "favorito usa o produto real",
+    "uma grade soma cinco peças e R$125 sem liberar mínimo",
+    "duas grades somam dez peças e R$250 e liberam o fechamento",
+    "disponibilidade de dez grades impede ultrapassar estoque",
+    "recarregar relê catálogo e preserva sacola real",
+    "falha de rede mostra nova tentativa e não usa catálogo fictício",
+    "catálogo vazio não recebe produtos de exemplo",
+    "produto retirado permanece na sacola para revisão e bloqueia fechamento",
+    "fechamento real local pede a sessão e mantém sacola",
+    "falha na consulta do fechamento preserva campos e não cria pedido",
+    "mudança de preço exige revisão antes de criar pedido",
+    "pedido de teste guarda preço, grade, foto e contato corretos",
+    "saída mantém sacola do catálogo real",
+    "texto do catálogo é escapado sem executar HTML",
+    "caminho de foto externo inválido é recusado",
+    "inicio sem transbordamento em 390px",
+    "inicio sem transbordamento em 1440px",
+    "catalogo sem transbordamento em 390px",
+    "catalogo sem transbordamento em 1440px",
+    "produto/vestido-3-babados-laco sem transbordamento em 390px",
+    "produto/vestido-3-babados-laco sem transbordamento em 1440px"
+  ],
+  "excecoesJavascript": 0,
+  "chamadasSupabaseOnline": 0,
+  "estoqueEPrecoNoBancoPreservados": true,
+  "limites": [
+    "Falhas, vazio, preço alterado, HTML e caminho inválido foram simulados no fetch para verificar a interface.",
+    "RLS tem evidência direta separada; o pedido de teste local é removido ao encerrar, sem reserva de estoque.",
+    "Emulação visual não substitui revisão no aparelho físico."
+  ]
+}

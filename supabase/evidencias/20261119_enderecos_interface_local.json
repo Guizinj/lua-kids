@@ -1,0 +1,35 @@
+{
+  "data": "2026-11-19T18:02:10.065Z",
+  "ambiente": "Supabase local / Docker",
+  "resultado": "aprovado",
+  "cenarios": [
+    "primeiro acesso não cria endereço incompleto",
+    "endereço demonstrativo não é importado nem usado como endereço real",
+    "salvar endereço preserva sacola e normaliza CEP/complemento no banco",
+    "recarregar recupera endereço do Supabase local",
+    "outro navegador sem cache da loja recupera endereço no banco",
+    "falha de gravação conserva formulário e informa erro",
+    "resposta antiga não desfaz endereço recém-salvo",
+    "fechamento recupera endereço e contato da conta",
+    "falha ao salvar no fechamento preserva sacola/campos e não cria pedido",
+    "endereço alternativo sem marcar salvar altera somente pedido demonstrativo",
+    "opção salvar atualiza a conta sem modificar endereço histórico do pedido",
+    "HTML no endereço é exibido como texto e não executa código",
+    "endereco sem transbordamento em 390px",
+    "endereco sem transbordamento em 1440px",
+    "finalizar sem transbordamento em 390px",
+    "finalizar sem transbordamento em 1440px",
+    "troca para B ignora resposta atrasada de A e não herda seu endereço",
+    "API com sessão de B não retorna endereço de A",
+    "falha de leitura mantém sessão e oferece tentar novamente",
+    "saída oculta endereço e preserva sacola"
+  ],
+  "excecoesJavascript": 0,
+  "acessosSupabaseOnline": 0,
+  "preparacao": "Removidos somente os endereços locais das duas contas fictícias para testar a primeira gravação.",
+  "falhasSimuladas": "Leitura/escrita e atraso de respostas pelo fetch do navegador; evidência de comportamento da interface, não de RLS.",
+  "limites": [
+    "Pedidos continuam demonstrativos no navegador.",
+    "Testes autenticados online, SMS real, CAPTCHA e custos pendentes."
+  ]
+}

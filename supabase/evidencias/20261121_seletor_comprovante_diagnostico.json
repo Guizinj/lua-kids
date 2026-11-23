@@ -1,0 +1,28 @@
+{
+  "data": "2026-11-21T20:19:27.921Z",
+  "ambiente": "Docker local + Chrome isolado",
+  "resultado": "defeito reproduzido",
+  "codigoSaida": 0,
+  "comando": "node testes/verificar-seletor-comprovante.cjs --diagnosticar",
+  "reproducao": {
+    "campoOriginalConectado": false,
+    "mesmoCampo": false,
+    "envios": 0
+  },
+  "cenarios": [
+    "Defeito reproduzido: retomar foco substitui o campo antes de escolher o arquivo; nenhum upload é iniciado.",
+    "Arquivos e registros fictícios removidos; dados anteriores preservados."
+  ],
+  "dadosAnterioresPreservados": true,
+  "sha256": {
+    "js/aplicacao.js": "1039934119ae82c13791f810c952a0d95eb5f73789e8d4f09977dbf1f74e6d53",
+    "js/eventos.js": "0b0f45f881e2b0b0d90122ffd86d869e6167581d0140270df55d9c004355daae",
+    "js/servicos/comprovantes-conta.js": "12d7ad5fd86f673da92af3d5b30b903ff3eb7cd2d1e5d7f399ff096cd4a68378",
+    "index.html": "687d33e7deba934f00442d8ec75301dc9985bc8cce99ffb31fe3b5db716a8558",
+    "testes/verificar-seletor-comprovante.cjs": "aa42ff5bb2c106a84829bfc7ecaa3a39416d467a9446c447f3aaa98915ece71e"
+  },
+  "limites": [
+    "Foco disparado pelo teste com seletor do navegador interceptado; confirmação final do usuário no seletor Windows pendente.",
+    "Nenhuma migração/escrita online, alteração de RLS ou SMS real."
+  ]
+}

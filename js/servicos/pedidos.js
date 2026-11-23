@@ -70,8 +70,14 @@
    * @returns {string} Identificador do pedido demonstrativo criado.
    */
   function criarPedido(valores) {
+    if (LuaKids.pedidosConta?.ativo) return LuaKids.pedidosConta.registrar(valores);
+    if (LuaKids.sacola.listarIndisponiveis().length)
+      throw new Error('Revise os modelos indisponíveis na sua sacola.');
+    const conta = LuaKids.autenticacao?.ativa ? LuaKids.autenticacao.obterConta() : null;
+    if (conta && !conta.id) throw new Error('Entre na sua conta para continuar.');
+    if (conta) valores = { ...valores, name: conta.nome, phone: conta.telefone };
     const telefone = somenteDigitos(valores.phone);
-    if (!/^[1-9]\d{9,10}$/.test(telefone))
+    if (!conta && !/^[1-9]\d{9,10}$/.test(telefone))
       throw new Error('Informe um WhatsApp com DDD e 10 ou 11 dígitos.');
     const itens = listarItensSacola(),
       totais = calcularTotaisSacola();
@@ -85,7 +91,7 @@
     const conhecido = listarClientes().find(
       (cliente) => somenteDigitos(cliente.phone) === telefone,
     );
-    const cliente = { id: conhecido?.id || 'demo-' + telefone };
+    const cliente = { id: conta ? 'auth-local:' + conta.id : conhecido?.id || 'demo-' + telefone };
     for (const campo of [
       'name',
       'phone',
@@ -113,6 +119,10 @@
         image: item.image,
         fabric: item.fabric,
         colors: item.colors.map((cor) => ({ ...cor })),
+        // Novos pedidos preservam a composição; históricos anteriores não são completados.
+        ...(item.tipoUnidade ? { tipoUnidade: item.tipoUnidade, pecasPorUnidade: item.pecasPorUnidade } : {}),
+        ...(typeof item.corUnica === 'boolean' ? { corUnica: item.corUnica } : {}),
+        ...(typeof item.premium === 'boolean' ? { premium: item.premium } : {}),
         quantity: item.quantity,
       })),
       total: totais.total,
@@ -137,7 +147,7 @@
         name: cliente.name,
         phone: cliente.phone,
       };
-      if (valores.saveAddress)
+      if (valores.saveAddress && !conta)
         copia.addressesByCustomer[cliente.id] = LuaKids.contas.extrairEndereco(cliente);
       copia.draftsByCustomer[cliente.id] = {};
       LuaKids.contas.projetarPerfil(copia, cliente);
@@ -149,6 +159,7 @@
    * real.
    */
   function selecionarCliente(id) {
+    if (LuaKids.autenticacao?.ativa) throw new Error('O cliente é definido pelo login.');
     const cliente = listarClientes().find((item) => item.id === id);
     if (cliente)
       alterarEstado((copia) => {

@@ -201,6 +201,57 @@ console.log(
   'OK: novos pedidos preservam cores/tecido; endereço salvo e pedidos antigos permanecem intactos.',
 );
 
+// Conjuntos contam como uma unidade por tamanho, preservando as roupas físicas no snapshot.
+const recebido = JSON.parse(fs.readFileSync(path.join(raiz, 'catalogo/recebidos/conjunto-basico/produto.json'), 'utf8'));
+const conjunto = {
+  id: recebido.id, name: recebido.nome, sizes: recebido.tamanhos, image: 'set',
+  price: recebido.preco_peca_centavos * recebido.tamanhos.length, fabric: recebido.tecido,
+  colors: recebido.cores.map(name => ({ name })), tipoUnidade: recebido.tipo_unidade,
+  pecasPorUnidade: recebido.pecas_por_unidade,
+};
+contexto.window.LuaKids.demonstracao.produtos.push(conjunto);
+armazenamento.alterarEstado(copia => { copia.stock[conjunto.id] = 10; copia.cart = { [conjunto.id]: 1 }; });
+assert.deepEqual(copiar(sacola.calcularTotaisSacola()), { total: 18000, pieces: 6, grades: 1 });
+assert.throws(() => pedidos.criarPedido({ ...legado.profile }), /mínimo/);
+sacola.definirQuantidade(conjunto.id, 2);
+const historicoAntesConjunto = copiar(armazenamento.obterEstado().orders);
+const idConjunto = pedidos.criarPedido({ ...legado.profile, saveAddress: false });
+const pedidoConjunto = armazenamento.obterEstado().orders.find(item => item.id === idConjunto);
+assert.equal(pedidoConjunto.pieces, 12);
+assert.equal(pedidoConjunto.total, 36000);
+assert.equal(pedidoConjunto.items[0].tipoUnidade, 'conjunto');
+assert.equal(pedidoConjunto.items[0].pecasPorUnidade, 2);
+conjunto.tipoUnidade = 'peca'; conjunto.pecasPorUnidade = 1; conjunto.sizes.push('14');
+assert.equal(pedidoConjunto.items[0].tipoUnidade, 'conjunto');
+assert.equal(pedidoConjunto.items[0].pecasPorUnidade, 2);
+assert.equal(pedidoConjunto.items[0].sizes.length, 6);
+assert.deepEqual(copiar(armazenamento.obterEstado().orders.slice(1)), historicoAntesConjunto);
+console.log('OK: conjunto conta uma unidade no mínimo; duas grades somam 12/R$360 e preservam a composição histórica.');
+
+// Cor única e premium acompanham a compra, sem consultar classificações futuras do catálogo.
+const recebidoCereja = JSON.parse(fs.readFileSync(path.join(raiz, 'catalogo/recebidos/conjunto-cereja/produto.json'), 'utf8'));
+const cereja = {
+  id: recebidoCereja.id, name: recebidoCereja.nome, sizes: recebidoCereja.tamanhos, image: 'set',
+  price: recebidoCereja.preco_peca_centavos * recebidoCereja.tamanhos.length, fabric: recebidoCereja.tecido,
+  colors: recebidoCereja.cores.map(name => ({ name })), tipoUnidade: 'conjunto', pecasPorUnidade: 2,
+  corUnica: recebidoCereja.cor_unica, premium: recebidoCereja.premium,
+};
+contexto.window.LuaKids.demonstracao.produtos.push(cereja);
+armazenamento.alterarEstado(copia => { copia.stock[cereja.id] = 10; copia.cart = { [cereja.id]: 2 }; });
+const anterioresCereja = copiar(armazenamento.obterEstado().orders);
+const idCereja = pedidos.criarPedido({ ...legado.profile, saveAddress: false });
+const pedidoCereja = armazenamento.obterEstado().orders.find(item => item.id === idCereja);
+assert.equal(pedidoCereja.total, 56000); assert.equal(pedidoCereja.pieces, 10);
+cereja.corUnica = false; cereja.premium = false;
+assert.equal(pedidoCereja.items[0].corUnica, true); assert.equal(pedidoCereja.items[0].premium, true);
+assert.deepEqual(copiar(armazenamento.obterEstado().orders.slice(1)), anterioresCereja);
+vm.runInContext(fs.readFileSync(path.join(raiz, 'js/componentes/cores.js'), 'utf8'), contexto);
+assert.match(contexto.window.LuaKids.cores.montarCaracteristicas(pedidoCereja.items[0]), /cor única/);
+assert.doesNotMatch(contexto.window.LuaKids.cores.montarCaracteristicas(pedidoCereja.items[0]), /sortid/i);
+assert.match(contexto.window.LuaKids.cores.montarCaracteristicas(pedidoCereja.items[0]), /Premium/);
+assert.match(contexto.window.LuaKids.cores.obterAvisoCores({}), /sortidas/);
+console.log('OK: Cereja soma 10/R$560; cor única/premium permanecem no histórico e não são inferidos para pedidos antigos.');
+
 // Mesmo sem espaço para gravar os mapas novos, os dados antigos recuperados não somem.
 gravacoes.set(chave, JSON.stringify(legado));
 bloquearGravacao = true;

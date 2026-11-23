@@ -1,0 +1,104 @@
+{
+  "data": "2026-11-23T16:23:30.525Z",
+  "ambiente": "Chromium isolado no Windows; demonstração por HTTP e ZIP por arquivo",
+  "cenarios": [
+    "Pedidos contém somente abas e histórico, sem bloco do visitante",
+    "Favoritos também fica sem identificação ou seletor de perfil",
+    "Minha conta no ícone do cliente reúne os dados e a escolha demonstrativa",
+    "Escolha de perfil atualiza os dados em Minha conta",
+    "Pedidos respeitam o perfil escolhido em Minha conta",
+    "Pedido de outro perfil orienta escolher o cliente em Minha conta",
+    "Endereço abre com caminho de volta para Minha conta",
+    "Voltar do endereço retorna à conta",
+    "Sair do perfil funciona na própria conta",
+    "Troca e saída do perfil preservam sacola e histórico",
+    "ZIP extraído abre Minha conta sem Docker ou login",
+    "Minha conta sem transbordamento em 390px",
+    "Coração continua abrindo favoritos com abas em 390px",
+    "Alternância continua sem subir a página em 390px",
+    "Pedidos sem transbordamento em 390px",
+    "Minha conta sem transbordamento em 1440px",
+    "Coração continua abrindo favoritos com abas em 1440px",
+    "Alternância continua sem subir a página em 1440px",
+    "Pedidos sem transbordamento em 1440px",
+    "Tela de conta autenticada reutiliza formulário de nome, contato, endereço e saída, sem seletor demonstrativo"
+  ],
+  "limites": [
+    "Sessão autenticada simulada só para conferir a renderização; não verifica Auth/RLS ou salvamento/saída reais.",
+    "Sem alterações de banco, SMS, CAPTCHA ou permissões.",
+    "Mac/Safari físico pendentes."
+  ],
+  "requisicoesOnline": {
+    "total": 5,
+    "somenteLeituraPublica": true
+  },
+  "excecoesJavascript": 0,
+  "zip": {
+    "arquivo": "previa/Lua-Kids-previa.zip",
+    "sha256": "f3f93ee4b288bf4f352c80f5ce9bd5fedb416b92e00ad09e549b9fe95d79ecf4",
+    "extraidoEConferido": true
+  },
+  "fontes": [
+    {
+      "arquivo": "js/componentes/area-cliente.js",
+      "sha256": "9b351e0ec199fe077c438a9cfef4d086cf1128f82e28b7bd7b4d1ed5b0b41fdb"
+    },
+    {
+      "arquivo": "js/componentes/estrutura.js",
+      "sha256": "4af8cde39d468af5ae4a9a9d11a9ec3729660618d3b6582dd7c716f76d38e2af"
+    },
+    {
+      "arquivo": "js/componentes/menu.js",
+      "sha256": "cff4a97167c7588421045ea487ad0d9335c8ed359aa80981545da322f501df8e"
+    },
+    {
+      "arquivo": "js/paginas/conta.js",
+      "sha256": "feb912fdcd905596bf6f99f06af0eba7db369601f24c4335f7c2a9a7a5fb2eb6"
+    },
+    {
+      "arquivo": "js/paginas/acesso.js",
+      "sha256": "005a1177d347ef44201b52f016f80c76bc695b69ff29f703bdaa74748b68230e"
+    },
+    {
+      "arquivo": "js/paginas/endereco.js",
+      "sha256": "9f981d36adf5f113bae614e8c12cb89b2679ef7e9bf971312ad27a79db113879"
+    },
+    {
+      "arquivo": "js/paginas/pedidos.js",
+      "sha256": "3ff7f3be29ec0dff0a5effd54a59e8b953980c1eba49f1629ae3e38ced1996e2"
+    },
+    {
+      "arquivo": "js/aplicacao.js",
+      "sha256": "941bad2a6bdd7b0b1016a620460921a90e721c94c8abc53ada9639a7dcb3417b"
+    },
+    {
+      "arquivo": "index.html",
+      "sha256": "b0a7823160ef15e568491d437fa0bb45c79c474cb382e89c997a02fbcaa62b5b"
+    },
+    {
+      "arquivo": "estilos/ajustes-previa.css",
+      "sha256": "0cb22d92817c9bebfe99b6b561289b15a1fddc8baf15993fcc1d385c4cb776dd"
+    },
+    {
+      "arquivo": "ferramentas/preparar-previa.cjs",
+      "sha256": "56939f2a03cdc38cc2fd5c796f38998adb878fd29494d83814b608ef91d05e52"
+    }
+  ],
+  "resultado": "aprovado na interface; sem alterações de autenticação/banco",
+  "verificacoesFinais": {
+    "data": "2026-11-23T16:24:09.886Z",
+    "fontesEPacoteConferidos": true,
+    "sintaxeEDiffAprovados": true,
+    "modulos": {
+      "comando": "npm.cmd run testar:modulos",
+      "codigoSaida": 0,
+      "quantidade": 48
+    },
+    "linksConferidos": 129,
+    "revisaoVisual": [
+      "Minha conta 390/1440px",
+      "Pedidos sem bloco de visitante 390px"
+    ],
+    "conferenciaDaInterfaceCodigoSaida": 0
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "data": "2026-11-19",
+  "ambiente": "supabase_local_docker",
+  "api": {
+    "comando": "npm.cmd run testar:enderecos-locais",
+    "saida": 0,
+    "credenciais": "Somente chave publicável e sessões dos dois números fictícios locais; tokens mantidos somente em memória.",
+    "casos_aprovados": [
+      "Visitante sem leitura/criação/alteração/exclusão, recusado por permissão 42501.",
+      "Cliente A e B gravam/leem/atualizam somente o próprio endereço.",
+      "Segundo endereço por cliente recusado: 409/23505.",
+      "Listagem e consulta do endereço alheio não retornam registros.",
+      "Alteração alheia não afeta registros; filtro amplo afeta somente o próprio endereço.",
+      "Proprietário/data imutáveis e exclusão não concedida ao cliente.",
+      "Valores inválidos recusados: HTTP 400 com 23502/23514; endereço válido preservado.",
+      "Limites máximos válidos, número com letra/S/N e complemento ausente aceitos.",
+      "Metadados administrativos forjados, inclusive em JWT renovado, não autorizam leitura/escrita alheia."
+    ],
+    "validacoes_invalidas_rejeitadas": 41,
+    "sessoes_de_teste_encerradas": true
+  },
+  "banco": "127.0.0.1:54322",
+  "migracao": "20261119000100_criar_enderecos_clientes.sql",
+  "sha256_migracao": "cb011f2886da3a520798d8fd29a6d232992212cf522394eedd106ba739e6622d",
+  "perfil_anterior_inalterado_sha256": "92c81541c323aeaab70613be48c5e511f2248ed26d8406227aacfcecb277f078",
+  "inicializacao": {
+    "comando": "npm.cmd run banco:iniciar",
+    "saida": 0,
+    "firewall_conferido_pelo_iniciador": true,
+    "log_corrigido": "O início anterior exibiu a saída da CLI com credenciais locais. O apoio iniciar-stack-local.cjs passou a capturá-la somente em memória. Nova execução exibiu apenas estado e endereços locais, sem as credenciais."
+  },
+  "aplicacao": {
+    "comando": "npm.cmd run banco:migrar",
+    "saida": 0,
+    "sem_seed": true,
+    "sem_reset": true
+  },
+  "auditoria_enderecos": {
+    "comando": "node node_modules/supabase/dist/supabase.js db query --read-only --file supabase/verificacoes/enderecos_clientes.sql --output-format json",
+    "saida": 0,
+    "rls_habilitado": true,
+    "rls_forcado": true,
+    "visitante_sem_concessoes": true,
+    "publico_sem_concessoes": true,
+    "cliente_pode_consultar": true,
+    "cliente_sem_escrita_irrestrita": true,
+    "cliente_pode_inserir_identidade": true,
+    "identidade_imutavel": true,
+    "data_gerada_no_banco": true,
+    "data_imutavel": true,
+    "campos_endereco_editaveis": true,
+    "tres_politicas": true,
+    "versao_registrada_uma_vez": true
+  },
+  "auditoria_perfis_existentes": {
+    "consulta": "supabase/verificacoes/perfis_clientes.sql",
+    "saida": 0,
+    "indicadores_true": 13
+  },
+  "estado_depois": {
+    "enderecos_ficticios": 2,
+    "versoes_aplicadas": 2,
+    "registros_nova_versao": 1
+  },
+  "simulacao_final": {
+    "comando": "node node_modules/supabase/dist/supabase.js db push --skip-vault --dry-run --output-format json",
+    "saida": 0,
+    "upToDate": true,
+    "migrations": [],
+    "seeds": [],
+    "roles": []
+  },
+  "limites": [
+    "Somente banco local e dados fictícios criados pelo teste da API.",
+    "Tela de endereço e fechamento ainda usam armazenamento no navegador; integração será outra etapa.",
+    "Migração de endereço não aplicada no banco hospedado; nenhuma chamada ao projeto online foi necessária nesta etapa.",
+    "Pedidos, catálogo, administrador, anexos, Twilio e CAPTCHA não foram alterados.",
+    "Validações comprovam formato/tamanho; existência física do endereço não foi verificada.",
+    "Verificação externa das portas locais 54321/54322 continua pendente; não se conclui isolamento de rede completo somente pela regra."
+  ]
+}

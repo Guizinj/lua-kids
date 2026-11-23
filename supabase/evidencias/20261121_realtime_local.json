@@ -1,0 +1,842 @@
+{
+  "data": "2026-11-21T21:01:00.988Z",
+  "ambiente": "Docker Lua Kids + REST/WebSocket + Chrome isolado",
+  "comando": "npm.cmd run testar:realtime-local",
+  "codigoSaida": 0,
+  "resultado": "aprovado",
+  "auditoria": {
+    "cliente_sem_escrita": true,
+    "dono_e_sessao_na_politica": true,
+    "funcoes_restritas": true,
+    "leitura_autenticada": true,
+    "migracao_unica": true,
+    "operador_api_sem_escrita": true,
+    "publicacao_sem_delete": true,
+    "rls_forcado": true,
+    "somente_avisos_publicados": true,
+    "somente_tres_campos": true,
+    "tres_gatilhos": true,
+    "visitante_sem_leitura": true
+  },
+  "cenarios": [
+    "Auditoria: 12 verificações de publicação mínima, RLS forçado, sessão, concessões e gatilhos aprovadas.",
+    "WebSocket real: A/B/C recebem apenas o sinal da própria conta; filtro amplo e filtro de B para A não vazam eventos; visitante sem eventos. Sem dados de pedidos nos eventos.",
+    "REST direto: leitura própria e recusa de leitura alheia/escrita inclusive por C; função privada indisponível e JWT adulterado recusado.",
+    "Token renovado pela API Auth e atualizado no WebSocket continua recebendo os avisos próprios. Expiração natural prolongada não simulada.",
+    "Dois navegadores separados: pedido novo aparece no painel e confirmação aparece no cliente, sem recarga/foco; busca, status e foco preservados.",
+    "Anexar, substituir e remover comprovante atualizam o cliente automaticamente; a URL em memória da versão antiga foi revogada.",
+    "Rede realmente desligada pelo DevTools: aviso visível e mudança perdida recuperada ao reconectar, sem recarregar.",
+    "503 simulado na leitura mostra aviso e se recupera pela tentativa automática, sem ação do usuário.",
+    "Mudança recebida durante leitura atrasada provoca nova consulta e termina com o estado mais recente.",
+    "Envio/entrega e cancelamento chegam automaticamente; reserva devolvida uma vez. Aviso não remove input de arquivo aberto e cancelar libera a tela.",
+    "Revogar/restaurar C avisa sua sessão aberta; painel perde/recupera acesso e C revogado não recebe sinais posteriores de pedidos alheios.",
+    "Troca A→B descarta resposta atrasada e canal anterior; saída encerra acompanhamento e limpa pedidos. Sacola preservada.",
+    "Mesmo JWT e WebSocket após logout: sessão encerrada não lê nem recebe avisos novos.",
+    "Interface sem exceções ou transbordamento em 390/1440px; capturas registradas.",
+    "Fixtures/arquivos removidos; registros comerciais anteriores preservados. Sequências de aviso seguem monotônicas."
+  ],
+  "chamadas": [
+    {
+      "rota": "/auth/v1/verify",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200
+    },
+    {
+      "rota": "/auth/v1/verify",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200
+    },
+    {
+      "rota": "/auth/v1/verify",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "GET",
+      "perfil": "visitante",
+      "status": 401
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "GET",
+      "perfil": "A",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "PATCH",
+      "perfil": "A",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "DELETE",
+      "perfil": "A",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/rpc/sinalizar_contas_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 404
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "PATCH",
+      "perfil": "B",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "DELETE",
+      "perfil": "B",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/rpc/sinalizar_contas_pedido",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 404
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "PATCH",
+      "perfil": "C",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "DELETE",
+      "perfil": "C",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/rpc/sinalizar_contas_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 404
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "GET",
+      "perfil": "adulterado",
+      "status": 401
+    },
+    {
+      "rota": "/auth/v1/token",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "DELETE",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/avancar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/avancar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/avancar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/cancelar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/registrar_pedido",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/pedidos_clientes",
+      "metodo": "GET",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403
+    },
+    {
+      "rota": "/rest/v1/atualizacoes_contas",
+      "metodo": "GET",
+      "perfil": "B",
+      "status": 200
+    },
+    {
+      "rota": "/rest/v1/rpc/cancelar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "A",
+      "status": 204
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "B",
+      "status": 403
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 204
+    }
+  ],
+  "assinaturas": [
+    {
+      "perfil": "A",
+      "estado": "SUBSCRIBED"
+    },
+    {
+      "perfil": "B",
+      "estado": "SUBSCRIBED"
+    },
+    {
+      "perfil": "C",
+      "estado": "SUBSCRIBED"
+    },
+    {
+      "perfil": "B-filtro-A",
+      "estado": "SUBSCRIBED"
+    },
+    {
+      "perfil": "visitante",
+      "estado": "SUBSCRIBED"
+    },
+    {
+      "perfil": "A",
+      "estado": "CLOSED"
+    },
+    {
+      "perfil": "B",
+      "estado": "CLOSED"
+    },
+    {
+      "perfil": "C",
+      "estado": "CLOSED"
+    },
+    {
+      "perfil": "B-filtro-A",
+      "estado": "CLOSED"
+    },
+    {
+      "perfil": "visitante",
+      "estado": "CLOSED"
+    }
+  ],
+  "recusasSemDados": [
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    },
+    {
+      "perfil": "visitante",
+      "erros": [
+        "Error 401: Unauthorized"
+      ]
+    }
+  ],
+  "eventos": [
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "B",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    }
+  ],
+  "interface": {
+    "navegadoresIsolados": 2,
+    "semExcecoes": true,
+    "larguras": [
+      390,
+      1440
+    ],
+    "offlineReal": true,
+    "consultaAtrasada": true
+  },
+  "dadosAnterioresPreservados": true,
+  "avisoSobreLimpeza": "Sequências/data dos avisos das contas fictícias podem avançar e suas linhas mínimas permanecem; não restaurar versões para trás. Dados comerciais comparados integralmente.",
+  "sha256": {
+    "supabase/config.toml": "9ac5d4608f2ef5bcb3232894f3174b916bf6ce1bc54405bbbb26934f925bee5d",
+    "supabase/migrations/20261121000200_criar_atualizacoes_contas.sql": "9df83d345039eaf7a51e334cbe28521096dabcd924b1aa96776d69f3a100045a",
+    "supabase/verificacoes/atualizacoes_contas.sql": "55f6a7bc1c235da301089a2b3c186146fd1a25b1fea8cc864fe1cee0abd4b6ff",
+    "js/servicos/autenticacao.js": "15fa0dedc7b6fcbffeb3ea52b3dd9734e4bec362ac41ef865fd4d4223e64c48e",
+    "js/servicos/atualizacoes-conta.js": "81e3e64282840a2b13dafd68d236ba3c48309312e5025cbf3eb3707e4c7d477e",
+    "js/servicos/comprovantes-conta.js": "1126214fd193127691b9c5f3f1eef2d775b36c98bbd72e5b719e4a94686de5b7",
+    "js/eventos.js": "f97315625c63e4604b09bc0adf990a9a90a2441d5a5a71d4426ac981d764cafb",
+    "js/aplicacao.js": "55dbb8211093edc826ada6ce7da20d5308609a67d055107300893d41d534620a",
+    "index.html": "3507a9678230516d1782022f698614bab68212b034202982694e5a9b423e951d",
+    "testes/verificar-realtime-local.cjs": "5cc065d2e881cb90a8b5c896424056b113e79e0b224ebfa7359e7e4169be9620"
+  },
+  "limites": [
+    "Somente Docker; nenhuma consulta/aplicação online ou SMS real.",
+    "Dois navegadores no mesmo computador; aparelhos/redes externos e carga/custos não validados.",
+    "Negativas WebSocket observadas após evento positivo e janela de 1,2/2,2 segundos; não representam teste de carga.",
+    "CAPTCHA, produção e expiração natural/renovação prolongada de JWT permanecem pendentes."
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "ambiente": "Supabase online de desenvolvimento",
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "resultado": "aprovado no escopo de catálogo/visitante online",
+  "chamadasDiretas": [
+    {
+      "data": "2026-11-22T01:54:59.949Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/vestido-3-babados-laco/off.jpg",
+      "status": 200,
+      "sha256": "2cf276b0d342e9b0cc5792c6813c41b657d7cb76ec7657a7586f3c7de031297b",
+      "bytes": 99321
+    },
+    {
+      "data": "2026-11-22T01:55:01.685Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/vestido-3-babados-laco/vermelho-editado-ia.png",
+      "status": 200,
+      "sha256": "af55d1c5d25b59c07f508acbe8d05daf308941230d2d0ba8581c02933b39469b",
+      "bytes": 1743731
+    },
+    {
+      "data": "2026-11-22T01:55:03.578Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/vestido-3-babados-laco/verde-editado-ia.png",
+      "status": 200,
+      "sha256": "15035cfc6fd66b139c4b0665bfd07f17179cbb9b15bb0fde932a3f84a39ea883",
+      "bytes": 1696694
+    },
+    {
+      "data": "2026-11-22T01:55:05.009Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/conjunto-basico/vermelho.jpg",
+      "status": 200,
+      "sha256": "a337677dc96fd6e9e885d7be9385ba0d6e0fad94a35eb72f24f073a15b4feb2b",
+      "bytes": 123149
+    },
+    {
+      "data": "2026-11-22T01:55:06.687Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/conjunto-basico/amarelo.jpg",
+      "status": 200,
+      "sha256": "3c12a144e470a35c8ebf4d773365d7d690714f14a59884f78bb586dcea5513e6",
+      "bytes": 122130
+    },
+    {
+      "data": "2026-11-22T01:55:07.445Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/conjunto-cereja/conjunto-cereja.jpg",
+      "status": 200,
+      "sha256": "2bb56ea8f7231cec08bc541f34f88cf27df0097946fb8b8e2ca085af4df105bf",
+      "bytes": 117965
+    },
+    {
+      "data": "2026-11-22T01:55:13.367Z",
+      "metodo": "GET",
+      "caminho": "/rest/v1/produtos?select=*",
+      "status": 200,
+      "codigo": null,
+      "registros": 0
+    },
+    {
+      "data": "2026-11-22T01:55:13.575Z",
+      "metodo": "GET",
+      "caminho": "/rest/v1/fotos_produtos?select=*",
+      "status": 200,
+      "codigo": null,
+      "registros": 0
+    },
+    {
+      "data": "2026-11-22T01:55:49.664Z",
+      "metodo": "GET",
+      "caminho": "/rest/v1/produtos?select=*,fotos_produtos(*)&order=id",
+      "status": 200,
+      "codigo": null,
+      "registros": 3
+    },
+    {
+      "data": "2026-11-22T01:55:49.773Z",
+      "metodo": "GET",
+      "caminho": "/rest/v1/fotos_produtos?select=*&order=produto_id,ordem",
+      "status": 200,
+      "codigo": null,
+      "registros": 6
+    },
+    {
+      "data": "2026-11-22T01:55:49.920Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/vestido-3-babados-laco/off.jpg",
+      "status": 200,
+      "sha256": "2cf276b0d342e9b0cc5792c6813c41b657d7cb76ec7657a7586f3c7de031297b",
+      "bytes": 99321
+    },
+    {
+      "data": "2026-11-22T01:55:50.135Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/vestido-3-babados-laco/vermelho-editado-ia.png",
+      "status": 200,
+      "sha256": "af55d1c5d25b59c07f508acbe8d05daf308941230d2d0ba8581c02933b39469b",
+      "bytes": 1743731
+    },
+    {
+      "data": "2026-11-22T01:55:50.264Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/vestido-3-babados-laco/verde-editado-ia.png",
+      "status": 200,
+      "sha256": "15035cfc6fd66b139c4b0665bfd07f17179cbb9b15bb0fde932a3f84a39ea883",
+      "bytes": 1696694
+    },
+    {
+      "data": "2026-11-22T01:55:50.326Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/conjunto-basico/vermelho.jpg",
+      "status": 200,
+      "sha256": "a337677dc96fd6e9e885d7be9385ba0d6e0fad94a35eb72f24f073a15b4feb2b",
+      "bytes": 123149
+    },
+    {
+      "data": "2026-11-22T01:55:50.378Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/conjunto-basico/amarelo.jpg",
+      "status": 200,
+      "sha256": "3c12a144e470a35c8ebf4d773365d7d690714f14a59884f78bb586dcea5513e6",
+      "bytes": 122130
+    },
+    {
+      "data": "2026-11-22T01:55:50.437Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/conjunto-cereja/conjunto-cereja.jpg",
+      "status": 200,
+      "sha256": "2bb56ea8f7231cec08bc541f34f88cf27df0097946fb8b8e2ca085af4df105bf",
+      "bytes": 117965
+    },
+    {
+      "data": "2026-11-22T01:55:50.578Z",
+      "metodo": "POST",
+      "caminho": "/rest/v1/produtos",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "data": "2026-11-22T01:55:50.670Z",
+      "metodo": "PATCH",
+      "caminho": "/rest/v1/produtos?id=eq.vestido-3-babados-laco",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "data": "2026-11-22T01:55:50.783Z",
+      "metodo": "DELETE",
+      "caminho": "/rest/v1/produtos?id=eq.conferencia-online-inexistente",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "data": "2026-11-22T01:55:50.875Z",
+      "metodo": "POST",
+      "caminho": "/rest/v1/fotos_produtos",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "data": "2026-11-22T01:55:50.973Z",
+      "metodo": "PATCH",
+      "caminho": "/rest/v1/fotos_produtos?produto_id=eq.vestido-3-babados-laco&ordem=eq.0",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "data": "2026-11-22T01:55:51.066Z",
+      "metodo": "DELETE",
+      "caminho": "/rest/v1/fotos_produtos?produto_id=eq.conferencia-online-inexistente",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "data": "2026-11-22T01:55:51.238Z",
+      "metodo": "POST",
+      "caminho": "/storage/v1/object/fotos-produtos/vestido-3-babados-laco/off.jpg",
+      "status": 400,
+      "codigo": "AccessDenied"
+    },
+    {
+      "data": "2026-11-22T01:55:51.515Z",
+      "metodo": "PUT",
+      "caminho": "/storage/v1/object/fotos-produtos/vestido-3-babados-laco/off.jpg",
+      "status": 400,
+      "codigo": "AccessDenied"
+    },
+    {
+      "data": "2026-11-22T01:55:51.648Z",
+      "metodo": "POST",
+      "caminho": "/storage/v1/object/list/fotos-produtos",
+      "status": 200,
+      "codigo": null,
+      "registros": 0
+    },
+    {
+      "data": "2026-11-22T01:55:51.770Z",
+      "metodo": "GET",
+      "caminho": "/rest/v1/perfis_clientes?select=*&limit=1",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "data": "2026-11-22T01:55:51.928Z",
+      "metodo": "GET",
+      "caminho": "/rest/v1/enderecos_clientes?select=*&limit=1",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "data": "2026-11-22T01:55:52.050Z",
+      "metodo": "POST",
+      "caminho": "/rest/v1/rpc/lista_catalogo_valida",
+      "status": 404,
+      "codigo": "PGRST202"
+    },
+    {
+      "data": "2026-11-22T01:55:52.204Z",
+      "metodo": "GET",
+      "caminho": "/auth/v1/settings",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "data": "2026-11-22T01:55:54.460Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/fotos-produtos/vestido-3-babados-laco/off.jpg",
+      "status": 200,
+      "sha256": "2cf276b0d342e9b0cc5792c6813c41b657d7cb76ec7657a7586f3c7de031297b",
+      "bytes": 99321
+    }
+  ],
+  "limites": [
+    "Não publica nem altera o frontend; a prévia continua no Docker.",
+    "Sem usuários/pedidos fictícios, OTP, SMS, CAPTCHA ou migrações posteriores ao catálogo.",
+    "Testes autenticados A/B online, produção e estoque para vendas continuam pendentes.",
+    "Fotos de divulgação são públicas por URL; não são comprovantes privados."
+  ],
+  "migracoes": [
+    {
+      "nome": "20261119000000_criar_perfis_clientes.sql",
+      "sha256": "92c81541c323aeaab70613be48c5e511f2248ed26d8406227aacfcecb277f078"
+    },
+    {
+      "nome": "20261119000100_criar_enderecos_clientes.sql",
+      "sha256": "cb011f2886da3a520798d8fd29a6d232992212cf522394eedd106ba739e6622d"
+    },
+    {
+      "nome": "20261119000200_criar_catalogo_produtos.sql",
+      "sha256": "011501b186a344e8cfecba5ad5b7f9d2431d89f6cad13a479408c65c4072fda4"
+    },
+    {
+      "nome": "20261119000300_identificar_unidades_comerciais.sql",
+      "sha256": "e2624c65e061772c378ca562dacd3495d357a360f25db0c90d886cc3c2effa21"
+    },
+    {
+      "nome": "20261119000400_identificar_premium_e_cor_unica.sql",
+      "sha256": "1ee4d68a49995d09233d9c4a3488bcffb9d37525a03a75e6c03f9d35b5b7d340"
+    }
+  ],
+  "antes": {
+    "bucket_existe": false,
+    "catalogo_existe": false,
+    "enderecos": 0,
+    "perfis": 0,
+    "tabelas": [
+      "enderecos_clientes",
+      "perfis_clientes"
+    ],
+    "versoes": [
+      "20261119000000",
+      "20261119000100"
+    ]
+  },
+  "simulacao": {
+    "data": "2026-11-22T01:54:07.729Z",
+    "migraçõesPendentes": [
+      "20261119000200_criar_catalogo_produtos.sql",
+      "20261119000300_identificar_unidades_comerciais.sql",
+      "20261119000400_identificar_premium_e_cor_unica.sql"
+    ],
+    "configLocalNaoCopiada": true,
+    "semSeedsSemPapeisSemVault": true
+  },
+  "atualizadoEm": "2026-11-22T01:55:56.742Z",
+  "aplicacaoCLI": {
+    "data": "2026-11-22T01:54:12.373Z",
+    "migracoes": [
+      "20261119000200_criar_catalogo_produtos.sql",
+      "20261119000300_identificar_unidades_comerciais.sql",
+      "20261119000400_identificar_premium_e_cor_unica.sql"
+    ]
+  },
+  "auditorias": {
+    "catalogo": {
+      "bucket_fotos_publico_com_limites": true,
+      "clientes_sem_escrita_fotos": true,
+      "clientes_sem_escrita_produtos": true,
+      "fotos_rls_forcado": true,
+      "leitura_catalogo_concedida": true,
+      "leitura_fotos_concedida": true,
+      "migracao_catalogo_unica": true,
+      "preco_e_pecas_gerados": true,
+      "produtos_rls_forcado": true,
+      "sem_produtos_demonstrativos": true,
+      "somente_politica_leitura_fotos": true,
+      "somente_politica_leitura_produtos": true,
+      "storage_sem_politicas_para_clientes": true,
+      "validacao_interna_sem_acesso_cliente": true
+    },
+    "perfis_clientes": {
+      "cliente_pode_atualizar_nome": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_id": true,
+      "cliente_pode_inserir_nome": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "visitante_sem_concessoes": true
+    },
+    "enderecos_clientes": {
+      "campos_endereco_editaveis": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    },
+    "adicionais": {
+      "classificacao_existente": true,
+      "composicao_existente": true,
+      "restricoes_existentes": true
+    }
+  },
+  "rascunhosReaisOcultosPelaAPI": {
+    "produtos": 3,
+    "fotos": 6,
+    "semFixtures": true,
+    "verificado": true
+  },
+  "cadastro": {
+    "data": "2026-11-22T01:55:16.375Z",
+    "ids": [
+      "vestido-3-babados-laco",
+      "conjunto-basico",
+      "conjunto-cereja"
+    ],
+    "fotos": [
+      {
+        "caminho": "vestido-3-babados-laco/off.jpg",
+        "sha256": "2cf276b0d342e9b0cc5792c6813c41b657d7cb76ec7657a7586f3c7de031297b",
+        "bytes": 99321
+      },
+      {
+        "caminho": "vestido-3-babados-laco/vermelho-editado-ia.png",
+        "sha256": "af55d1c5d25b59c07f508acbe8d05daf308941230d2d0ba8581c02933b39469b",
+        "bytes": 1743731
+      },
+      {
+        "caminho": "vestido-3-babados-laco/verde-editado-ia.png",
+        "sha256": "15035cfc6fd66b139c4b0665bfd07f17179cbb9b15bb0fde932a3f84a39ea883",
+        "bytes": 1696694
+      },
+      {
+        "caminho": "conjunto-basico/vermelho.jpg",
+        "sha256": "a337677dc96fd6e9e885d7be9385ba0d6e0fad94a35eb72f24f073a15b4feb2b",
+        "bytes": 123149
+      },
+      {
+        "caminho": "conjunto-basico/amarelo.jpg",
+        "sha256": "3c12a144e470a35c8ebf4d773365d7d690714f14a59884f78bb586dcea5513e6",
+        "bytes": 122130
+      },
+      {
+        "caminho": "conjunto-cereja/conjunto-cereja.jpg",
+        "sha256": "2bb56ea8f7231cec08bc541f34f88cf27df0097946fb8b8e2ca085af4df105bf",
+        "bytes": 117965
+      }
+    ],
+    "estoqueGradesPorModelo": 10,
+    "estoqueSomenteDesenvolvimento": true,
+    "semImportarClientesPedidosOuAuth": true
+  },
+  "depois": {
+    "bucket_existe": true,
+    "catalogo_existe": true,
+    "enderecos": 0,
+    "perfis": 0,
+    "tabelas": [
+      "enderecos_clientes",
+      "fotos_produtos",
+      "perfis_clientes",
+      "produtos"
+    ],
+    "versoes": [
+      "20261119000000",
+      "20261119000100",
+      "20261119000200",
+      "20261119000300",
+      "20261119000400"
+    ]
+  },
+  "dadosPreservados": true,
+  "semClientesPedidosFicticios": true,
+  "fontes": [
+    {
+      "nome": "ferramentas/catalogo-online.cjs",
+      "sha256": "f9a1725a5812b2cebef89433721d53a30a6884e9b4e4d3a017f561ba63ea7ee2"
+    },
+    {
+      "nome": "supabase/verificacoes/catalogo.sql",
+      "sha256": "e0c6768724012a43ba3e2caf9950a6f17cab0303c85935858a9b1a797dc37909"
+    },
+    {
+      "nome": "catalogo/recebidos/vestido-3-babados-laco/produto.json",
+      "sha256": "1bf181d8d56893d0556c3e5fd9a81c5b5d5e605b29f122edfe81c2088ac7d2d5"
+    },
+    {
+      "nome": "catalogo/recebidos/conjunto-basico/produto.json",
+      "sha256": "24f0f5b9154ced713794fcada66821ed24cf1dfa1d7140df079ad9068f4842bf"
+    },
+    {
+      "nome": "catalogo/recebidos/conjunto-cereja/produto.json",
+      "sha256": "b0e84c6645186ab52a68222ec5cf148a2e93b6b4e5334639a1ae3f0f1fdc65f3"
+    }
+  ],
+  "simulacaoFinal": {
+    "data": "2026-11-22T01:56:59.415Z",
+    "upToDate": true,
+    "migracoesPendentes": [],
+    "escopo": "Pasta preparada com somente as cinco primeiras migrações; demais versões continuam pendentes."
+  },
+  "verificacoesLocais": {
+    "sintaxeFerramenta": "node --check ferramentas/catalogo-online.cjs: saída 0",
+    "hashesFontesESql": true,
+    "linksDocumentacao": true,
+    "frontendSemAlteracoesNestaEtapa": true,
+    "regressaoVisualNaoRepetida": "Nenhum HTML/CSS/JavaScript do frontend alterado."
+  }
+}

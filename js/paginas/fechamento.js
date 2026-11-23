@@ -20,6 +20,7 @@
 
   let temporizadorRascunho;
   let destinosInformados = new Set();
+  let envioPendente = false;
 
   /** Cada entrada no fechamento inicia uma visita; avisos não abrem a cada tecla. */
   function iniciarAvisosEntrega() {
@@ -52,6 +53,9 @@
    */
   function montarFechamento() {
     const { total, pieces, grades } = calcularTotaisSacola();
+    if (LuaKids.sacola.listarIndisponiveis().length)
+      return `<div class="container section">${montarEstadoVazio('bag', 'Revise sua sacola',
+        'Há um modelo que não está disponível no catálogo.', '<button class="button" data-action="cart-open">Revisar sacola</button>')}</div>`;
     if (pieces < 10)
       return /* HTML */ `<div class="container section"
         >${montarEstadoVazio(
@@ -61,9 +65,31 @@
           '<button class="button" data-action="cart-open">Revisar sacola</button>',
         )}</div
       >`;
+    const loginLocal = LuaKids.autenticacao?.ativa;
+    const conta = loginLocal ? LuaKids.autenticacao.obterConta() : null;
+    if (loginLocal && !conta.id) return LuaKids.acesso.montarConvite('finalizar');
     const draft = obterEstado().checkoutDraft || {};
     const profile = obterEstado().profile || {};
-    const value = (key) => draft[key] ?? profile[key] ?? '';
+    const value = (key) => {
+      if (loginLocal && key === 'name') return conta.nome;
+      if (loginLocal && key === 'phone') return conta.telefone;
+      if (loginLocal) return draft[key] ?? conta.endereco?.[key] ?? '';
+      return draft[key] ?? profile[key] ?? '';
+    };
+    const comprador = loginLocal ? `<div class="comprador-confirmado">
+      <p><strong>Comprando como ${escaparHTML(conta.nome || 'cliente')}</strong></p>
+      <p>Celular confirmado: ${escaparHTML(conta.telefone)}</p>
+      <input type="hidden" name="phone" value="${escaparHTML(conta.telefone)}">
+      ${conta.nome ? `<input type="hidden" name="name" value="${escaparHTML(conta.nome)}">` :
+        montarCampo('name', 'Como podemos chamar você?', { autocomplete: 'name', attrs: 'maxlength="120" minlength="1"' })}
+      <a class="text-link" href="#/conta?voltar=finalizar">Editar meu nome</a>
+      <p class="small-print">Seu acesso é real no ambiente local. Este pedido continua sendo apenas um teste, sem envio à loja.</p></div>` :
+      `<div class="notice" style="margin-bottom:23px">Esta é uma demonstração sem login. Use dados fictícios.</div>
+      <div class="form-grid">${montarCampo('name', 'Nome completo', {
+        value: value('name'), autocomplete: 'name', attrs: 'maxlength="100" minlength="3"', placeholder: 'Como podemos chamar você?',
+      })}${montarCampo('phone', 'WhatsApp com DDD', { value: value('phone'),
+        attrs: 'type="tel" inputmode="tel" maxlength="20"', autocomplete: 'tel', placeholder: '(81) 90000-0000',
+      })}</div>`;
     const ufs = [
       'AC',
       'AL',
@@ -101,33 +127,18 @@
           >Preencha os dados para experimentar o fechamento. O pagamento será combinado
           diretamente com a loja pelo WhatsApp.</p
         ></div
-      ><div class="form-layout"
-        ><form id="checkout-form"
+      ><div id="envio-pedido-pendente">${LuaKids.pedidosConta?.ativo ? LuaKids.pedidosConta.montarAvisoPendente() : ''}</div><div class="form-layout"
+        ><form id="checkout-form" ${envioPendente ? 'inert aria-busy="true"' : ''}
           ><details class="panel-card etapa-fechamento" id="etapa-comprador"
             ><summary
               ><span class="etapa-textos"
-                ><span class="etapa-titulo">01 · Quem está comprando?</span
+                ><span class="etapa-titulo">01 · ${loginLocal ? 'Comprando com sua conta' : 'Quem está comprando?'}</span
                 ><span class="resumo-etapa" id="resumo-comprador"
                   >Confira nome e WhatsApp.</span
                 ></span
               >${montarIcone('arrow')}</summary
             ><div class="conteudo-etapa"
-              ><div class="notice" style="margin-bottom:23px"
-                >Esta é uma demonstração sem login. Use dados fictícios. O acesso real dos
-                clientes será definido na próxima etapa.</div
-              ><div class="form-grid"
-                >${montarCampo('name', 'Nome completo', {
-                  value: value('name'),
-                  autocomplete: 'name',
-                  attrs: 'maxlength="100" minlength="3"',
-                  placeholder: 'Como podemos chamar você?',
-                })}${montarCampo('phone', 'WhatsApp com DDD', {
-                  value: value('phone'),
-                  attrs: 'type="tel" inputmode="tel" maxlength="20"',
-                  autocomplete: 'tel',
-                  placeholder: '(81) 90000-0000',
-                })}</div
-              ></div
+              >${comprador}</div
             ></details
           ><details class="panel-card etapa-fechamento" id="etapa-endereco"
             ><summary
@@ -139,10 +150,10 @@
               >${montarIcone('arrow')}</summary
             ><div class="conteudo-etapa"
               ><p class="small-print"
-                >${profile.street
+                >${(loginLocal ? conta.endereco?.street : profile.street)
                   ? 'Seu endereço salvo já está preenchido. Você pode usar outro neste pedido.'
                   : 'Informe o endereço de entrega.'}
-                <a class="text-link" href="#/endereco">Meu endereço</a></p
+                <a class="text-link" href="#/endereco">Meu endereço</a>${conta?.erroEndereco ? ' Não foi possível recuperar o endereço salvo. Você pode preencher o destino ou tentar novamente em Meu endereço.' : ''}</p
               ><div class="form-grid"
                 >${montarCampo('cep', 'CEP', {
                   value: value('cep'),
@@ -167,7 +178,7 @@
                   ></label
                 >${montarCampo('neighborhood', 'Bairro', {
                   value: value('neighborhood'),
-                  attrs: 'maxlength="100"',
+                  attrs: 'maxlength="160"',
                   placeholder: 'Seu bairro',
                 })}${montarCampo('street', 'Rua / avenida', {
                   value: value('street'),
@@ -182,7 +193,7 @@
                 })}${montarCampo('complement', 'Complemento', {
                   value: value('complement'),
                   optional: true,
-                  attrs: 'maxlength="120"',
+                  attrs: 'maxlength="160"',
                   autocomplete: 'address-line2',
                   placeholder: 'Apartamento, referência…',
                 })}</div
@@ -219,7 +230,7 @@ ${escaparHTML(draft.notes || '')}</textarea
                     name="saveAddress"
                     ${draft.saveAddress === true ? 'checked' : ''}
                   />
-                  Salvar ou atualizar este endereço na minha conta demonstrativa.</label
+                  ${loginLocal ? 'Salvar ou atualizar este endereço na minha conta.' : 'Salvar ou atualizar este endereço na minha conta demonstrativa.'}</label
                 ></div
               ></div
             ></details
@@ -232,8 +243,8 @@ ${escaparHTML(draft.notes || '')}</textarea
           ><div class="summary-row"><span>Entrega</span><span id="delivery-summary"></span></div
           ><div class="summary-row total"
             ><span>Subtotal dos produtos</span><strong>${formatarDinheiro(total)}</strong></div
-          ><button type="submit" form="checkout-form" class="button full"
-            >Criar pedido de demonstração ${montarIcone('arrow')}</button
+          ><button type="submit" form="checkout-form" class="button full" ${envioPendente ? 'disabled' : ''}
+            >${LuaKids.pedidosConta?.ativo ? 'Registrar pedido de teste' : 'Criar pedido de demonstração'} ${montarIcone('arrow')}</button
           ><p class="small-print"
             >O pedido ficará aguardando confirmação. As grades só serão reservadas quando o dono
             confirmar no painel. Fora de Caruaru, o subtotal não inclui o transporte.</p
@@ -277,7 +288,7 @@ ${escaparHTML(draft.notes || '')}</textarea
     const valor = (nome) => campos[nome].value.trim();
     const telefone = LuaKids.utilitarios.somenteDigitos(valor('phone'));
     campos.phone.setCustomValidity(
-      telefone && !/^[1-9]\d{9,10}$/.test(telefone)
+      !LuaKids.autenticacao?.ativa && telefone && !/^[1-9]\d{9,10}$/.test(telefone)
         ? 'Informe um WhatsApp com DDD e 10 ou 11 dígitos.'
         : '',
     );
@@ -317,16 +328,62 @@ ${escaparHTML(draft.notes || '')}</textarea
   /**
    * Valida o formulário nativo e delega a criação ao serviço de pedidos antes de navegar.
    */
-  function enviarFormulario(formulario) {
+  async function enviarFormulario(formulario) {
+    if (envioPendente || formulario.dataset.enviando === 'true') return;
     if (!formulario.reportValidity()) return;
     const valores = Object.fromEntries(new FormData(formulario));
+    const identidadeEsperada = LuaKids.autenticacao?.ativa ? LuaKids.autenticacao.obterConta().id : null;
     valores.saveAddress = formulario.elements.saveAddress.checked;
-    const id = criarPedido(valores);
-    // O hashchange não deve guardar novamente o formulário de um pedido concluído.
-    formulario.dataset.enviado = 'true';
-    clearTimeout(temporizadorRascunho);
-    renderizarCabecalho();
-    navegar('pedido/' + id + '?novo=1');
+    envioPendente = true;
+    formulario.dataset.enviando = 'true';
+    formulario.inert = true;
+    const botao = selecionar('button[form="checkout-form"][type=submit]');
+    if (botao) botao.disabled = true;
+    try {
+      if (LuaKids.catalogoDados.ativo) {
+        const resumo = () => JSON.stringify(listarItensSacola().map(item => [item.id, item.price, item.sizes, item.tipoUnidade, item.pecasPorUnidade, item.corUnica, item.premium]));
+        const anterior = resumo();
+        salvarRascunho(formulario);
+        if (!await LuaKids.catalogoDados.carregar()) throw new Error(LuaKids.catalogoDados.obterSituacao().erro);
+        LuaKids.armazenamento.atualizarCatalogo();
+        if (anterior !== resumo()) {
+          LuaKids.navegacao.renderizarPagina(false);
+          throw new Error('O catálogo mudou. Confira os preços e tamanhos na sua sacola antes de continuar.');
+        }
+      }
+      if (LuaKids.autenticacao?.ativa) {
+        await LuaKids.autenticacao.atualizarSessao();
+        let conta = LuaKids.autenticacao.obterConta();
+        if (!conta.id || conta.id !== identidadeEsperada)
+          throw new Error('A conta mudou ou saiu. Confira o acesso antes de continuar. Sua sacola está guardada.');
+        if (!conta.nome) await LuaKids.autenticacao.salvarNome(valores.name);
+        conta = LuaKids.autenticacao.obterConta();
+        if (conta.id !== identidadeEsperada) throw new Error('A conta mudou. Confira os dados antes de continuar.');
+        valores.name = conta.nome;
+        valores.phone = conta.telefone;
+        if (valores.saveAddress) await LuaKids.autenticacao.salvarEndereco(valores);
+        if (LuaKids.autenticacao.obterConta().id !== identidadeEsperada)
+          throw new Error('A conta mudou ou saiu. Confira o acesso antes de continuar. Sua sacola está guardada.');
+      }
+      const id = await criarPedido(valores);
+      // O hashchange não deve guardar novamente o formulário de um pedido concluído.
+      formulario.dataset.enviado = 'true';
+      const formularioAtual = selecionar('#checkout-form');
+      if (formularioAtual) formularioAtual.dataset.enviado = 'true';
+      clearTimeout(temporizadorRascunho);
+      renderizarCabecalho();
+      navegar('pedido/' + id + '?novo=1');
+      if (LuaKids.pedidosConta?.ativo && LuaKids.pedidosConta.obterSituacao().aviso)
+        mostrarAviso(LuaKids.pedidosConta.obterSituacao().aviso, true);
+    } finally {
+      envioPendente = false;
+      formulario.dataset.enviando = 'false';
+      formulario.inert = false;
+      const atual = selecionar('#checkout-form');
+      if (atual) { atual.inert = false; atual.removeAttribute('aria-busy'); }
+      const botaoAtual = selecionar('button[form="checkout-form"][type=submit]');
+      if (botaoAtual) botaoAtual.disabled = false;
+    }
   }
   /**
    * Aguarda uma pausa na digitação para evitar gravar a cada tecla e não salva formulários já

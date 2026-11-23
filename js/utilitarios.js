@@ -53,19 +53,25 @@
   /**
    * Procura um modelo sem copiar seus dados. O catálogo é inicializado antes do primeiro uso.
    */
-  const encontrarProduto = (id) => LuaKids.demonstracao.produtos.find((item) => item.id === id);
+  const listarProdutos = () => LuaKids.catalogoDados?.listar() || LuaKids.demonstracao.produtos;
+  const encontrarProduto = (id) => listarProdutos().find((item) => item.id === id);
+  /** Usa somente o item recebido, inclusive snapshots; não infere dados de pedidos antigos. */
+  const formatarUnidadesModelo = (item, quantidade = item.sizes.length) =>
+    `${quantidade} ${item.tipoUnidade === 'conjunto' ? (quantidade === 1 ? 'conjunto' : 'conjuntos') : (quantidade === 1 ? 'peça' : 'peças')}`;
   /**
    * Converte os identificadores de imagem já salvos em pedidos nos novos caminhos em
    * português.
    * Manter as chaves antigas evita quebrar o histórico e a sacola existentes no navegador.
    */
   const caminhoImagem = (name) => {
+    if (LuaKids.catalogoDados?.validarUrlFoto(name)) return name;
     const arquivos = {
       hero: 'colecao-infantil',
       dress: 'vestido',
       set: 'conjunto',
       romper: 'macacao',
     };
+    if (!arquivos[name] && LuaKids.catalogoDados?.ativo) return 'recursos/imagens/logo-original.jpg';
     return 'recursos/imagens/' + (arquivos[name] || 'colecao-infantil') + '.png';
   };
 
@@ -78,6 +84,8 @@
     somenteDigitos,
     normalizarTexto,
     encontrarProduto,
+    listarProdutos,
+    formatarUnidadesModelo,
     caminhoImagem,
   };
 })();

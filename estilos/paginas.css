@@ -170,6 +170,31 @@
   height: 100%;
   object-fit: cover;
 }
+.foto-produto-real img {
+  object-fit: contain;
+}
+.fotos-produto {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.fotos-produto button {
+  width: 76px;
+  height: 88px;
+  padding: 3px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.fotos-produto button[aria-pressed='true'] {
+  border: 2px solid var(--rose);
+}
+.fotos-produto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .detail-photo .favorite-button {
   right: 20px;
   top: 20px;

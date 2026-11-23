@@ -27,6 +27,8 @@
 .amostra-cor {
   width: 15px;
   height: 15px;
+  background-origin: border-box;
+  background-repeat: no-repeat;
   border: 1px solid #352c3030;
   border-radius: 50%;
   flex-shrink: 0;
@@ -563,6 +565,13 @@ dialog::backdrop {
   flex-wrap: wrap;
   gap: 12px;
   margin: 25px 0 15px;
+}
+.painel-minha-conta {
+  max-width: 520px;
+}
+.painel-minha-conta > .acesso-acoes {
+  grid-column: 1 / -1;
+  margin-top: 18px;
 }
 .account-sidebar .atalho-endereco {
   /* No celular, a lateral tem uma coluna de 46px para o avatar. O atalho

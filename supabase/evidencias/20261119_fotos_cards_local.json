@@ -1,0 +1,97 @@
+{
+  "data": "2026-11-19T19:47:04.447Z",
+  "ambiente": "Navegador isolado, catálogo do Docker local",
+  "resultado": "aprovado",
+  "cenarios": [
+    "Setas anterior/próxima e retorno circular por toque em 390px, sem navegar",
+    "Setas anterior/próxima e retorno circular por mouse em 1440px, sem navegar",
+    "Enter aciona a seta e mantém o foco",
+    "Favoritar preserva a foto; adicionar à sacola mantém a grade correta",
+    "Setas funcionam também nos favoritos",
+    "Carrossel e grade inicial sincronizam a foto do mesmo modelo",
+    "Modelo de uma foto permanece sem setas",
+    "Clique na imagem continua abrindo o produto"
+  ],
+  "largurasSemTransbordamento": [
+    390,
+    1440
+  ],
+  "capturas": [
+    ".cache/cards-fotos-390.png",
+    ".cache/cards-fotos-1440.png"
+  ],
+  "excecoesJavascript": 0,
+  "chamadasSupabaseOnline": 0,
+  "modulos": "node testes/verificar-modulos.cjs: saída 0",
+  "escopo": "Apresentação e interação; sem nova migração ou alteração dos dados do banco.",
+  "ajusteMinimalista": {
+    "circuloVisivelPx": 22,
+    "iconePx": 13,
+    "alturaToquePx": 44,
+    "toque390px": true,
+    "mouse1440px": true,
+    "semTransbordamento": true,
+    "capturas": [
+      ".cache/cards-fotos-minimalistas-390.png",
+      ".cache/cards-fotos-minimalistas-1440.png"
+    ],
+    "fotosCarregadasNasCapturas": true
+  },
+  "preenchimentoDasLaterais": {
+    "solicitacao": "Preencher as faixas vazias das laterais dos cards, conforme esclarecimento do usuário",
+    "medidas": [
+      {
+        "largura": 390,
+        "estilos": [
+          {
+            "id": "conjunto-cereja",
+            "enquadramento": "cover",
+            "posicao": "50% 0%",
+            "zoom": "none"
+          },
+          {
+            "id": "conjunto-basico",
+            "enquadramento": "cover",
+            "posicao": "50% 0%",
+            "zoom": "none"
+          },
+          {
+            "id": "vestido-3-babados-laco",
+            "enquadramento": "cover",
+            "posicao": "50% 0%",
+            "zoom": "none"
+          }
+        ]
+      },
+      {
+        "largura": 1440,
+        "estilos": [
+          {
+            "id": "conjunto-cereja",
+            "enquadramento": "cover",
+            "posicao": "50% 0%",
+            "zoom": "none"
+          },
+          {
+            "id": "conjunto-basico",
+            "enquadramento": "cover",
+            "posicao": "50% 0%",
+            "zoom": "none"
+          },
+          {
+            "id": "vestido-3-babados-laco",
+            "enquadramento": "cover",
+            "posicao": "50% 0%",
+            "zoom": "none"
+          }
+        ]
+      }
+    ],
+    "detalheContinuaComFotoInteira": true,
+    "capturas": [
+      ".cache/cards-laterais-preenchidas-390.png",
+      ".cache/cards-laterais-preenchidas-1440.png"
+    ],
+    "alinhamentoPeloTopo": true
+  }
+}

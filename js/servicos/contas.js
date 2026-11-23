@@ -41,7 +41,9 @@
       id: cliente.id || '',
       name: cliente.name || '',
       phone: cliente.phone || '',
-      ...estado.addressesByCustomer[chave],
+      // No modo autenticado, o endereço vem do serviço real e não desta cópia demo.
+      ...((window.LuaKids.autenticacao?.ativa && chave.startsWith('auth-local:'))
+        ? {} : estado.addressesByCustomer[chave]),
     };
     estado.favorites = [...(estado.favoritesByCustomer[chave] || [])];
     estado.checkoutDraft = { ...(estado.draftsByCustomer[chave] || {}) };

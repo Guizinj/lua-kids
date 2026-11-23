@@ -1,0 +1,348 @@
+/** Sessão real do Supabase, isolada dos perfis e pedidos demonstrativos. */
+(() => {
+  'use strict';
+  const LuaKids = window.LuaKids;
+  const configuracao = LuaKids.configuracaoAutenticacao;
+  const ativa = Boolean(configuracao?.habilitada && configuracao.ambiente === 'local' &&
+    location.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(location.hostname) &&
+    new URL(configuracao.url).origin === 'http://127.0.0.1:54321');
+  const numerosDeTeste = ['+12025550101', '+12025550102', '+12025550103'];
+  let cliente;
+  let conta = { carregando: ativa, id: '', nome: '', telefone: '', erro: '', somenteMemoria: false };
+  let versao = 0;
+  let geracaoConta = 0;
+  let temporizadorEvento;
+  let desafio = { telefone: '', proximoEnvio: 0, ocupado: false };
+  const ouvintes = new Set();
+  const chaveDesafio = 'lua-kids:desafio-local:v1';
+
+  function avisar() { for (const ouvinte of ouvintes) ouvinte(); }
+  const obterConta = () => ({ ...conta, endereco: conta.endereco ? { ...conta.endereco } : null });
+  const obterDesafio = () => ({ ...desafio,
+    reenviarEm: Math.max(0, Math.ceil((desafio.proximoEnvio - Date.now()) / 1000)) });
+  function acompanhar(ouvinte) { ouvintes.add(ouvinte); return () => ouvintes.delete(ouvinte); }
+
+  /** Mantém rascunhos separados e nunca usa o perfil local como identidade da sessão. */
+  function projetarConta(novaConta, preservarRascunho = true, enderecoSalvo = null) {
+    novaConta = { endereco: null, erroEndereco: '', ...novaConta };
+    const anterior = conta;
+    if (anterior.id !== novaConta.id) ++geracaoConta;
+    const mudou = anterior.id !== novaConta.id || anterior.nome !== novaConta.nome ||
+      anterior.telefone !== novaConta.telefone ||
+      JSON.stringify(anterior.endereco) !== JSON.stringify(novaConta.endereco) ||
+      anterior.erroEndereco !== novaConta.erroEndereco || Boolean(enderecoSalvo) ||
+      LuaKids.armazenamento.obterEstado().profile.id !== (novaConta.id ? 'auth-local:' + novaConta.id : '');
+    if (mudou) {
+      const formulario = document.querySelector('#checkout-form');
+      let rascunho;
+      if (preservarRascunho && formulario && formulario.dataset.enviado !== 'true') {
+        rascunho = Object.fromEntries(new FormData(formulario));
+        rascunho.saveAddress = formulario.elements.saveAddress.checked;
+      }
+      // Outra aba pode ter gravado um pedido enquanto a consulta ao perfil aguardava.
+      LuaKids.armazenamento.sincronizarEstadoPersistido();
+      LuaKids.armazenamento.alterarEstado(estado => {
+        if (rascunho) estado.draftsByCustomer[anterior.id ? 'auth-local:' + anterior.id : 'visitante'] = rascunho;
+        const chave = 'auth-local:' + novaConta.id;
+        if (enderecoSalvo && novaConta.id && estado.draftsByCustomer[chave])
+          Object.assign(estado.draftsByCustomer[chave], enderecoSalvo);
+        LuaKids.contas.projetarPerfil(estado, novaConta.id ? {
+          id: 'auth-local:' + novaConta.id, name: novaConta.nome, phone: novaConta.telefone,
+        } : {});
+      });
+    }
+    conta = { ...novaConta, somenteMemoria: anterior.somenteMemoria };
+    if (JSON.stringify(anterior) !== JSON.stringify(conta)) avisar();
+  }
+
+  /** Mensagens controladas: não imprime resposta, credenciais ou detalhes internos. */
+  function traduzirErro(erro) {
+    if (erro?.status === 429 || /rate_limit/.test(erro?.code || ''))
+      return new Error('Muitas tentativas. Aguarde um pouco antes de tentar novamente.');
+    if (['otp_expired', 'otp_disabled', 'validation_failed'].includes(erro?.code))
+      return new Error('Código inválido ou expirado. Confira ou solicite outro código.');
+    return new Error('Não foi possível concluir. Confira se o ambiente local está ligado e tente novamente.');
+  }
+
+  /** A identidade é consultada no Auth; a ficha vem do banco protegido por RLS. */
+  async function atualizarSessao() {
+    const atual = ++versao;
+    try {
+      const { data: sessao, error: erroSessao } = await cliente.auth.getSession();
+      if (erroSessao) throw erroSessao;
+      if (!sessao.session) {
+        if (atual === versao) projetarConta({ carregando: false, id: '', nome: '', telefone: '', erro: '' });
+        return;
+      }
+      const { data, error } = await cliente.auth.getUser();
+      if (error) throw error;
+      if (!data.user?.phone_confirmed_at || !numerosDeTeste.includes('+' + data.user.phone))
+        throw new Error('Conta fora dos números de desenvolvimento.');
+      let ficha = await cliente.from('perfis_clientes').select('id,nome').eq('id', data.user.id).maybeSingle();
+      if (ficha.error) throw ficha.error;
+      if (!ficha.data) {
+        ficha = await cliente.from('perfis_clientes').insert({ id: data.user.id }).select('id,nome').single();
+        // Outra aba pode ter criado a ficha durante a consulta.
+        if (ficha.error?.code === '23505')
+          ficha = await cliente.from('perfis_clientes').select('id,nome').eq('id', data.user.id).single();
+        if (ficha.error) throw ficha.error;
+      }
+      let endereco = null, erroEndereco = '';
+      try { endereco = await LuaKids.enderecos.consultar(cliente, data.user.id); }
+      catch (erro) { erroEndereco = erro.message; }
+      if (atual === versao) projetarConta({ carregando: false, id: data.user.id,
+        nome: ficha.data.nome || '', telefone: '+' + data.user.phone, erro: '', endereco, erroEndereco });
+    } catch {
+      if (atual === versao) projetarConta({ carregando: false, id: '', nome: '', telefone: '',
+        erro: 'Não foi possível recuperar sua conta. Confira o ambiente local e tente novamente.' });
+    }
+  }
+
+  async function inicializar() {
+    if (!ativa || cliente) return;
+    // A projeção só muda após recuperar a sessão; abrir outra aba não grava visitante.
+    try {
+      const salvo = JSON.parse(sessionStorage.getItem(chaveDesafio) || 'null');
+      if (salvo && numerosDeTeste.includes(salvo.telefone))
+        desafio = { ...desafio, telefone: salvo.telefone, proximoEnvio: Number(salvo.proximoEnvio) || 0 };
+    } catch { /* O desafio pode recomeçar sem armazenamento; o servidor mantém seus limites. */ }
+    const memoria = new Map();
+    let armazenamento = {
+      getItem: chave => localStorage.getItem(chave),
+      setItem: (chave, valor) => localStorage.setItem(chave, valor),
+      removeItem: chave => localStorage.removeItem(chave),
+    };
+    try {
+      localStorage.setItem('lua-kids:sonda-auth', '1');
+      localStorage.removeItem('lua-kids:sonda-auth');
+    } catch {
+      conta.somenteMemoria = true;
+      armazenamento = { getItem: chave => memoria.get(chave) ?? null,
+        setItem: (chave, valor) => memoria.set(chave, valor), removeItem: chave => memoria.delete(chave) };
+    }
+    cliente = window.supabase.createClient(configuracao.url, configuracao.chavePublicavel, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
+        storageKey: 'lua-kids:auth:local:v1', storage: armazenamento },
+    });
+    cliente.auth.onAuthStateChange((evento) => {
+      if (evento === 'SIGNED_OUT') {
+        ++versao;
+        projetarConta({ carregando: false, id: '', nome: '', telefone: '', erro: '' });
+        return;
+      }
+      if (evento === 'INITIAL_SESSION' || evento === 'TOKEN_REFRESHED' ||
+          (evento === 'SIGNED_IN' && desafio.ocupado)) return;
+      // Não aguardar chamadas ao SDK dentro deste callback: ele usa trava de sessão.
+      clearTimeout(temporizadorEvento);
+      temporizadorEvento = setTimeout(atualizarSessao, 0);
+    });
+    await atualizarSessao();
+  }
+
+  async function solicitarCodigo(telefone) {
+    if (!cliente) throw new Error('Aguarde a inicialização do login.');
+    const normalizado = '+' + String(telefone).replace(/\D/g, '');
+    if (!numerosDeTeste.includes(normalizado))
+      throw new Error('Neste teste, use uma das contas fictícias informadas na tela.');
+    if (desafio.ocupado) throw new Error('Aguarde a solicitação atual.');
+    if (desafio.telefone === normalizado && obterDesafio().reenviarEm)
+      throw new Error('Aguarde o contador antes de solicitar outro código.');
+    desafio.ocupado = true;
+    try {
+      const { error } = await cliente.auth.signInWithOtp({ phone: normalizado,
+        options: { channel: 'sms', shouldCreateUser: true } });
+      if (error) throw traduzirErro(error);
+      desafio = { telefone: normalizado, proximoEnvio: Date.now() + 60000, ocupado: true };
+      try { sessionStorage.setItem(chaveDesafio, JSON.stringify(desafio)); } catch { /* Apenas experiência. */ }
+    } finally { desafio.ocupado = false; }
+  }
+
+  async function confirmarCodigo(codigo) {
+    if (!cliente || !desafio.telefone) throw new Error('Solicite um código primeiro.');
+    if (!/^\d{6}$/.test(codigo)) throw new Error('Informe os seis dígitos do código.');
+    if (desafio.ocupado) throw new Error('Aguarde a solicitação atual.');
+    desafio.ocupado = true;
+    try {
+      const { error } = await cliente.auth.verifyOtp({ phone: desafio.telefone, token: codigo, type: 'sms' });
+      if (error) throw traduzirErro(error);
+      await atualizarSessao();
+      if (!conta.id) throw new Error(conta.erro || 'Tente recuperar sua conta novamente.');
+    } finally { desafio.ocupado = false; }
+  }
+
+  async function salvarNome(nome) {
+    const id = conta.id;
+    const texto = String(nome).trim();
+    if (!id || conta.erro) throw new Error('Entre novamente para salvar seu nome.');
+    if (!texto || texto.length > 120) throw new Error('Informe um nome com até 120 caracteres.');
+    const { data, error } = await cliente.from('perfis_clientes').update({ nome: texto })
+      .eq('id', id).select('id,nome').single();
+    if (error) throw traduzirErro(error);
+    if (conta.id !== id) throw new Error('A conta mudou. Confira o acesso antes de continuar.');
+    ++versao;
+    projetarConta({ ...conta, nome: data.nome });
+  }
+
+  async function sair() {
+    const { error } = await cliente.auth.signOut({ scope: 'local' });
+    if (error) throw traduzirErro(error);
+    ++versao;
+    projetarConta({ carregando: false, id: '', nome: '', telefone: '', erro: '' });
+  }
+
+  async function salvarEndereco(valores) {
+    const id = conta.id, geracao = geracaoConta;
+    if (!cliente || !id || conta.erro) throw new Error('Entre na sua conta para salvar o endereço.');
+    const { data, error } = await cliente.auth.getUser();
+    if (error) throw traduzirErro(error);
+    if (data.user?.id !== id || conta.id !== id || geracao !== geracaoConta)
+      throw new Error('A conta mudou ou saiu. Confira o acesso antes de salvar.');
+    const endereco = await LuaKids.enderecos.salvar(cliente, id, valores);
+    if (conta.id !== id || geracao !== geracaoConta)
+      throw new Error('A conta mudou ou saiu. Confira o acesso antes de continuar.');
+    ++versao; // Uma consulta anterior não deve reaplicar o endereço desatualizado.
+    projetarConta({ ...conta, endereco, erroEndereco: '' }, true, endereco);
+    return { ...endereco };
+  }
+
+  function trocarNumero() {
+    desafio.telefone = '';
+    try { sessionStorage.removeItem(chaveDesafio); } catch { /* Não altera limites do servidor. */ }
+  }
+
+  function restaurarProjecao() {
+    if (ativa) projetarConta({ ...conta }, false);
+  }
+
+  async function consultarFavoritos() {
+    const id = conta.id, geracao = geracaoConta;
+    if (!cliente || !id || conta.erro) throw new Error('Entre na sua conta para consultar os favoritos.');
+    const ids = await LuaKids.favoritosDados.consultar(cliente, id);
+    if (conta.id !== id || geracao !== geracaoConta)
+      throw new Error('A conta mudou. Confira o acesso antes de continuar.');
+    return ids;
+  }
+
+  async function salvarFavorito(produtoId, guardar) {
+    const id = conta.id, geracao = geracaoConta;
+    if (!cliente || !id || conta.erro) throw new Error('Entre na sua conta para salvar os favoritos.');
+    const { data, error } = await cliente.auth.getUser();
+    if (error || data.user?.id !== id || conta.id !== id || geracao !== geracaoConta)
+      throw new Error('A conta mudou ou saiu. Confira o acesso antes de salvar.');
+    const selecionado = await LuaKids.favoritosDados.salvar(cliente, id, produtoId, guardar);
+    if (conta.id !== id || geracao !== geracaoConta)
+      throw new Error('A conta mudou ou saiu. Confira o acesso antes de continuar.');
+    return selecionado;
+  }
+
+  async function consultarPedidos() {
+    const id = conta.id, geracao = geracaoConta;
+    if (!cliente || !id || conta.erro) throw new Error('Entre na sua conta para consultar os pedidos.');
+    const pedidos = await LuaKids.pedidosDados.consultar(cliente, id);
+    if (conta.id !== id || geracao !== geracaoConta) throw new Error('A conta mudou. Confira o acesso antes de continuar.');
+    return pedidos;
+  }
+
+  async function registrarPedido(parametros) {
+    const id = conta.id, geracao = geracaoConta;
+    if (!cliente || !id || conta.erro || parametros.p_cliente_id !== id)
+      throw new Error('Confira sua conta antes de registrar o pedido.');
+    const { data, error } = await cliente.auth.getUser();
+    if (error || data.user?.id !== id || conta.id !== id || geracao !== geracaoConta)
+      throw new Error('A conta mudou ou saiu. Sua sacola está guardada.');
+    const codigo = await LuaKids.pedidosDados.registrar(cliente, parametros);
+    if (conta.id !== id || geracao !== geracaoConta)
+      throw new Error('A conta mudou durante o envio. Confira o envio anterior ao entrar novamente na conta.');
+    return codigo;
+  }
+
+  async function consultarAcessoAdministrativo() {
+    const id = conta.id, geracao = geracaoConta;
+    if (!cliente || !id || conta.erro) throw new Error('Entre na conta administrativa.');
+    const { data, error } = await cliente.rpc('consultar_acesso_administrativo').abortSignal(AbortSignal.timeout(10000));
+    if (error || typeof data !== 'boolean') throw new Error('Não foi possível conferir o acesso administrativo. Tente novamente.');
+    if (conta.id !== id || geracao !== geracaoConta) throw new Error('A conta mudou. Confira o acesso.');
+    return data;
+  }
+
+  async function consultarPedidosAdministrativos() {
+    const id = conta.id, geracao = geracaoConta;
+    if (!await consultarAcessoAdministrativo()) throw new Error('Acesso exclusivo de administrador.');
+    const pedidos = await LuaKids.pedidosDados.consultar(cliente, id, { administracao: true });
+    if (conta.id !== id || geracao !== geracaoConta) throw new Error('A conta mudou. Confira o acesso.');
+    return pedidos;
+  }
+
+  async function alterarPedidoAdministrativo(pedidoId, administradorId, operacao, novoStatus) {
+    const cancelar = operacao === 'cancelar', avancar = operacao === 'avancar';
+    if (avancar && !['preparando', 'enviado', 'entregue'].includes(novoStatus)) throw new Error('Etapa de andamento inválida.');
+    const id = conta.id, geracao = geracaoConta;
+    if (!cliente || !id || id !== administradorId || conta.erro) throw new Error('Confira a conta administrativa.');
+    const { data: identidade, error: erroIdentidade } = await cliente.auth.getUser();
+    if (erroIdentidade || identidade.user?.id !== id || conta.id !== id || geracao !== geracaoConta)
+      throw new Error('A conta mudou. Confira o acesso antes de continuar.');
+    const { data, error } = await cliente.rpc(avancar ? 'avancar_pedido' : cancelar ? 'cancelar_pedido' : 'confirmar_pedido',
+      { p_administrador_id: id, p_pedido_id: pedidoId, ...(avancar ? { p_status: novoStatus } : {}) })
+      .abortSignal(AbortSignal.timeout(15000)).single();
+    if (conta.id !== id || geracao !== geracaoConta) throw new Error('A conta mudou durante a operação. Confira o resultado no painel da conta administrativa.');
+    if (error) throw new Error(['22023','42501'].includes(error.code) ? error.message
+      : 'Não foi possível conferir o resultado. Atualize o painel antes de tentar novamente; repetir a operação não duplica movimentos de estoque.');
+    if (data?.pedido_id !== pedidoId || data.status !== (avancar ? novoStatus : cancelar ? 'cancelado' : 'confirmado') ||
+        cancelar && typeof data.devolveu_estoque !== 'boolean' || avancar && !Number.isFinite(Date.parse(data.alterado_em)))
+      throw new Error('Atualize o painel para conferir o resultado.');
+    return data;
+  }
+  const confirmarPedidoAdministrativo = (pedidoId, administradorId) => alterarPedidoAdministrativo(pedidoId, administradorId, 'confirmar');
+  const cancelarPedidoAdministrativo = (pedidoId, administradorId) => alterarPedidoAdministrativo(pedidoId, administradorId, 'cancelar');
+  const avancarPedidoAdministrativo = (pedidoId, administradorId, status) => alterarPedidoAdministrativo(pedidoId, administradorId, 'avancar', status);
+
+  /** Arquivo trafega pela função autenticada. JWT/SDK continuam privados a este módulo. */
+  async function solicitarComprovante(metodo, pedidoId, referencia, { arquivo, base, contaEsperada } = {}) {
+    const id = conta.id, geracao = geracaoConta;
+    if (!cliente || !id || conta.erro || contaEsperada && contaEsperada !== id) throw new Error('Confira sua conta antes de continuar.');
+    const { data, error } = await cliente.auth.getSession();
+    if (error || !data.session || id !== conta.id || geracao !== geracaoConta) throw new Error('Sua sessão mudou. Entre novamente.');
+    const parametros = new URLSearchParams({ pedido: pedidoId, id: referencia });
+    if (base) parametros.set('base', base);
+    const config = LuaKids.configuracaoAutenticacao;
+    const resposta = await fetch(config.url + '/functions/v1/comprovantes?' + parametros, {
+      method: metodo, headers: { apikey: config.chavePublicavel, Authorization: 'Bearer ' + data.session.access_token,
+        ...(arquivo ? { 'Content-Type': arquivo.type } : {}) }, body: arquivo,
+      cache: 'no-store', signal: AbortSignal.timeout(30000),
+    });
+    if (id !== conta.id || geracao !== geracaoConta) throw new Error('A conta mudou. Confira o resultado ao entrar na conta correspondente.');
+    if (!resposta.ok) {
+      const dados = await resposta.json().catch(() => ({}));
+      throw new Error(typeof dados.erro === 'string' ? dados.erro : 'Não foi possível conferir o comprovante. Atualize o pedido e tente novamente.');
+    }
+    const resultado = metodo === 'GET' ? await resposta.blob() : await resposta.json();
+    if (id !== conta.id || geracao !== geracaoConta) throw new Error('A conta mudou. Confira o acesso.');
+    if (metodo === 'GET' ? resultado.type !== 'image/jpeg' || resultado.size > 1048576 : resultado.concluido !== true)
+      throw new Error('Não foi possível conferir o comprovante. Atualize o pedido.');
+    return resultado;
+  }
+
+  /** O canal entrega só avisos da conta. JWT e cliente SDK permanecem privados. */
+  function acompanharAtualizacoes(aoMudar, aoEstado) {
+    const id = conta.id, geracao = geracaoConta;
+    if (!cliente || !id || conta.erro) throw new Error('Confira sua conta para acompanhar os pedidos.');
+    let encerrado = false;
+    const vigente = () => !encerrado && id === conta.id && geracao === geracaoConta;
+    const canal = cliente.channel('conta-' + id + '-' + crypto.randomUUID(), {
+      config: { postgres_changes_options: { wait: true, timeout: 15000 } },
+    });
+    for (const evento of ['INSERT', 'UPDATE']) canal.on('postgres_changes', {
+      event: evento, schema: 'public', table: 'atualizacoes_contas', filter: 'usuario_id=eq.' + id,
+    }, aviso => { if (vigente() && aviso.new?.usuario_id === id) aoMudar(); });
+    canal.subscribe(estado => { if (vigente()) aoEstado(estado); });
+    return () => {
+      encerrado = true;
+      cliente.removeChannel(canal).catch(() => { /* A próxima conexão refaz a leitura. */ });
+    };
+  }
+
+  LuaKids.autenticacao = { ativa, inicializar, obterConta, obterDesafio, acompanhar, acompanharAtualizacoes,
+    solicitarCodigo, confirmarCodigo, salvarNome, salvarEndereco, sair, atualizarSessao, trocarNumero,
+    restaurarProjecao, consultarFavoritos, salvarFavorito, consultarPedidos, registrarPedido,
+    consultarAcessoAdministrativo, consultarPedidosAdministrativos, confirmarPedidoAdministrativo, cancelarPedidoAdministrativo, avancarPedidoAdministrativo, solicitarComprovante };
+})();

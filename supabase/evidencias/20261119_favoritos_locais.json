@@ -1,0 +1,438 @@
+{
+  "data": "2026-11-19T20:56:18.256Z",
+  "ambiente": "Docker local e navegadores isolados",
+  "resultado": "aprovado",
+  "comando": "node testes/verificar-favoritos-locais.cjs",
+  "migracao": "20261119000500",
+  "sha256Migracao": "afbda572dade8be91b6a8133439248b23636f6ad5004ce014e2a825bfc8822ff",
+  "cenarios": [
+    "Visitante sem leitura, criação, alteração ou exclusão de favoritos pela API.",
+    "Cliente A: dono/data do banco, sem duplicata, produto inválido/rascunho recusado e sem acesso ou alteração alheia.",
+    "Cliente B: dono/data do banco, sem duplicata, produto inválido/rascunho recusado e sem acesso ou alteração alheia.",
+    "Metadados administrativos em JWT renovado não ampliam acesso; JWT adulterado recusado.",
+    "Favorito de modelo retirado da vitrine pode ser removido; nova inclusão é recusada.",
+    "Exclusão com filtro amplo atinge apenas o dono da sessão.",
+    "Excluir a fixture de produto remove seu favorito em cascata.",
+    "Interface: favoritos do visitante e lista antiga de teste não são importados para a conta.",
+    "Interface: guardar grava na API; recarregar recupera do banco e preserva a sacola.",
+    "Interface: outra aba da mesma origem atualiza os favoritos após guardar/remover.",
+    "Interface: outro navegador sem dados da loja recupera a lista; remoção chega ao primeiro ao retomar foco.",
+    "Interface: falhas ao guardar/remover não anunciam sucesso nem alteram a seleção confirmada.",
+    "Interface: falha de leitura oferece nova tentativa e não usa a lista antiga; recuperação mantém os dados do banco.",
+    "Interface: troca A/B durante leitura descarta a resposta antiga e mantém listas separadas.",
+    "Interface: gravação pendente bloqueia novo clique; troca de conta não aplica a resposta à conta seguinte.",
+    "Interface: favorito já criado em outra aba é confirmado sem duplicar ou conceder UPDATE.",
+    "Interface: 390/1440px sem transbordamento; sacola preservada nos percursos e reinício demo preserva favoritos da conta.",
+    "Interface: saída esconde favoritos da conta e mantém os registros no banco.",
+    "Fixtures removidas; catálogo, fotos e favoritos anteriores restaurados sem alteração.",
+    "Auditorias aprovadas: favoritos (15), catálogo (14), perfis (13) e endereços (13)."
+  ],
+  "chamadasDiretasFavoritos": [
+    {
+      "metodo": "GET",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "PATCH",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "DELETE",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 201,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "status": 409,
+      "codigo": "23505"
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "DELETE",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "PATCH",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "PATCH",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "PATCH",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 201,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "status": 409,
+      "codigo": "23505"
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "DELETE",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "PATCH",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "PATCH",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "PATCH",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "GET",
+      "status": 401,
+      "codigo": "PGRST301"
+    },
+    {
+      "metodo": "DELETE",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "status": 403,
+      "codigo": "42501"
+    },
+    {
+      "metodo": "DELETE",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "DELETE",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "DELETE",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "POST",
+      "status": 201,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "metodo": "GET",
+      "status": 200,
+      "codigo": null
+    }
+  ],
+  "auditorias": {
+    "favoritos_clientes": {
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_pode_inserir_produto": true,
+      "cliente_pode_remover": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "colunas_sem_atualizacao": true,
+      "data_gerada_no_banco": true,
+      "favorito_unico_por_conta": true,
+      "publico_sem_concessoes": true,
+      "referencias_com_exclusao_em_cascata": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    },
+    "catalogo": {
+      "bucket_fotos_publico_com_limites": true,
+      "clientes_sem_escrita_fotos": true,
+      "clientes_sem_escrita_produtos": true,
+      "fotos_rls_forcado": true,
+      "leitura_catalogo_concedida": true,
+      "leitura_fotos_concedida": true,
+      "migracao_catalogo_unica": true,
+      "preco_e_pecas_gerados": true,
+      "produtos_rls_forcado": true,
+      "sem_produtos_demonstrativos": true,
+      "somente_politica_leitura_fotos": true,
+      "somente_politica_leitura_produtos": true,
+      "storage_sem_politicas_para_clientes": true,
+      "validacao_interna_sem_acesso_cliente": true
+    },
+    "perfis_clientes": {
+      "cliente_pode_atualizar_nome": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_id": true,
+      "cliente_pode_inserir_nome": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "visitante_sem_concessoes": true
+    },
+    "enderecos_clientes": {
+      "campos_endereco_editaveis": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    }
+  },
+  "interface": {
+    "resultado": "aprovado",
+    "verificacoes": [
+      "favoritos do visitante e lista antiga de teste não são importados para a conta.",
+      "guardar grava na API; recarregar recupera do banco e preserva a sacola.",
+      "outra aba da mesma origem atualiza os favoritos após guardar/remover.",
+      "outro navegador sem dados da loja recupera a lista; remoção chega ao primeiro ao retomar foco.",
+      "falhas ao guardar/remover não anunciam sucesso nem alteram a seleção confirmada.",
+      "falha de leitura oferece nova tentativa e não usa a lista antiga; recuperação mantém os dados do banco.",
+      "troca A/B durante leitura descarta a resposta antiga e mantém listas separadas.",
+      "gravação pendente bloqueia novo clique; troca de conta não aplica a resposta à conta seguinte.",
+      "favorito já criado em outra aba é confirmado sem duplicar ou conceder UPDATE.",
+      "390/1440px sem transbordamento; sacola preservada nos percursos e reinício demo preserva favoritos da conta.",
+      "saída esconde favoritos da conta e mantém os registros no banco."
+    ],
+    "capturas": [
+      ".cache/favoritos-conta-390.png",
+      ".cache/favoritos-conta-1440.png"
+    ],
+    "excecoesJavascript": 0,
+    "chamadasOnline": 0,
+    "autenticacao": "Sessões obtidas por OTP na API local e reutilizadas só em memória nos navegadores isolados."
+  },
+  "dadosAnterioresRestaurados": true,
+  "escritaOnline": false,
+  "limites": [
+    "Números/códigos fictícios somente no Docker; sem entrega SMS, CAPTCHA, custos ou produção.",
+    "Credencial local de operador usada só para fixtures, auditoria e restauração; ações verificadas usam chave pública e sessões individuais.",
+    "Sincronização entre navegadores ao entrar/recarregar/retomar foco; não há assinatura Realtime.",
+    "Emulação de tela não substitui conferência em aparelho físico."
+  ],
+  "regressoes": [
+    {
+      "comando": "node testes/verificar-modulos.cjs",
+      "resultado": "aprovado",
+      "saida": 0
+    },
+    {
+      "comando": "node testes/verificar-navegacao.cjs",
+      "resultado": "aprovado",
+      "saida": 0
+    }
+  ],
+  "revisaoVisual": {
+    "resultado": "aprovado",
+    "larguras": [
+      390,
+      1440
+    ],
+    "capturas": [
+      ".cache/favoritos-conta-390.png",
+      ".cache/favoritos-conta-1440.png"
+    ],
+    "observacao": "Corações, cartões e visual preservados; texto identifica favoritos da conta. Sem transbordamento."
+  },
+  "observacaoRepeticao": "Uma repetição anterior concluiu API e fluxos, mas aguardou a captura em aba inativa. O teste passou novamente após fechar a aba auxiliar e trazer a página de captura para frente. Dados restaurados nas duas execuções.",
+  "previa": {
+    "url": "http://127.0.0.1:5173/#/favoritos",
+    "status": 200,
+    "recursosAtualizados": true
+  }
+}

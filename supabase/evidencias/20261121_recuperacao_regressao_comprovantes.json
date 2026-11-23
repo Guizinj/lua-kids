@@ -1,0 +1,40 @@
+{
+  "data": "2026-11-22T01:14:57.528Z",
+  "ambiente": "Docker Lua Kids",
+  "resultado": "recuperacao concluida",
+  "marca": "Teste comprovantes 2389b081-058d-4f0a-9ed2-0a3e8dc83200",
+  "quantidadePedidosRemovidos": 4,
+  "caminhosFicticiosTratados": 43,
+  "nomesRecuperados": [
+    {
+      "perfil": "A",
+      "nome": "Cliente da interface A",
+      "artefato": "C:\\Users\\djpri\\AppData\\Local\\Temp\\lua-kids-login-BZgABj\\Default\\Local Storage\\leveldb\\000003.log",
+      "alterado": "2026-11-21T21:00:42.679Z"
+    },
+    {
+      "perfil": "A",
+      "nome": "Cliente da interface A",
+      "artefato": "C:\\Users\\djpri\\AppData\\Local\\Temp\\lua-kids-login-7p348M\\Default\\Local Storage\\leveldb\\000003.log",
+      "alterado": "2026-11-21T20:58:16.659Z"
+    },
+    {
+      "perfil": "A",
+      "nome": "Cliente da interface A",
+      "artefato": "C:\\Users\\djpri\\AppData\\Local\\Temp\\lua-kids-login-VPcfSm\\Default\\Local Storage\\leveldb\\000003.log",
+      "alterado": "2026-11-21T20:55:28.348Z"
+    },
+    {
+      "perfil": "B",
+      "nome": "Cliente da interface B",
+      "artefato": "C:\\Users\\djpri\\AppData\\Local\\Temp\\lua-kids-login-VPcfSm\\Default\\Local Storage\\leveldb\\000003.log",
+      "alterado": "2026-11-21T20:55:28.348Z"
+    }
+  ],
+  "sessoesDeTesteEncerradas": 3,
+  "limites": [
+    "Rodada interrompida não possuía cópia durável integral do estado inicial. Nomes recuperados dos artefatos de navegadores de teste anteriores à rodada.",
+    "Esta recuperação não equivale à aprovação da regressão nem à comparação integral que ela não conseguiu concluir.",
+    "Remoção limitada ao marcador e produto exatos da rodada; nenhuma operação online."
+  ]
+}

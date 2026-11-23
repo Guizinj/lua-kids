@@ -1,0 +1,25 @@
+{
+  "id": "conjunto-cereja",
+  "nome": "Conjunto cereja",
+  "categoria": "Conjuntos",
+  "tecido": "Brim/menegotti",
+  "cores": ["Única"],
+  "tema": null,
+  "descricao": "Conjunto de duas peças com camiseta estampada e calça com desenhos de cerejas. Tecido premium informado pela loja. Grade fechada com um conjunto completo de cada tamanho: 2, 4, 6, 8 e 10. Modelo de cor única, conforme a foto.",
+  "tipo_unidade": "conjunto",
+  "pecas_por_unidade": 2,
+  "premium": true,
+  "cor_unica": true,
+  "tamanhos": ["2", "4", "6", "8", "10"],
+  "preco_peca_centavos": 5600,
+  "estoque_grades": 10,
+  "publicado": true,
+  "confirmado_pelo_usuario": "2026-11-19",
+  "fotos": [
+    {
+      "arquivo": "fotos/conjunto-cereja.jpg",
+      "ordem": 0,
+      "texto_alternativo": "Conjunto cereja com camiseta branca estampada e calça clara com desenhos de cerejas, na única combinação de cores informada pela loja."
+    }
+  ]
+}

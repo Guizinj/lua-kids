@@ -18,6 +18,10 @@
       .map(([id, quantidade]) => ({ ...encontrarProduto(id), quantity: quantidade }))
       .filter((produto) => produto.id);
   }
+  /** Itens retirados do catálogo ficam guardados até a pessoa removê-los. */
+  function listarIndisponiveis() {
+    return Object.keys(obterEstado().cart).filter(id => !encontrarProduto(id));
+  }
 
   /**
    * Calcula subtotal em centavos, quantidade de grades e número de unidades. Cada tamanho da
@@ -39,6 +43,9 @@
    * do pedido continua sendo o momento de reservar estoque; adicionar não reserva.
    */
   function adicionarGrade(id, quantidade = 1) {
+    if (LuaKids.catalogoDados?.ativo && !LuaKids.catalogoDados.obterSituacao().pronto)
+      throw new Error('Aguarde o catálogo ficar disponível para editar sua sacola.');
+    if (!Number.isInteger(quantidade) || quantidade < 1) throw new Error('Informe uma quantidade inteira de grades.');
     const produto = encontrarProduto(id);
     if (!produto) return;
     const atual = obterEstado().cart[id] || 0;
@@ -55,6 +62,7 @@
    * estoque.
    */
   function definirQuantidade(id, quantidade) {
+    if (!Number.isInteger(quantidade)) throw new Error('Informe uma quantidade inteira de grades.');
     if (quantidade > obterEstado().stock[id])
       throw new Error('Você atingiu o estoque disponível deste modelo na demonstração.');
     alterarEstado((copia) => {
@@ -62,5 +70,5 @@
       else copia.cart[id] = quantidade;
     });
   }
-  LuaKids.sacola = { listarItensSacola, calcularTotaisSacola, adicionarGrade, definirQuantidade };
+  LuaKids.sacola = { listarItensSacola, calcularTotaisSacola, adicionarGrade, definirQuantidade, listarIndisponiveis };
 })();

@@ -1,0 +1,111 @@
+{
+  "data": "2026-11-19T19:16:36.601Z",
+  "ambiente": "Docker local e navegador isolado",
+  "resultado": "aprovado",
+  "comando": "node testes/verificar-conjunto-local.cjs",
+  "migracao": "20261119000300_identificar_unidades_comerciais.sql",
+  "sha256Migracao": "e2624c65e061772c378ca562dacd3495d357a360f25db0c90d886cc3c2effa21",
+  "cenarios": [
+    "API pública retorna seis conjuntos de duas peças por grade, R$180 e dez grades; vestido preservado",
+    "chamadas diretas de visitante não alteram composição, preço ou estoque",
+    "banco recusa sete composições inválidas; padrões preservados e roupas físicas não multiplicam preço/mínimo",
+    "auditoria do catálogo mantém 14 indicadores de permissões/estrutura aprovados",
+    "duas fotos públicas baixadas da API coincidem por SHA-256 com os arquivos recebidos",
+    "detalhe distingue seis conjuntos e duas peças por conjunto",
+    "galeria carrega e alterna os dois originais vermelho e amarelo",
+    "uma grade soma seis unidades/R$180 e não atinge mínimo, com explicação visível",
+    "duas grades somam 12 unidades/R$360 e atingem mínimo",
+    "uma grade de vestido e uma de conjunto somam 11 unidades/R$305",
+    "recarga preserva a sacola mista",
+    "estoque de dez grades impede exceder a disponibilidade",
+    "categoria, busca, preço e quantidade encontram o conjunto",
+    "produto sem transbordamento em 390px",
+    "produto sem transbordamento em 1440px",
+    "catálogo/estoque preservados antes/depois; nenhuma exceção JS, recurso ausente ou chamada online"
+  ],
+  "recusasVisitante": [
+    {
+      "campo": "tipo_unidade",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "campo": "pecas_por_unidade",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "campo": "preco_peca_centavos",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "campo": "estoque_grades",
+      "status": 401,
+      "codigo": "42501"
+    }
+  ],
+  "validacoesInvalidasRecusadas": 7,
+  "auditoria": {
+    "bucket_fotos_publico_com_limites": true,
+    "clientes_sem_escrita_fotos": true,
+    "clientes_sem_escrita_produtos": true,
+    "fotos_rls_forcado": true,
+    "leitura_catalogo_concedida": true,
+    "leitura_fotos_concedida": true,
+    "migracao_catalogo_unica": true,
+    "preco_e_pecas_gerados": true,
+    "produtos_rls_forcado": true,
+    "sem_produtos_demonstrativos": true,
+    "somente_politica_leitura_fotos": true,
+    "somente_politica_leitura_produtos": true,
+    "storage_sem_politicas_para_clientes": true,
+    "validacao_interna_sem_acesso_cliente": true
+  },
+  "fotos": [
+    {
+      "caminho": "conjunto-basico/vermelho.jpg",
+      "sha256": "a337677dc96fd6e9e885d7be9385ba0d6e0fad94a35eb72f24f073a15b4feb2b"
+    },
+    {
+      "caminho": "conjunto-basico/amarelo.jpg",
+      "sha256": "3c12a144e470a35c8ebf4d773365d7d690714f14a59884f78bb586dcea5513e6"
+    }
+  ],
+  "dadosConfirmados": {
+    "unidadesPorGrade": 6,
+    "pecasFisicasPorUnidade": 2,
+    "precoGradeCentavos": 18000,
+    "estoqueGrades": 10
+  },
+  "estoqueEPrecosPreservados": true,
+  "chamadasSupabaseOnline": 0,
+  "solicitacoesOTP": 0,
+  "limites": [
+    "Pedidos permanecem demonstrativos; mínimo e reservas oficiais ainda exigem validação no servidor.",
+    "Nenhuma nova sessão autenticada A/B neste teste; auditoria de concessões e recusa anônima conferidas.",
+    "Emulação visual não substitui teste em aparelho físico."
+  ],
+  "conferenciaComplementar": {
+    "consulta": "select (select count(*)=1 from supabase_migrations.schema_migrations where version='20261119000300') as migracao_unidades_unica, not exists(select 1 from public.produtos where id like 'teste-unidade-%') as fixtures_removidas",
+    "resultado": {
+      "fixtures_removidas": true,
+      "migracao_unidades_unica": true
+    }
+  },
+  "regressoes": [
+    {
+      "comando": "node testes/verificar-modulos.cjs",
+      "saida": 0
+    },
+    {
+      "comando": "node testes/verificar-navegacao.cjs",
+      "saida": 0
+    }
+  ],
+  "capturasRevisadas": [
+    ".cache/conjunto-basico-390.png",
+    ".cache/conjunto-basico-1440.png"
+  ],
+  "originaisCopiadosSemEdicao": true
+}

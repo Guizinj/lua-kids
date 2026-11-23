@@ -1,0 +1,112 @@
+{
+  "data": "2026-11-19",
+  "ambiente": "desenvolvimento_online",
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "classificacao": "Projeto de desenvolvimento indicado pelo usuário; CLI informa environment=unverified.",
+  "autorizacao": "Usuário pediu explicitamente migrar a alteração de endereços para o online.",
+  "migracao": "20261119000100_criar_enderecos_clientes.sql",
+  "sha256_migracao": "cb011f2886da3a520798d8fd29a6d232992212cf522394eedd106ba739e6622d",
+  "sql_identico_ao_testado_localmente": true,
+  "antes": {
+    "consulta": "supabase/verificacoes/antes_dos_enderecos_online.sql",
+    "saida": 0,
+    "ficha_existe": true,
+    "endereco_ja_existe": false,
+    "quantidade_perfis": 0,
+    "versoes_aplicadas": [
+      "20261119000000"
+    ]
+  },
+  "simulacao_antes": {
+    "comando": "node node_modules/supabase/dist/supabase.js db push --remote=emzmtlpibcripzhzgrgx --skip-vault --dry-run --output-format json",
+    "saida": 0,
+    "migrations": [
+      "20261119000100_criar_enderecos_clientes.sql"
+    ],
+    "seeds": [],
+    "roles": []
+  },
+  "aplicacao": {
+    "comando": "node node_modules/supabase/dist/supabase.js db push --remote=emzmtlpibcripzhzgrgx --skip-vault --yes --output-format json",
+    "saida": 0,
+    "dryRun": false,
+    "migrations": [
+      "20261119000100_criar_enderecos_clientes.sql"
+    ],
+    "seeds": [],
+    "roles": []
+  },
+  "auditoria_enderecos": {
+    "consulta": "supabase/verificacoes/enderecos_clientes.sql",
+    "saida": 0,
+    "rls_habilitado": true,
+    "rls_forcado": true,
+    "visitante_sem_concessoes": true,
+    "publico_sem_concessoes": true,
+    "cliente_pode_consultar": true,
+    "cliente_sem_escrita_irrestrita": true,
+    "cliente_pode_inserir_identidade": true,
+    "identidade_imutavel": true,
+    "data_gerada_no_banco": true,
+    "data_imutavel": true,
+    "campos_endereco_editaveis": true,
+    "tres_politicas": true,
+    "versao_registrada_uma_vez": true
+  },
+  "auditoria_perfis": {
+    "consulta": "supabase/verificacoes/perfis_clientes.sql",
+    "saida": 0,
+    "indicadores_true": 13
+  },
+  "estrutura_depois": {
+    "consulta": "supabase/verificacoes/depois_dos_enderecos_online.sql",
+    "saida": 0,
+    "versao_endereco_unica": true,
+    "versao_perfil_preservada": true,
+    "duas_versoes": true,
+    "enderecos_sem_registros": true,
+    "apenas_colunas_previstas": true,
+    "apenas_duas_tabelas_publicas": true,
+    "quantidade_perfis": 0
+  },
+  "api_visitante": {
+    "comando": "node testes/verificar-leitura-visitante-online.cjs",
+    "saida": 0,
+    "credencial": "Chave publicável, sem sessão de cliente ou chave administrativa.",
+    "consultas": [
+      {
+        "metodo": "GET",
+        "caminho": "/rest/v1/perfis_clientes?select=id&limit=1",
+        "http": 401,
+        "codigo": "42501"
+      },
+      {
+        "metodo": "GET",
+        "caminho": "/rest/v1/enderecos_clientes?select=cliente_id&limit=1",
+        "http": 401,
+        "codigo": "42501"
+      }
+    ]
+  },
+  "api_auth": {
+    "comando": "node testes/verificar-conexao-supabase.cjs",
+    "saida": 0,
+    "http": 200,
+    "external_phone": false
+  },
+  "simulacao_depois": {
+    "comando": "node node_modules/supabase/dist/supabase.js db push --remote=emzmtlpibcripzhzgrgx --skip-vault --dry-run --output-format json",
+    "saida": 0,
+    "upToDate": true,
+    "migrations": [],
+    "seeds": [],
+    "roles": []
+  },
+  "limites": [
+    "Somente criação da estrutura e permissões da tabela no desenvolvimento online.",
+    "Nenhum endereço fictício, código fixo, configuração de Auth, seed ou papel administrativo importado.",
+    "Interface/fechamento ainda salvam endereço no navegador; integração pendente.",
+    "RLS/concessões conferidos por metadados e leitura anônima recusada pela API; testes autenticados A/B de endereços permanecem verificados somente no Docker.",
+    "Login, SMS, CAPTCHA, limites e monitoramento online continuam pendentes; não foram alterados nesta etapa."
+  ]
+}

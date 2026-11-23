@@ -1,0 +1,98 @@
+{
+  "data": "2026-11-19T19:28:03.975Z",
+  "ambiente": "Docker local e navegador isolado",
+  "resultado": "aprovado",
+  "comando": "node testes/verificar-cereja-local.cjs",
+  "migracao": "20261119000400_identificar_premium_e_cor_unica.sql",
+  "sha256Migracao": "1ee4d68a49995d09233d9c4a3488bcffb9d37525a03a75e6c03f9d35b5b7d340",
+  "cenarios": [
+    "API retorna cinco conjuntos, R$280/grade, dez grades, tecido informado, premium e cor única; anteriores preservados",
+    "PATCH diretos de visitante recusam alteração de premium/cor única",
+    "banco recusa quatro valores/combinações inválidas, preserva padrões e mantém preço/composição",
+    "migração única, fixtures removidas e 14 indicadores de auditoria aprovados",
+    "foto original recebida coincide por SHA-256 com o download público do Storage",
+    "produto mostra foto única, cinco conjuntos, R$56/unidade, premium e cor única sem aviso de sortimento",
+    "filtro premium e filtros combinados encontram Cereja com aviso correto no cartão",
+    "favorito preserva cor única/premium",
+    "uma grade soma cinco unidades/R$280 e mantém mínimo bloqueado; detalhes corretos na sacola",
+    "duas grades somam dez unidades/R$560 e atingem mínimo",
+    "vestido anterior mantém envio sortido e classificação sem premium",
+    "uma grade de Cereja e uma de vestido somam dez unidades/R$405",
+    "recarga preserva sacola mista",
+    "estoque de dez grades impede ultrapassar disponibilidade",
+    "resumo e mensagem manual usam cor única/premium do snapshot demonstrativo",
+    "produto sem transbordamento em 390px",
+    "produto sem transbordamento em 1440px",
+    "catálogo/estoque preservados; nenhuma exceção JS, recurso ausente ou chamada online"
+  ],
+  "recusasVisitante": [
+    {
+      "campo": "premium",
+      "status": 401,
+      "codigo": "42501"
+    },
+    {
+      "campo": "cor_unica",
+      "status": 401,
+      "codigo": "42501"
+    }
+  ],
+  "validacoesInvalidasRecusadas": 4,
+  "auditoria": {
+    "bucket_fotos_publico_com_limites": true,
+    "clientes_sem_escrita_fotos": true,
+    "clientes_sem_escrita_produtos": true,
+    "fotos_rls_forcado": true,
+    "leitura_catalogo_concedida": true,
+    "leitura_fotos_concedida": true,
+    "migracao_catalogo_unica": true,
+    "preco_e_pecas_gerados": true,
+    "produtos_rls_forcado": true,
+    "sem_produtos_demonstrativos": true,
+    "somente_politica_leitura_fotos": true,
+    "somente_politica_leitura_produtos": true,
+    "storage_sem_politicas_para_clientes": true,
+    "validacao_interna_sem_acesso_cliente": true
+  },
+  "estrutura": {
+    "fixtures_removidas": true,
+    "migracao_unica": true
+  },
+  "foto": {
+    "caminho": "conjunto-cereja/conjunto-cereja.jpg",
+    "sha256": "2bb56ea8f7231cec08bc541f34f88cf27df0097946fb8b8e2ca085af4df105bf"
+  },
+  "dadosConfirmados": {
+    "unidadesPorGrade": 5,
+    "pecasFisicasPorUnidade": 2,
+    "precoGradeCentavos": 28000,
+    "estoqueGrades": 10,
+    "premium": true,
+    "corUnica": true
+  },
+  "estoqueEPrecosPreservados": true,
+  "chamadasSupabaseOnline": 0,
+  "solicitacoesOTP": 0,
+  "limites": [
+    "Cor única e tecido premium são informações fornecidas pela loja.",
+    "Resumo/mensagem usaram fixture demonstrativa no navegador isolado; pedidos oficiais e validações no servidor continuam pendentes.",
+    "A/B não repetidos; auditoria de concessões e recusa anônima conferidas.",
+    "Emulação visual não substitui teste em aparelho físico."
+  ],
+  "originalCopiadoSemEdicao": true,
+  "regressoes": [
+    {
+      "comando": "node testes/verificar-modulos.cjs",
+      "saida": 0
+    },
+    {
+      "comando": "node testes/verificar-navegacao.cjs",
+      "saida": 0
+    }
+  ],
+  "capturasRevisadas": [
+    ".cache/conjunto-cereja-390.png",
+    ".cache/conjunto-cereja-1440.png"
+  ],
+  "previa5173Conferida": true
+}

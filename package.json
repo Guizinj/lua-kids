@@ -1,0 +1,55 @@
+{
+  "name": "lua-kids",
+  "private": true,
+  "description": "Ferramentas de desenvolvimento da Lua Kids; a loja continua em HTML, CSS e JavaScript puro.",
+  "scripts": {
+    "supabase": "supabase",
+    "banco:iniciar": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ferramentas/iniciar-banco-local.ps1",
+    "banco:parar": "supabase stop",
+    "banco:migrar": "node ferramentas/aplicar-migracoes-locais.cjs",
+    "catalogo:cadastrar-local": "node ferramentas/cadastrar-produto-local.cjs",
+    "catalogo:online": "node ferramentas/catalogo-online.cjs",
+    "pedidos:online": "node ferramentas/pedidos-online.cjs",
+    "comprovantes:online": "node ferramentas/comprovantes-online.cjs",
+    "loja:local": "node servidor.mjs --login-local",
+    "loja:previa": "node servidor.mjs",
+    "previa:preparar": "node ferramentas/preparar-previa.cjs",
+    "testar:previa-online": "node testes/verificar-previa-online.cjs",
+    "testar:modulos": "node testes/verificar-modulos.cjs",
+    "testar:autenticacao-local": "node testes/verificar-autenticacao-local.cjs",
+    "testar:perfis-locais": "node testes/verificar-perfis-locais.cjs",
+    "testar:enderecos-locais": "node testes/verificar-enderecos-locais.cjs",
+    "testar:enderecos-interface": "node testes/verificar-enderecos-interface.cjs",
+    "testar:catalogo-local": "node testes/verificar-catalogo-local.cjs",
+    "testar:catalogo-interface": "node testes/verificar-catalogo-interface.cjs",
+    "testar:conjunto-local": "node testes/verificar-conjunto-local.cjs",
+    "testar:cereja-local": "node testes/verificar-cereja-local.cjs",
+    "testar:favoritos-local": "node testes/verificar-favoritos-locais.cjs",
+    "testar:pedidos-local": "node testes/verificar-pedidos-locais.cjs",
+    "testar:administracao-local": "node testes/verificar-administracao-local.cjs",
+    "testar:cancelamento-local": "node testes/verificar-cancelamento-local.cjs",
+    "testar:andamento-local": "node testes/verificar-andamento-local.cjs",
+    "testar:comprovantes-local": "node testes/verificar-comprovantes-local.cjs",
+    "testar:seletor-comprovante": "node testes/verificar-seletor-comprovante.cjs",
+    "testar:realtime-local": "node testes/verificar-realtime-local.cjs",
+    "limpeza:configurar-local": "node ferramentas/configurar-limpeza-local.cjs",
+    "limpeza:preparar-extensoes-local": "node ferramentas/preparar-extensoes-coleta-local.cjs",
+    "limpeza:conferir-local": "node ferramentas/conferir-limpeza-local.cjs",
+    "limpeza:pausar-local": "node ferramentas/configurar-limpeza-local.cjs --pausar",
+    "testar:limpeza-local": "node testes/verificar-limpeza-local.cjs",
+    "testar:comprovantes-apos-limpeza": "node testes/verificar-comprovantes-local.cjs --apos-limpeza",
+    "administracao:preparar-local": "node ferramentas/preparar-administrador-local.cjs",
+    "testar:login-interface": "node testes/verificar-login-interface.cjs",
+    "testar:login-condicoes": "node testes/verificar-login-condicoes.cjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@imagemagick/magick-wasm": "0.0.46",
+    "supabase": "3.2.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.2"
+  }
+}

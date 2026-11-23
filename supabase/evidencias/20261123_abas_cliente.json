@@ -1,0 +1,85 @@
+{
+  "data": "2026-11-23T15:59:05.023Z",
+  "ambiente": "Chromium isolado no Windows; demonstração e ZIP com catálogo público online",
+  "cenarios": [
+    "Pedidos exibe ambas as abas e seleção acessível",
+    "Favoritos mantém identificação e abas",
+    "Pedidos para Favoritos mantém a posição vertical",
+    "Voltar a Pedidos e clicar na aba ativa preservam rolagem",
+    "Coração abre a mesma área com retorno aos pedidos",
+    "Lista vazia conserva abas e contador atualizado",
+    "Troca do perfil demonstrativo funciona em Favoritos",
+    "Troca de abas/perfil e favoritos preserva sacola e pedidos",
+    "ZIP abre favoritos reais com as duas abas",
+    "Pedidos vazios mantêm contador dos favoritos",
+    "Recarga mantém aba e favorito",
+    "Alternância sem subir ou transbordar em 390px",
+    "Alternância sem subir ou transbordar em 1440px",
+    "Ao sair da área, navegação normal volta ao topo e libera altura",
+    "Falha de catálogo mantém retorno aos pedidos",
+    "Pedidos seguem acessíveis com catálogo indisponível"
+  ],
+  "rodadaAnterior": {
+    "resultado": "interrompido",
+    "erro": "Expressão de teste falhou no navegador: SyntaxError: missing ) after argument list",
+    "motivo": "Expressão de conferência com aspas incorretas; corrigida sem alteração do produto."
+  },
+  "limites": [
+    "Sem teste/alteração de Auth, banco, permissões ou SMS.",
+    "Falha de catálogo simulada na interface.",
+    "Mac/Safari físico pendente; emulação 390/1440px."
+  ],
+  "excecoesJavascript": 0,
+  "requisicoesOnline": {
+    "total": 10,
+    "somenteLeituraPublica": true
+  },
+  "zip": {
+    "arquivo": "previa/Lua-Kids-previa.zip",
+    "sha256": "1e0081bcc3a88d0646a7c9ed94f460e40342afc8a93df5b8649f0a00c997d5da",
+    "extraidoEConferido": true
+  },
+  "fontes": [
+    {
+      "arquivo": "js/componentes/area-cliente.js",
+      "sha256": "5ee13fea01bf3c78628d0a8876bcaba07dc02a410241eb3c107f190332f0d9bd"
+    },
+    {
+      "arquivo": "js/paginas/pedidos.js",
+      "sha256": "25e044eb77a006078dd90aceafcfde2b215ab169ca5864bca8941f146897d922"
+    },
+    {
+      "arquivo": "js/paginas/favoritos.js",
+      "sha256": "9599840cea34977ff01f37b3618d8e66065e505427a2075937f4189b10768fab"
+    },
+    {
+      "arquivo": "js/aplicacao.js",
+      "sha256": "aea9200e052a52e139cf5558f228a187ac6f1a44ced25e90ad4ded7a0ee533de"
+    },
+    {
+      "arquivo": "js/eventos.js",
+      "sha256": "aa8acd62bb71f37939b86fe6d67f697994778fb341098df3ed6ba16ce18ec747"
+    },
+    {
+      "arquivo": "index.html",
+      "sha256": "43e4c516bff10ba4be4d4c048f188457beae8f0e50e099c983d6539d93421020"
+    }
+  ],
+  "resultado": "aprovado na interface; sem alteração de banco",
+  "verificacoesFinais": {
+    "data": "2026-11-23T16:00:17.923Z",
+    "fontesEPacoteConferidos": true,
+    "modulos": {
+      "comando": "npm.cmd run testar:modulos",
+      "codigoSaida": 0,
+      "quantidade": 47
+    },
+    "diffSemErros": true,
+    "linksConferidos": 126,
+    "revisaoVisual": [
+      "Favoritos em 390px",
+      "Favoritos em 1440px"
+    ],
+    "rolagemConferidaNosDoisSentidos": true
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "data": "2026-11-19T20:16:56.836Z",
+  "ambiente": "Supabase local/Docker, http://127.0.0.1:54321",
+  "resultadoBanco": "aprovado",
+  "comandoOperador": "node .cache/atualizar-fotos-vestido-ia.cjs",
+  "ferramentaEdicao": "image_gen integrada, duas chamadas de edição",
+  "instrucoes": "catalogo/recebidos/vestido-3-babados-laco/EDICAO-FOTOS-IA.md",
+  "operacao": "Dois uploads sem sobrescrita; transação altera somente a foto de ordem 1 e inclui a de ordem 2.",
+  "recuperacao": "Originais mantidos em disco e no Storage. Metadados anteriores abaixo permitem restaurar a galeria sem alterar produtos.",
+  "fotosAntes": [
+    {
+      "produto_id": "vestido-3-babados-laco",
+      "ordem": 0,
+      "caminho": "vestido-3-babados-laco/off.jpg",
+      "texto_alternativo": "Vestido 3 babados com laço na cor off"
+    },
+    {
+      "produto_id": "vestido-3-babados-laco",
+      "ordem": 1,
+      "caminho": "vestido-3-babados-laco/verde-e-vermelho.jpg",
+      "texto_alternativo": "Vestido 3 babados com laço nas cores vermelho e verde"
+    }
+  ],
+  "fotosDepois": [
+    {
+      "produto_id": "vestido-3-babados-laco",
+      "ordem": 0,
+      "caminho": "vestido-3-babados-laco/off.jpg",
+      "texto_alternativo": "Vestido 3 babados com laço na cor off"
+    },
+    {
+      "produto_id": "vestido-3-babados-laco",
+      "ordem": 1,
+      "caminho": "vestido-3-babados-laco/vermelho-editado-ia.png",
+      "texto_alternativo": "Vestido 3 babados com laço na cor vermelha"
+    },
+    {
+      "produto_id": "vestido-3-babados-laco",
+      "ordem": 2,
+      "caminho": "vestido-3-babados-laco/verde-editado-ia.png",
+      "texto_alternativo": "Vestido 3 babados com laço na cor verde"
+    }
+  ],
+  "originais": [
+    {
+      "caminho": "vestido-3-babados-laco/off.jpg",
+      "status": 200,
+      "tipo": "image/jpeg",
+      "bytes": 99321,
+      "sha256": "2cf276b0d342e9b0cc5792c6813c41b657d7cb76ec7657a7586f3c7de031297b"
+    },
+    {
+      "caminho": "vestido-3-babados-laco/verde-e-vermelho.jpg",
+      "status": 200,
+      "tipo": "image/jpeg",
+      "bytes": 114593,
+      "sha256": "5e3a900f4e8ed9e5aad65b44e0f2ddae0b529e6f5476000baa4871dbc3f27b38"
+    }
+  ],
+  "arquivos": [
+    {
+      "caminho": "vestido-3-babados-laco/off.jpg",
+      "status": 200,
+      "tipo": "image/jpeg",
+      "bytes": 99321,
+      "sha256": "2cf276b0d342e9b0cc5792c6813c41b657d7cb76ec7657a7586f3c7de031297b"
+    },
+    {
+      "caminho": "vestido-3-babados-laco/vermelho-editado-ia.png",
+      "status": 200,
+      "tipo": "image/png",
+      "bytes": 1743731,
+      "sha256": "af55d1c5d25b59c07f508acbe8d05daf308941230d2d0ba8581c02933b39469b"
+    },
+    {
+      "caminho": "vestido-3-babados-laco/verde-editado-ia.png",
+      "status": 200,
+      "tipo": "image/png",
+      "bytes": 1696694,
+      "sha256": "15035cfc6fd66b139c4b0665bfd07f17179cbb9b15bb0fde932a3f84a39ea883"
+    }
+  ],
+  "apiVisitante": {
+    "rota": "/rest/v1/fotos_produtos",
+    "status": 200,
+    "quantidade": 3,
+    "ordem": [
+      "off",
+      "vermelho",
+      "verde"
+    ]
+  },
+  "todosDadosComerciaisPreservados": true,
+  "fotosDosOutrosModelosPreservadas": true,
+  "escritaOnline": false,
+  "novaMigracao": false,
+  "navegador": {
+    "resultado": "aprovado",
+    "data": "2026-11-19T20:18:34.217Z",
+    "comando": "node .cache/conferir-fotos-vestido-ia.cjs",
+    "verificacoes": [
+      "390px: capa off, três fotos, contador/ciclo 1→2→3→1 e seta anterior, toque emulado, detalhe/miniaturas, sacola preservada e sem transbordamento.",
+      "1440px: capa off, três fotos, contador/ciclo 1→2→3→1 e seta anterior, mouse, detalhe/miniaturas, sacola preservada e sem transbordamento."
+    ],
+    "capturas": [
+      ".cache/vestido-ia-card-390-0.png",
+      ".cache/vestido-ia-card-390-1.png",
+      ".cache/vestido-ia-card-390-2.png",
+      ".cache/vestido-ia-detalhe-390.png",
+      ".cache/vestido-ia-card-1440-0.png",
+      ".cache/vestido-ia-card-1440-1.png",
+      ".cache/vestido-ia-card-1440-2.png",
+      ".cache/vestido-ia-detalhe-1440.png"
+    ],
+    "excecoesJavascript": 0,
+    "chamadasOnline": 0,
+    "solicitacoesOtp": 0,
+    "limite": "Navegador isolado com emulação de largura/toque; não substitui conferência em aparelho físico."
+  },
+  "limites": [
+    "Edição visual por IA; conferir com os originais, sem prometer reprodução exata da roupa física.",
+    "Sem alteração de permissões. Esta conferência de dados públicos não repete a auditoria RLS/A/B.",
+    "Nenhum login, OTP, SMS ou pagamento nesta operação."
+  ],
+  "modulos": {
+    "comando": "node testes/verificar-modulos.cjs",
+    "resultado": "aprovado, saída 0"
+  },
+  "repeticaoCadastro": {
+    "comando": "node ferramentas/cadastrar-produto-local.cjs catalogo/recebidos/vestido-3-babados-laco/produto.json",
+    "resultado": "aprovado, saída 0, três fotos JPEG/PNG e dados preservados"
+  },
+  "revisaoVisual": {
+    "resultado": "aprovado",
+    "capturasRevisadas": [
+      ".cache/vestido-ia-card-390-1.png",
+      ".cache/vestido-ia-card-390-2.png",
+      ".cache/vestido-ia-card-1440-2.png"
+    ],
+    "observacao": "Um vestido por foto, saia e laço inteiros, sem divisor nem faixas laterais; enquadramento do card continua usando cover."
+  }
+}

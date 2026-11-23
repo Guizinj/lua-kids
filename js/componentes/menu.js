@@ -8,7 +8,7 @@
   function abrirMenu() {
     window.LuaKids.dialogos.fecharTodos();
     const dialogo = document.querySelector('#menu-lateral');
-    const produtos = window.LuaKids.demonstracao.produtos;
+    const produtos = window.LuaKids.utilitarios.listarProdutos();
     const categorias = [...new Set(produtos.map((produto) => produto.category))];
     const rota = window.LuaKids.navegacao.lerRota();
     const categoriaAtual = rota.parts[0] === 'catalogo' ? rota.params.get('categoria') : null;
@@ -27,6 +27,7 @@
       [
         ['Início', '#/'],
         ['Catálogo completo', '#/catalogo'],
+        ['Minha conta', '#/conta'],
         ['Meus pedidos', '#/pedidos'],
         ['Meus favoritos', '#/favoritos'],
         ['Meu endereço', '#/endereco'],

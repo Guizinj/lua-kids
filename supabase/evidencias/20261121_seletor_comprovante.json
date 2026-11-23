@@ -1,0 +1,45 @@
+{
+  "data": "2026-11-21T20:21:40.467Z",
+  "ambiente": "Docker local + Chrome isolado",
+  "resultado": "aprovado",
+  "codigoSaida": 0,
+  "comando": "node testes/verificar-seletor-comprovante.cjs",
+  "reproducao": {
+    "campoOriginalConectado": true,
+    "mesmoCampo": true,
+    "envios": 0
+  },
+  "cenarios": [
+    "Selecionar imagem de 33391 bytes após abrir/retomar foco gera um POST, aviso de sucesso e arquivo conferido diretamente pela API.",
+    "Cancelar o seletor libera a atualização, mantém o comprovante e não envia arquivo.",
+    "Reabrir e selecionar a mesma imagem permite substituir após cancelar, sem duplicar envios.",
+    "Navegar/sair com seletor aberto não retém a tela nem envia arquivo na outra sessão. Pedido e estoque preservados; zero exceções JS.",
+    "Arquivos e registros fictícios removidos; dados anteriores preservados."
+  ],
+  "interface": {
+    "arquivoBytes": 33391,
+    "postagens": 2,
+    "semExcecoes": true
+  },
+  "dadosAnterioresPreservados": true,
+  "sha256": {
+    "js/aplicacao.js": "57e106c1474132634613fb5a6404a03da2fdfd69f624095f6dc05f1beac61a82",
+    "js/eventos.js": "cc9b22e0d41c6f182d8fe4e27b420ec83de96dd3903d53ce841845f424ae910b",
+    "js/servicos/comprovantes-conta.js": "02fa98743e862812e928c55729d3dca5ae2cb0a1f212000d42c9b8ab5e0b4e08",
+    "index.html": "3f9495fe1d113a075ec474731f66d455ff6437524b5de6f8f07e0ea2acec6e5b",
+    "testes/verificar-seletor-comprovante.cjs": "aa42ff5bb2c106a84829bfc7ecaa3a39416d467a9446c447f3aaa98915ece71e"
+  },
+  "limites": [
+    "Foco disparado pelo teste com seletor do navegador interceptado; confirmação final do usuário no seletor Windows pendente.",
+    "Nenhuma migração/escrita online, alteração de RLS ou SMS real."
+  ],
+  "regressoes": {
+    "modulos": {
+      "codigoSaida": 0,
+      "quantidade": 45
+    },
+    "diffCheck": {
+      "codigoSaida": 0
+    }
+  }
+}

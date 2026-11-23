@@ -1,0 +1,664 @@
+{
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "ambiente": "Supabase online de desenvolvimento",
+  "resultado": "aprovado para preparação, auditorias e visitante online; testes autenticados pendentes",
+  "simulacoes": [
+    {
+      "data": "2026-11-23T02:25:35.908Z",
+      "migracoes": [
+        "20261121000000_criar_comprovantes_privados.sql",
+        "20261121000100_serializar_limpeza_comprovantes.sql"
+      ],
+      "upToDate": false
+    },
+    {
+      "data": "2026-11-23T02:26:35.938Z",
+      "migracoes": [
+        "20261121000000_criar_comprovantes_privados.sql",
+        "20261121000100_serializar_limpeza_comprovantes.sql"
+      ],
+      "upToDate": false
+    },
+    {
+      "data": "2026-11-23T02:31:22.340Z",
+      "migracoes": [],
+      "upToDate": true
+    }
+  ],
+  "chamadasDiretas": [
+    {
+      "data": "2026-11-23T02:30:54.020Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/public/comprovantes-despacho/7c8faed0-624f-47d6-a1db-277481eaac89/1f9cc0d8-1fda-458c-b37c-6fab7aedeeee.jpg",
+      "status": 400,
+      "codigo": "NoSuchBucket",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:54.139Z",
+      "metodo": "GET",
+      "caminho": "/storage/v1/object/comprovantes-despacho/7c8faed0-624f-47d6-a1db-277481eaac89/1f9cc0d8-1fda-458c-b37c-6fab7aedeeee.jpg",
+      "status": 400,
+      "codigo": "NoSuchKey",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:54.260Z",
+      "metodo": "POST",
+      "caminho": "/storage/v1/object/sign/comprovantes-despacho/7c8faed0-624f-47d6-a1db-277481eaac89/1f9cc0d8-1fda-458c-b37c-6fab7aedeeee.jpg",
+      "status": 400,
+      "codigo": "NoSuchKey",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:54.429Z",
+      "metodo": "POST",
+      "caminho": "/storage/v1/object/comprovantes-despacho/7c8faed0-624f-47d6-a1db-277481eaac89/1f9cc0d8-1fda-458c-b37c-6fab7aedeeee.jpg",
+      "status": 400,
+      "codigo": "AccessDenied",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:54.661Z",
+      "metodo": "PUT",
+      "caminho": "/storage/v1/object/comprovantes-despacho/7c8faed0-624f-47d6-a1db-277481eaac89/1f9cc0d8-1fda-458c-b37c-6fab7aedeeee.jpg",
+      "status": 400,
+      "codigo": "AccessDenied",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:54.771Z",
+      "metodo": "POST",
+      "caminho": "/storage/v1/object/list/comprovantes-despacho",
+      "status": 200,
+      "codigo": null,
+      "credencial": "sem sessão",
+      "registros": 0
+    },
+    {
+      "data": "2026-11-23T02:30:54.882Z",
+      "metodo": "DELETE",
+      "caminho": "/storage/v1/object/comprovantes-despacho",
+      "status": 200,
+      "codigo": null,
+      "credencial": "sem sessão",
+      "registros": 0
+    },
+    {
+      "data": "2026-11-23T02:30:57.355Z",
+      "metodo": "GET",
+      "caminho": "/functions/v1/comprovantes?pedido=7c8faed0-624f-47d6-a1db-277481eaac89&id=1f9cc0d8-1fda-458c-b37c-6fab7aedeeee",
+      "status": 401,
+      "codigo": null,
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:57.555Z",
+      "metodo": "POST",
+      "caminho": "/functions/v1/comprovantes?pedido=7c8faed0-624f-47d6-a1db-277481eaac89&id=1f9cc0d8-1fda-458c-b37c-6fab7aedeeee",
+      "status": 401,
+      "codigo": null,
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:57.650Z",
+      "metodo": "DELETE",
+      "caminho": "/functions/v1/comprovantes?pedido=7c8faed0-624f-47d6-a1db-277481eaac89&id=1f9cc0d8-1fda-458c-b37c-6fab7aedeeee",
+      "status": 401,
+      "codigo": null,
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:58.712Z",
+      "metodo": "GET",
+      "caminho": "/functions/v1/comprovantes?pedido=7c8faed0-624f-47d6-a1db-277481eaac89&id=1f9cc0d8-1fda-458c-b37c-6fab7aedeeee",
+      "status": 401,
+      "codigo": null,
+      "credencial": "token inválido de teste"
+    },
+    {
+      "data": "2026-11-23T02:30:58.800Z",
+      "metodo": "GET",
+      "caminho": "/functions/v1/comprovantes",
+      "status": 403,
+      "codigo": null,
+      "origem": "https://exemplo.invalid",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:58.902Z",
+      "metodo": "GET",
+      "caminho": "/functions/v1/comprovantes",
+      "status": 403,
+      "codigo": null,
+      "origem": "http://localhost:5173",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:59.014Z",
+      "metodo": "GET",
+      "caminho": "/functions/v1/comprovantes",
+      "status": 403,
+      "codigo": null,
+      "origem": "null",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:59.104Z",
+      "metodo": "OPTIONS",
+      "caminho": "/functions/v1/comprovantes",
+      "status": 204,
+      "codigo": null,
+      "origem": "https://preparacao.lua-kids.invalid",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:59.646Z",
+      "metodo": "GET",
+      "caminho": "/rest/v1/comprovantes_pedidos",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:59.762Z",
+      "metodo": "POST",
+      "caminho": "/rest/v1/comprovantes_pedidos",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:30:59.969Z",
+      "metodo": "PATCH",
+      "caminho": "/rest/v1/comprovantes_pedidos?pedido_id=eq.7c8faed0-624f-47d6-a1db-277481eaac89",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:31:00.067Z",
+      "metodo": "DELETE",
+      "caminho": "/rest/v1/comprovantes_pedidos?pedido_id=eq.7c8faed0-624f-47d6-a1db-277481eaac89",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:31:00.542Z",
+      "metodo": "POST",
+      "caminho": "/rest/v1/rpc/operar_comprovante",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:31:00.631Z",
+      "metodo": "POST",
+      "caminho": "/rest/v1/rpc/limpar_comprovantes",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:31:00.721Z",
+      "metodo": "POST",
+      "caminho": "/rest/v1/rpc/consultar_sessao_comprovante",
+      "status": 401,
+      "codigo": "42501",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:31:00.830Z",
+      "metodo": "GET",
+      "caminho": "/rest/v1/operacoes_comprovantes?select=*&limit=1",
+      "status": 404,
+      "codigo": "PGRST205",
+      "credencial": "sem sessão"
+    },
+    {
+      "data": "2026-11-23T02:31:00.928Z",
+      "metodo": "GET",
+      "caminho": "/auth/v1/settings",
+      "status": 200,
+      "codigo": null,
+      "credencial": "sem sessão"
+    }
+  ],
+  "limites": [
+    "Sem contas, pedidos, metadados ou comprovantes do Docker importados; nenhum administrador concedido.",
+    "Teste de Storage usa somente uma imagem artificial temporária, removida ao terminar.",
+    "A/B/administrador, sessão/saída e upload/decodificação autenticados online aguardam o Verify.",
+    "Domínio/hospedagem pendentes: origem reservada .invalid fecha acesso de navegadores nesta preparação.",
+    "Frontend e Docker preservados; sem SMS/CAPTCHA, pagamentos, Realtime ou coleta periódica online."
+  ],
+  "migracoes": [
+    {
+      "nome": "20261119000000_criar_perfis_clientes.sql",
+      "sha256": "92c81541c323aeaab70613be48c5e511f2248ed26d8406227aacfcecb277f078"
+    },
+    {
+      "nome": "20261119000100_criar_enderecos_clientes.sql",
+      "sha256": "cb011f2886da3a520798d8fd29a6d232992212cf522394eedd106ba739e6622d"
+    },
+    {
+      "nome": "20261119000200_criar_catalogo_produtos.sql",
+      "sha256": "011501b186a344e8cfecba5ad5b7f9d2431d89f6cad13a479408c65c4072fda4"
+    },
+    {
+      "nome": "20261119000300_identificar_unidades_comerciais.sql",
+      "sha256": "e2624c65e061772c378ca562dacd3495d357a360f25db0c90d886cc3c2effa21"
+    },
+    {
+      "nome": "20261119000400_identificar_premium_e_cor_unica.sql",
+      "sha256": "1ee4d68a49995d09233d9c4a3488bcffb9d37525a03a75e6c03f9d35b5b7d340"
+    },
+    {
+      "nome": "20261119000500_criar_favoritos_clientes.sql",
+      "sha256": "afbda572dade8be91b6a8133439248b23636f6ad5004ce014e2a825bfc8822ff"
+    },
+    {
+      "nome": "20261120000000_criar_pedidos_clientes.sql",
+      "sha256": "6f807e64695dd9c3838572b6e244b95e48399846bd8dacdf8f1882cbeee63282"
+    },
+    {
+      "nome": "20261120000100_administracao_e_reserva_pedidos.sql",
+      "sha256": "99758d876f5883aede4a4ef4a808c48f416abd45fec5e1359eccc164f7f96727"
+    },
+    {
+      "nome": "20261120000200_cancelar_pedidos_e_devolver_reservas.sql",
+      "sha256": "0ea8305a3b79a50b6432f93dc95435b279a10397e5eeeb037ffcec1da63911f5"
+    },
+    {
+      "nome": "20261120000300_avancar_andamento_pedidos.sql",
+      "sha256": "4d9df2e9e6882712422aa2ee3af2c2521999167b2a4d8617e4c2e1363b097612"
+    },
+    {
+      "nome": "20261121000000_criar_comprovantes_privados.sql",
+      "sha256": "6d4f996a97ae9069f3f2e1076e3bccfb7e7fb7279588847c628bd1cbd1b274a0"
+    },
+    {
+      "nome": "20261121000100_serializar_limpeza_comprovantes.sql",
+      "sha256": "430ce34fa630445e2740adb4d35ad45ce2f201daa7fb733ac6998d866621b138"
+    }
+  ],
+  "arquivosFuncao": [
+    {
+      "arquivo": "supabase/functions/comprovantes/index.js",
+      "sha256": "1bbc9d5a3a5ccebbdeb60133940c76fd5b28b0029dcee214e4878b085f79acd6",
+      "bytes": 9339
+    },
+    {
+      "arquivo": "supabase/functions/comprovantes/magick.wasm",
+      "sha256": "9d4d47d8cce4317c8dd2c05a57d896d71d99af454ac5d2ab51b43058cee417ae",
+      "bytes": 15488888
+    },
+    {
+      "arquivo": "supabase/functions/comprovantes/LICENCA-MAGICK-WASM.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "arquivo": "supabase/functions/comprovantes/LICENCAS-IMAGENS.txt",
+      "sha256": "253997f509bd6a2397b4cb33a4e6ecd671feec8c09117b03fd698e6e824e2e68",
+      "bytes": 221910
+    }
+  ],
+  "antes": {
+    "contas": 0,
+    "enderecos": 0,
+    "fotos": 6,
+    "pedidos": 0,
+    "perfis": 0,
+    "privadas": [
+      "administradores",
+      "andamentos_pedidos",
+      "cancelamentos_pedidos",
+      "reservas_pedidos"
+    ],
+    "produtos": 3,
+    "publicas": [
+      "enderecos_clientes",
+      "favoritos_clientes",
+      "fotos_produtos",
+      "itens_pedidos_clientes",
+      "pedidos_clientes",
+      "perfis_clientes",
+      "produtos"
+    ],
+    "versoes": [
+      "20261119000000",
+      "20261119000100",
+      "20261119000200",
+      "20261119000300",
+      "20261119000400",
+      "20261119000500",
+      "20261120000000",
+      "20261120000100",
+      "20261120000200",
+      "20261120000300"
+    ]
+  },
+  "patrimonioAntes": {
+    "arquivos_catalogo": 6,
+    "buckets_anteriores": "d72a3b2806769cde6372ac0770cee85b",
+    "fotos": "ef9ef047c663e002bcfc33a95e5bf5ae",
+    "objetos_anteriores": "fd38acb4e699ef8ea82a7b4c394af5c5",
+    "produtos": "dec620fdee002cf1fe9aaecb0f881056"
+  },
+  "atualizadoEm": "2026-11-23T02:31:22.355Z",
+  "aplicacao": {
+    "data": "2026-11-23T02:26:41.608Z",
+    "migracoes": [
+      "20261121000000_criar_comprovantes_privados.sql",
+      "20261121000100_serializar_limpeza_comprovantes.sql"
+    ]
+  },
+  "nomesVariaveisAntes": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_DB_URL",
+    "SUPABASE_JWKS",
+    "SUPABASE_PUBLISHABLE_KEYS",
+    "SUPABASE_SECRET_KEYS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+  ],
+  "origens": {
+    "valor": "https://preparacao.lua-kids.invalid",
+    "dominioRealPendente": true,
+    "semWildcard": true
+  },
+  "funcao": {
+    "nome": "comprovantes",
+    "status": "ACTIVE",
+    "versao": 1,
+    "verify_jwt": false
+  },
+  "publicacao": {
+    "data": "2026-11-23T02:29:29.201Z",
+    "empacotamento": "Docker, static_files inclui magick.wasm",
+    "autenticacao": "getUser e sessão durável dentro da função; permissões no banco",
+    "outrasFuncoesNaoPublicadas": true
+  },
+  "auditorias": {
+    "perfis_clientes": {
+      "cliente_pode_atualizar_nome": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_id": true,
+      "cliente_pode_inserir_nome": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "visitante_sem_concessoes": true
+    },
+    "enderecos_clientes": {
+      "campos_endereco_editaveis": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    },
+    "catalogo": {
+      "bucket_fotos_publico_com_limites": true,
+      "clientes_sem_escrita_fotos": true,
+      "clientes_sem_escrita_produtos": true,
+      "fotos_rls_forcado": true,
+      "leitura_catalogo_concedida": true,
+      "leitura_fotos_concedida": true,
+      "migracao_catalogo_unica": true,
+      "preco_e_pecas_gerados": true,
+      "produtos_rls_forcado": true,
+      "sem_produtos_demonstrativos": true,
+      "somente_politica_leitura_fotos": true,
+      "somente_politica_leitura_produtos": true,
+      "storage_sem_politicas_para_clientes": true,
+      "validacao_interna_sem_acesso_cliente": true
+    },
+    "favoritos_clientes": {
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_pode_inserir_produto": true,
+      "cliente_pode_remover": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "colunas_sem_atualizacao": true,
+      "data_gerada_no_banco": true,
+      "favorito_unico_por_conta": true,
+      "publico_sem_concessoes": true,
+      "referencias_com_exclusao_em_cascata": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    },
+    "pedidos_clientes": {
+      "cliente_pode_chamar_operacao": true,
+      "cliente_pode_consultar": true,
+      "cliente_sem_escrita_direta": true,
+      "colunas_sem_escrita_direta": true,
+      "historico_independente_do_catalogo": true,
+      "migracao_registrada_uma_vez": true,
+      "modelo_unico_por_pedido": true,
+      "operacao_privilegiada_com_caminho_fixo": true,
+      "publico_sem_concessoes": true,
+      "publico_sem_operacao": true,
+      "repeticao_unica_por_cliente": true,
+      "rls_forcado_nas_duas_tabelas": true,
+      "sequencia_nao_exposta": true,
+      "somente_duas_politicas_leitura": true,
+      "totais_dos_itens_gerados": true,
+      "visitante_sem_concessoes": true,
+      "visitante_sem_operacao": true
+    },
+    "administracao_pedidos": {
+      "confirmacao_coerente": true,
+      "funcoes_com_caminho_fixo": true,
+      "funcoes_executaveis_com_sessao": true,
+      "funcoes_negadas_ao_visitante": true,
+      "funcoes_sem_public": true,
+      "migracao_unica": true,
+      "papeis_sem_acesso_a_concessoes": true,
+      "reserva_unica_por_item": true,
+      "reservas_sem_acesso_direto": true,
+      "schema_nao_concedido": true,
+      "sem_escrita_direta_estoque_pedidos": true,
+      "sem_politicas_de_escrita_privada": true,
+      "tabelas_privadas_com_rls_forcado": true,
+      "tabelas_sem_public": true
+    },
+    "cancelamento_pedidos": {
+      "cancelamento_unico_por_pedido": true,
+      "cancelamentos_com_rls_forcado": true,
+      "cliente_nao_escreve_devolucao": true,
+      "clientes_sem_acesso_direto_ao_registro": true,
+      "devolucao_data_autor_coerentes": true,
+      "funcao_com_caminho_fixo": true,
+      "funcao_sem_execute_publico": true,
+      "migracao_unica": true,
+      "registro_sem_concessao_publica": true,
+      "registro_sem_politicas_diretas": true,
+      "reserva_conserva_dados_da_devolucao": true,
+      "schema_privado_nao_exposto": true,
+      "sem_edicao_direta_status_estoque": true,
+      "sessao_pode_chamar_operacao_validada": true,
+      "status_data_reserva_coerentes": true,
+      "visitante_sem_operacao": true
+    },
+    "andamento_pedidos": {
+      "cliente_sem_trilha_direta": true,
+      "coerencia_das_datas_e_etapas": true,
+      "datas_historicas_disponiveis": true,
+      "escrita_direta_de_status_e_estoque_negada": true,
+      "evento_unico_por_etapa": true,
+      "migracao_unica": true,
+      "operacao_com_caminho_fixo": true,
+      "operacao_sem_execute_publico": true,
+      "operador_api_sem_edicao_direta_da_trilha": true,
+      "schema_privado_restrito": true,
+      "sessao_chama_operacao_validada": true,
+      "trilha_com_rls_forcado": true,
+      "trilha_sem_concessao_publica": true,
+      "trilha_sem_politica_direta": true,
+      "visitante_sem_operacao": true,
+      "visitante_sem_trilha_direta": true
+    },
+    "comprovantes_pedidos": {
+      "bucket_privado_e_limitado": true,
+      "cliente_admin_sem_operacao_privilegiada": true,
+      "cliente_consulta_sob_rls": true,
+      "cliente_sem_coleta": true,
+      "cliente_sem_escrita_direta": true,
+      "coleta_trava_envio": true,
+      "correcao_de_coleta_registrada": true,
+      "envio_pendente_unico": true,
+      "funcoes_com_caminho_fixo": true,
+      "metadados_com_rls_forcado": true,
+      "migracao_unica": true,
+      "servidor_usa_operacao_validada": true,
+      "sessao_duravel_conferida": true,
+      "somente_servidor_opera": true,
+      "trilha_com_rls_forcado": true,
+      "trilha_privada": true,
+      "trilha_somente_por_funcao": true,
+      "visitante_sem_metadados": true,
+      "visitante_sem_operacao": true
+    }
+  },
+  "arquivoTeste": {
+    "caminho": "7c8faed0-624f-47d6-a1db-277481eaac89/1f9cc0d8-1fda-458c-b37c-6fab7aedeeee.jpg",
+    "sha256": "f5fef27c29587c5e7279023acc32f81fd5a542db5be9a0b6e26a4b0cf2ffc591",
+    "bytes": 160,
+    "origem": "JPEG branco 4x4 criado nesta conferência, sem foto de cliente",
+    "removido": true,
+    "existenciaConferidaComoOperador": true
+  },
+  "contagensFinais": {
+    "privado_administradores": 0,
+    "privado_andamentos_pedidos": 0,
+    "privado_cancelamentos_pedidos": 0,
+    "privado_operacoes_comprovantes": 0,
+    "privado_reservas_pedidos": 0,
+    "public_comprovantes_pedidos": 0,
+    "public_enderecos_clientes": 0,
+    "public_favoritos_clientes": 0,
+    "public_itens_pedidos_clientes": 0,
+    "public_pedidos_clientes": 0,
+    "public_perfis_clientes": 0
+  },
+  "patrimonioDepois": {
+    "arquivos_catalogo": 6,
+    "buckets_anteriores": "d72a3b2806769cde6372ac0770cee85b",
+    "fotos": "ef9ef047c663e002bcfc33a95e5bf5ae",
+    "objetos_anteriores": "fd38acb4e699ef8ea82a7b4c394af5c5",
+    "produtos": "dec620fdee002cf1fe9aaecb0f881056"
+  },
+  "arquivosPrivadosFinais": 0,
+  "depois": {
+    "contas": 0,
+    "enderecos": 0,
+    "fotos": 6,
+    "pedidos": 0,
+    "perfis": 0,
+    "privadas": [
+      "administradores",
+      "andamentos_pedidos",
+      "cancelamentos_pedidos",
+      "operacoes_comprovantes",
+      "reservas_pedidos"
+    ],
+    "produtos": 3,
+    "publicas": [
+      "comprovantes_pedidos",
+      "enderecos_clientes",
+      "favoritos_clientes",
+      "fotos_produtos",
+      "itens_pedidos_clientes",
+      "pedidos_clientes",
+      "perfis_clientes",
+      "produtos"
+    ],
+    "versoes": [
+      "20261119000000",
+      "20261119000100",
+      "20261119000200",
+      "20261119000300",
+      "20261119000400",
+      "20261119000500",
+      "20261120000000",
+      "20261120000100",
+      "20261120000200",
+      "20261120000300",
+      "20261121000000",
+      "20261121000100"
+    ]
+  },
+  "fontes": [
+    {
+      "arquivo": "ferramentas/comprovantes-online.cjs",
+      "sha256": "73d753aba5d8648dd0305d15c0ebc9785dd85451d28162b3ce97b4234f42826e"
+    },
+    {
+      "arquivo": "supabase/verificacoes/perfis_clientes.sql",
+      "sha256": "81d1931b994a8c1167bb6a5eb316907c1c0162455b752540d73cf537c1797898"
+    },
+    {
+      "arquivo": "supabase/verificacoes/enderecos_clientes.sql",
+      "sha256": "d5a5a54aa54ec699e1d802c5e1b61841830313bb8539bdead0f322dad43014cc"
+    },
+    {
+      "arquivo": "supabase/verificacoes/catalogo.sql",
+      "sha256": "e0c6768724012a43ba3e2caf9950a6f17cab0303c85935858a9b1a797dc37909"
+    },
+    {
+      "arquivo": "supabase/verificacoes/favoritos_clientes.sql",
+      "sha256": "2606ae13281dfea143df01406638ebdc67b15148aee70cf2de46aacc554c7d7a"
+    },
+    {
+      "arquivo": "supabase/verificacoes/pedidos_clientes.sql",
+      "sha256": "878e26f2c881ec9a9f0120281d86c48d3058961b9d6444c9704a4b86c2bee54d"
+    },
+    {
+      "arquivo": "supabase/verificacoes/administracao_pedidos.sql",
+      "sha256": "1bb70c5633b2b4f5b978b5a55e157ec074d7020f010ab8103f4d5a3615cd6da9"
+    },
+    {
+      "arquivo": "supabase/verificacoes/cancelamento_pedidos.sql",
+      "sha256": "f30ef39b0f0aaf6e4261be1d94a9aae8fd115c5540e73972c7fedc84f5fe0f58"
+    },
+    {
+      "arquivo": "supabase/verificacoes/andamento_pedidos.sql",
+      "sha256": "f27ca12cccd392f0d875f9661562490ef5363ab9f1b4cff6aaf0ec200339091b"
+    },
+    {
+      "arquivo": "supabase/verificacoes/comprovantes_pedidos.sql",
+      "sha256": "bfbf5aac89f9f66133d5efb68199c74ed9177dda460063706a71b3be41d8fa23"
+    }
+  ],
+  "conferencia": {
+    "data": "2026-11-23T02:31:22.355Z",
+    "chamadasDiretas": 24,
+    "codigoSaida": 0
+  },
+  "verificacoesLocais": {
+    "data": "2026-11-23T02:41:10.817Z",
+    "hashesFontesEPreparacaoConferidos": true,
+    "linksDocumentacaoConferidos": 258,
+    "sintaxeOperadorAprovada": true,
+    "diffSemErrosDeEspaco": true,
+    "varreduraSemChaveSecretaOuJwtNosArquivosNovos": true,
+    "limiteVarredura": "Ferramenta, relatório e config mínima; não é auditoria de segredos completa do repositório."
+  }
+}

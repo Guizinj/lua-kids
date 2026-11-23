@@ -77,7 +77,7 @@
       .map((item) =>
         compacto
           ? montarItemPedidoCompacto(item)
-          : `<div class="summary-item"><img src="${caminhoImagem(item.image)}" alt=""><div><h3>${escaparHTML(item.name)}</h3><p>${item.quantity} ${item.quantity === 1 ? 'grade' : 'grades'} · ${item.quantity * item.sizes.length} peças</p>${LuaKids.cores.montarCaracteristicas(item, true)}</div><strong>${formatarDinheiro(item.price * item.quantity)}</strong></div>`,
+          : `<div class="summary-item"><img src="${caminhoImagem(item.image)}" alt=""><div><h3>${escaparHTML(item.name)}</h3><p>${item.quantity} ${item.quantity === 1 ? 'grade' : 'grades'} · ${LuaKids.utilitarios.formatarUnidadesModelo(item, item.quantity * item.sizes.length)}</p>${LuaKids.cores.montarCaracteristicas(item, true)}</div><strong>${formatarDinheiro(item.price * item.quantity)}</strong></div>`,
       )
       .join('');
   }
@@ -85,7 +85,7 @@
   /** Resumo sem controles de edição: quantidades e valores vêm do item recebido. */
   function montarItemPedidoCompacto(item) {
     const nome = escaparHTML(item.name);
-    const temDetalhes = item.fabric || item.colors?.length;
+    const temDetalhes = item.fabric || item.colors?.length || item.tipoUnidade === 'conjunto';
     return /* HTML */ `<div class="summary-item item-pedido-compacto">
       <img src="${caminhoImagem(item.image)}" alt="" width="48" height="64" />
       <div>
@@ -93,7 +93,7 @@
         <div class="item-pedido-valores">
           <p
             >${item.quantity} ${item.quantity === 1 ? 'grade' : 'grades'} ·
-            ${item.quantity * item.sizes.length} peças</p
+            ${LuaKids.utilitarios.formatarUnidadesModelo(item, item.quantity * item.sizes.length)}</p
           >
           <strong>${formatarDinheiro(item.price * item.quantity)}</strong>
         </div>

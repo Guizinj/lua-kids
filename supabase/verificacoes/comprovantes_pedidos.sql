@@ -1,0 +1,22 @@
+-- Auditoria de estrutura; os testes da API verificam as permissões efetivas.
+select
+ (select not public and file_size_limit=1048576 and allowed_mime_types=array['image/jpeg'] from storage.buckets where id='comprovantes-despacho') as bucket_privado_e_limitado,
+ (select relrowsecurity and relforcerowsecurity from pg_class where oid='public.comprovantes_pedidos'::regclass) as metadados_com_rls_forcado,
+ (select relrowsecurity and relforcerowsecurity from pg_class where oid='privado.operacoes_comprovantes'::regclass) as trilha_com_rls_forcado,
+ not has_table_privilege('anon','public.comprovantes_pedidos','SELECT,INSERT,UPDATE,DELETE') as visitante_sem_metadados,
+ has_table_privilege('authenticated','public.comprovantes_pedidos','SELECT') as cliente_consulta_sob_rls,
+ not has_table_privilege('authenticated','public.comprovantes_pedidos','INSERT,UPDATE,DELETE') as cliente_sem_escrita_direta,
+ not has_table_privilege('service_role','public.comprovantes_pedidos','INSERT,UPDATE,DELETE') as servidor_usa_operacao_validada,
+ not has_table_privilege('authenticated','privado.operacoes_comprovantes','SELECT,INSERT,UPDATE,DELETE') as trilha_privada,
+ not has_table_privilege('service_role','privado.operacoes_comprovantes','SELECT,INSERT,UPDATE,DELETE') as trilha_somente_por_funcao,
+ not has_function_privilege('anon','public.operar_comprovante(text,uuid,uuid,uuid,uuid,integer,text)','EXECUTE') as visitante_sem_operacao,
+ not has_function_privilege('authenticated','public.operar_comprovante(text,uuid,uuid,uuid,uuid,integer,text)','EXECUTE') as cliente_admin_sem_operacao_privilegiada,
+ has_function_privilege('service_role','public.operar_comprovante(text,uuid,uuid,uuid,uuid,integer,text)','EXECUTE') as somente_servidor_opera,
+ not has_function_privilege('authenticated','public.limpar_comprovantes(uuid[])','EXECUTE') as cliente_sem_coleta,
+ (select count(*)=2 from pg_proc where oid in ('public.operar_comprovante(text,uuid,uuid,uuid,uuid,integer,text)'::regprocedure,
+    'public.limpar_comprovantes(uuid[])'::regprocedure) and prosecdef and proconfig @> array['search_path=""']) as funcoes_com_caminho_fixo,
+ (select count(*)=1 from pg_index where indexrelid='privado.comprovante_uma_operacao_pendente'::regclass and indisunique and indpred is not null) as envio_pendente_unico,
+ has_function_privilege('authenticated','public.consultar_sessao_comprovante()','EXECUTE') and not has_function_privilege('anon','public.consultar_sessao_comprovante()','EXECUTE') as sessao_duravel_conferida,
+ (select count(*)=1 from supabase_migrations.schema_migrations where version='20261121000000') as migracao_unica,
+ (select count(*)=1 from supabase_migrations.schema_migrations where version='20261121000100') as correcao_de_coleta_registrada,
+ (select prosrc like '%for update of o skip locked%' from pg_proc where oid='public.limpar_comprovantes(uuid[])'::regprocedure) as coleta_trava_envio;
