@@ -1,5 +1,7 @@
 # Lua Kids · integração com Supabase
 
+**Revisão 20261204-4 — Realtime online:** aplicada somente a migração de sinais `20261121000200` no desenvolvimento conhecido, total 16 versões; quatro de coleta/extensões continuam pendentes. Configuração do site habilita Realtime após a publicação pelo usuário. Canal publica apenas `atualizacoes_contas`, sem dados comerciais; RLS/sessão ativa e permissões auditadas online, inclusive SQL com claims simuladas e rollback. WebSocket/interface reais testados no Docker; assinatura positiva hospedada ainda depende da conferência do usuário após publicar. Pedidos, estoque e permissões preservados; mudança simultânea de endereço registrada separadamente. Sem alteração de Auth/Twilio/CAPTCHA, comprovantes ou publicação. [Evidência](supabase/evidencias/20261204_realtime_online.json). As notas seguintes registram estados anteriores.
+
 **Revisão 20261204-3:** por pedido do usuário, retirado ?acesso=online dos dois pontos de habilitação. HTTPS/origem/pasta conhecidos continuam exigidos. O endereço normal do GitHub Pages ativa o acesso online após publicar os arquivos novos; o parâmetro antigo permanece compatível. Política de senha, CAPTCHA, isolamento e serviços online inalterados; nenhuma chamada de login/SMS ou escrita hospedada nesta edição. Testes de ambiente/SDK simulado, 51 módulos e contrato de tokens aprovados. ZIPs atualizados. Publicação será feita pelo próprio usuário; testes reais de CAPTCHA/SMS seguem pendentes.
 
 

@@ -1,0 +1,231 @@
+{
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "migracao": "20261121000200_criar_atualizacoes_contas.sql",
+  "limites": [
+    "Somente sinais por conta: pedidos, itens e dados pessoais não são publicados no canal.",
+    "Teste positivo autenticado WebSocket/interface no projeto hospedado depende das contas do usuário; não usa senhas nem sessões dele.",
+    "Não altera Auth, Twilio, CAPTCHA, comprovantes, coleta, estoque ou permissões administrativas.",
+    "Não publica o frontend no GitHub Pages; publicação feita pelo usuário."
+  ],
+  "migracoes": [
+    {
+      "nome": "20261119000000_criar_perfis_clientes.sql",
+      "sha256": "92c81541c323aeaab70613be48c5e511f2248ed26d8406227aacfcecb277f078"
+    },
+    {
+      "nome": "20261119000100_criar_enderecos_clientes.sql",
+      "sha256": "cb011f2886da3a520798d8fd29a6d232992212cf522394eedd106ba739e6622d"
+    },
+    {
+      "nome": "20261119000200_criar_catalogo_produtos.sql",
+      "sha256": "011501b186a344e8cfecba5ad5b7f9d2431d89f6cad13a479408c65c4072fda4"
+    },
+    {
+      "nome": "20261119000300_identificar_unidades_comerciais.sql",
+      "sha256": "e2624c65e061772c378ca562dacd3495d357a360f25db0c90d886cc3c2effa21"
+    },
+    {
+      "nome": "20261119000400_identificar_premium_e_cor_unica.sql",
+      "sha256": "1ee4d68a49995d09233d9c4a3488bcffb9d37525a03a75e6c03f9d35b5b7d340"
+    },
+    {
+      "nome": "20261119000500_criar_favoritos_clientes.sql",
+      "sha256": "afbda572dade8be91b6a8133439248b23636f6ad5004ce014e2a825bfc8822ff"
+    },
+    {
+      "nome": "20261120000000_criar_pedidos_clientes.sql",
+      "sha256": "6f807e64695dd9c3838572b6e244b95e48399846bd8dacdf8f1882cbeee63282"
+    },
+    {
+      "nome": "20261120000100_administracao_e_reserva_pedidos.sql",
+      "sha256": "99758d876f5883aede4a4ef4a808c48f416abd45fec5e1359eccc164f7f96727"
+    },
+    {
+      "nome": "20261120000200_cancelar_pedidos_e_devolver_reservas.sql",
+      "sha256": "0ea8305a3b79a50b6432f93dc95435b279a10397e5eeeb037ffcec1da63911f5"
+    },
+    {
+      "nome": "20261120000300_avancar_andamento_pedidos.sql",
+      "sha256": "4d9df2e9e6882712422aa2ee3af2c2521999167b2a4d8617e4c2e1363b097612"
+    },
+    {
+      "nome": "20261121000000_criar_comprovantes_privados.sql",
+      "sha256": "6d4f996a97ae9069f3f2e1076e3bccfb7e7fb7279588847c628bd1cbd1b274a0"
+    },
+    {
+      "nome": "20261121000100_serializar_limpeza_comprovantes.sql",
+      "sha256": "430ce34fa630445e2740adb4d35ad45ce2f201daa7fb733ac6998d866621b138"
+    },
+    {
+      "nome": "20261121000200_criar_atualizacoes_contas.sql",
+      "sha256": "9df83d345039eaf7a51e334cbe28521096dabcd924b1aa96776d69f3a100045a"
+    },
+    {
+      "nome": "20261123000000_criar_entregas_pedidos.sql",
+      "sha256": "c6751b595d6b530126295270f95d83d87f17d0e39d5d19325912de0a21def64c"
+    },
+    {
+      "nome": "20261123000100_conferir_porta_rastreamento.sql",
+      "sha256": "d8dea5d60ae15a3aa291fefee3f844a5404db72863935e484ff56e2fe5cc8970"
+    },
+    {
+      "nome": "20261123000200_sinalizar_conflito_entrega.sql",
+      "sha256": "7d2e5d2f98466a470f56c610069f7bee48e1356a75465e25a5f42c8ba6ba4102"
+    }
+  ],
+  "simulacao": {
+    "data": "2026-12-04T19:57:52.979Z",
+    "migracoes": [
+      "20261121000200_criar_atualizacoes_contas.sql"
+    ],
+    "seeds": [],
+    "roles": []
+  },
+  "atualizadoEm": "2026-12-04T20:01:34.053Z",
+  "patrimonioAntes": {
+    "privado.administradores": "b34704353413753a51ca1c273084cb28",
+    "privado.alteracoes_entregas_pedidos": "d751713988987e9331980363e24189ce",
+    "privado.andamentos_pedidos": "d751713988987e9331980363e24189ce",
+    "privado.cancelamentos_pedidos": "d751713988987e9331980363e24189ce",
+    "privado.operacoes_comprovantes": "d751713988987e9331980363e24189ce",
+    "privado.reservas_pedidos": "d751713988987e9331980363e24189ce",
+    "public.comprovantes_pedidos": "d751713988987e9331980363e24189ce",
+    "public.enderecos_clientes": "9d70458b269c58a7a7794af2a3d402e3",
+    "public.entregas_pedidos": "d751713988987e9331980363e24189ce",
+    "public.favoritos_clientes": "d751713988987e9331980363e24189ce",
+    "public.fotos_produtos": "7889967bc2c66f70cd8b6014658c848e",
+    "public.itens_pedidos_clientes": "9a268ae0ca5c30b3a82dd216968b8fd6",
+    "public.pedidos_clientes": "e43d366b6dec55f2b5ffce19dc5ecdae",
+    "public.perfis_clientes": "7ae322736c9a3371b0c8bc82233daaae",
+    "public.produtos": "dec620fdee002cf1fe9aaecb0f881056",
+    "storage.objects": "fd38acb4e699ef8ea82a7b4c394af5c5",
+    "storage.buckets": "6123e486d405de776e82436144b09ca1"
+  },
+  "aplicacao": {
+    "data": "2026-12-04T19:58:18.566Z",
+    "migracoes": [
+      "20261121000200_criar_atualizacoes_contas.sql"
+    ],
+    "semSeeds": true,
+    "semAuth": true
+  },
+  "rlsComClaimsSimuladasNoSql": {
+    "escrita_recusada": true,
+    "leitura_alheia_recusada": true,
+    "leitura_propria": true,
+    "sessao_inexistente_recusada": true,
+    "sinais_revertidos": true
+  },
+  "estrutura": {
+    "publicadas": [
+      "public.atualizacoes_contas"
+    ],
+    "tabela": "atualizacoes_contas",
+    "versoes": [
+      "20261119000000",
+      "20261119000100",
+      "20261119000200",
+      "20261119000300",
+      "20261119000400",
+      "20261119000500",
+      "20261120000000",
+      "20261120000100",
+      "20261120000200",
+      "20261120000300",
+      "20261121000000",
+      "20261121000100",
+      "20261121000200",
+      "20261123000000",
+      "20261123000100",
+      "20261123000200"
+    ]
+  },
+  "auditoria": {
+    "cliente_sem_escrita": true,
+    "dono_e_sessao_na_politica": true,
+    "funcoes_restritas": true,
+    "leitura_autenticada": true,
+    "migracao_unica": true,
+    "operador_api_sem_escrita": true,
+    "publicacao_sem_delete": true,
+    "rls_forcado": true,
+    "somente_avisos_publicados": true,
+    "somente_tres_campos": true,
+    "tres_gatilhos": true,
+    "visitante_sem_leitura": true
+  },
+  "visitante": {
+    "leitura": 401,
+    "dadosExpostos": false
+  },
+  "patrimonioDepois": {
+    "privado.administradores": "b34704353413753a51ca1c273084cb28",
+    "privado.alteracoes_entregas_pedidos": "d751713988987e9331980363e24189ce",
+    "privado.andamentos_pedidos": "d751713988987e9331980363e24189ce",
+    "privado.cancelamentos_pedidos": "d751713988987e9331980363e24189ce",
+    "privado.operacoes_comprovantes": "d751713988987e9331980363e24189ce",
+    "privado.reservas_pedidos": "d751713988987e9331980363e24189ce",
+    "public.comprovantes_pedidos": "d751713988987e9331980363e24189ce",
+    "public.enderecos_clientes": "be7950c47d88d3b20d748244b585b6b5",
+    "public.entregas_pedidos": "d751713988987e9331980363e24189ce",
+    "public.favoritos_clientes": "d751713988987e9331980363e24189ce",
+    "public.fotos_produtos": "7889967bc2c66f70cd8b6014658c848e",
+    "public.itens_pedidos_clientes": "9a268ae0ca5c30b3a82dd216968b8fd6",
+    "public.pedidos_clientes": "e43d366b6dec55f2b5ffce19dc5ecdae",
+    "public.perfis_clientes": "7ae322736c9a3371b0c8bc82233daaae",
+    "public.produtos": "dec620fdee002cf1fe9aaecb0f881056",
+    "storage.objects": "fd38acb4e699ef8ea82a7b4c394af5c5",
+    "storage.buckets": "6123e486d405de776e82436144b09ca1"
+  },
+  "comparacao": {
+    "tabelasSemMudanca": [
+      "privado.administradores",
+      "privado.alteracoes_entregas_pedidos",
+      "privado.andamentos_pedidos",
+      "privado.cancelamentos_pedidos",
+      "privado.operacoes_comprovantes",
+      "privado.reservas_pedidos",
+      "public.comprovantes_pedidos",
+      "public.entregas_pedidos",
+      "public.favoritos_clientes",
+      "public.fotos_produtos",
+      "public.itens_pedidos_clientes",
+      "public.pedidos_clientes",
+      "public.perfis_clientes",
+      "public.produtos",
+      "storage.objects",
+      "storage.buckets"
+    ],
+    "tabelasAlteradasDuranteEtapa": [
+      "public.enderecos_clientes"
+    ]
+  },
+  "dadosComerciaisPreservados": false,
+  "pedidosEstoquePermissoesPreservados": true,
+  "smsEnviados": 0,
+  "resultado": "estrutura online habilitada e auditada; teste positivo autenticado hospedado pendente",
+  "frontend": {
+    "revisao": "20261204-4",
+    "realtimeHabilitado": true,
+    "comprovantesHabilitados": false,
+    "publicadoPeloAgente": false
+  },
+  "verificacoesLocais": {
+    "realtimeDocker": "aprovado, WebSocket e dois navegadores reais",
+    "acessoOnline": "aprovado, SDK simulado",
+    "modulos": 51,
+    "zipManifestosEFontes": "aprovados"
+  },
+  "pacotes": [
+    {
+      "arquivo": "previa/Lua-Kids-previa.zip",
+      "bytes": 11607797,
+      "sha256": "f1ffd43854a9a99ee67747a5239e0ac26ebb36d567dec3f326e4d5091e6eb697"
+    },
+    {
+      "arquivo": "deploy/Lua-Kids-vercel.zip",
+      "bytes": 11607800,
+      "sha256": "cd6971a0c3331746ef3c82328608883ddd474c7b92a6986f94d508969b83ce28"
+    }
+  ]
+}

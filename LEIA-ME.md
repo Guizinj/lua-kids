@@ -1,5 +1,7 @@
 # Lua Kids · primeira versão navegável
 
+**Realtime online em 04/12/2026 — revisão 20261204-4:** habilitada a estrutura de sinais privados no Supabase (16 migrações) e o acompanhamento automático no site. Depois de publicar os arquivos novos e recarregar cliente/painel uma vez com Ctrl+F5, novos pedidos e mudanças de andamento devem aparecer sem F5. Estrutura e permissões online verificadas; fluxo completo com dois navegadores aprovado no Docker. A conferência positiva com as contas no site hospedado permanece com o usuário. Pedidos/estoque preservados, sem SMS; comprovantes continuam indisponíveis nesta etapa. ZIPs atualizados; publicação no GitHub Pages feita pelo usuário. [Detalhes e limites](supabase/REALTIME.md).
+
 **Endereço normal em 04/12/2026 — revisão 20261204-3:** depois de publicar estes arquivos no GitHub Pages, o acesso real fica disponível em https://guizinj.github.io/lua-kids/, sem ?acesso=online. Para abrir a entrada diretamente: https://guizinj.github.io/lua-kids/#/entrar. Recarregue com Ctrl+F5 depois da atualização. ZIPs da prévia e Vercel atualizados; no arquivo/local a demonstração continua, e a Vercel ainda exige autorizar seu domínio próprio. Publicação a cargo do usuário. As notas antigas sobre o parâmetro registram o estágio anterior.
 
 

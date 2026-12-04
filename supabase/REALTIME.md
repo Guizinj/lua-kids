@@ -1,5 +1,15 @@
 # Atualização automática de pedidos no Docker
 
+## Habilitação online em 04/12/2026
+
+Após o usuário observar que um pedido só aparecia no painel com F5, confirmados dois bloqueios: flag online desligada e ausência da tabela/publicação de sinais no Supabase. Aplicada exclusivamente a migração já testada `20261121000200` no projeto de desenvolvimento `emzmtlpibcripzhzgrgx` (16 versões no total), sem aplicar coleta/extensões, seeds, Vault ou configuração Auth local. `npm.cmd run realtime:online -- simular|aplicar|conferir` prepara pacote isolado e valida o plano de uma única migração, hashes do SQL e patrimônio comercial.
+
+Flag online ligada na revisão `20261204-4`. Comprovantes permanecem desligados. O usuário deve publicar os arquivos no GitHub Pages e recarregar cliente e painel uma vez com Ctrl+F5. Depois, conferir pedido novo chegando ao painel e andamento chegando ao cliente sem recarga, em janela normal e anônima. A atualização é por conta, inclusive quando cliente/admin estão em aparelhos diferentes, mas o teste físico entre aparelhos ainda está pendente.
+
+Online: doze auditorias aprovadas, visitante sem leitura REST, isolamento/escrita/sessão inválida testados sob papel `authenticated` e claims simuladas no SQL, com todos os sinais de teste revertidos. Esse teste não substitui autenticação/assinatura WebSocket real; não leu senhas ou JWTs do usuário. Pedidos, itens, estoque, catálogo/fotos e permissão administrativa mantiveram seus hashes. Um endereço mudou durante a atividade simultânea do usuário; a diferença foi registrada sem afirmar que todos os dados permaneceram idênticos. [Evidência online](evidencias/20261204_realtime_online.json).
+
+Bateria existente no Docker executada novamente e aprovada: WebSocket real, dois navegadores isolados, chegada de pedidos/status sem F5, recuperação de rede, revogação de administrador e sessão encerrada; fixtures removidas, dados comerciais locais anteriores preservados. Módulos e teste do acesso online com SDK simulado também aprovados. Nenhum SMS, conta criada ou publicação realizada. **Assinatura positiva WebSocket/interface no projeto hospedado permanece para conferência do usuário.** O restante deste documento descreve a implementação e os testes locais anteriores.
+
 Etapa de 21/11/2026, autorizada pelo usuário. O cliente acompanha o pedido sem recarregar quando a loja confirma, cancela, avança o andamento ou altera o comprovante. O painel recebe pedidos novos. O visual e as regras comerciais permanecem os mesmos.
 
 ## Como funciona

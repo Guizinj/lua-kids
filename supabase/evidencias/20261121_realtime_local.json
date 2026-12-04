@@ -1,5 +1,5 @@
 {
-  "data": "2026-11-21T21:01:00.988Z",
+  "data": "2026-12-04T20:01:35.502Z",
   "ambiente": "Docker Lua Kids + REST/WebSocket + Chrome isolado",
   "comando": "npm.cmd run testar:realtime-local",
   "codigoSaida": 0,
@@ -539,7 +539,7 @@
   ],
   "eventos": [
     {
-      "perfil": "A",
+      "perfil": "C",
       "tipo": "UPDATE",
       "campos": [
         "atualizado_em",
@@ -548,7 +548,7 @@
       ]
     },
     {
-      "perfil": "C",
+      "perfil": "A",
       "tipo": "UPDATE",
       "campos": [
         "atualizado_em",
@@ -629,6 +629,24 @@
       ]
     },
     {
+      "perfil": "C",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
+      "perfil": "A",
+      "tipo": "UPDATE",
+      "campos": [
+        "atualizado_em",
+        "sequencia",
+        "usuario_id"
+      ]
+    },
+    {
       "perfil": "A",
       "tipo": "UPDATE",
       "campos": [
@@ -747,24 +765,6 @@
     },
     {
       "perfil": "C",
-      "tipo": "UPDATE",
-      "campos": [
-        "atualizado_em",
-        "sequencia",
-        "usuario_id"
-      ]
-    },
-    {
-      "perfil": "C",
-      "tipo": "UPDATE",
-      "campos": [
-        "atualizado_em",
-        "sequencia",
-        "usuario_id"
-      ]
-    },
-    {
-      "perfil": "A",
       "tipo": "UPDATE",
       "campos": [
         "atualizado_em",
@@ -822,15 +822,15 @@
   "dadosAnterioresPreservados": true,
   "avisoSobreLimpeza": "Sequências/data dos avisos das contas fictícias podem avançar e suas linhas mínimas permanecem; não restaurar versões para trás. Dados comerciais comparados integralmente.",
   "sha256": {
-    "supabase/config.toml": "9ac5d4608f2ef5bcb3232894f3174b916bf6ce1bc54405bbbb26934f925bee5d",
+    "supabase/config.toml": "60e1b2eda8c9cf5dee8b376cd531055fde6da45d3479aff76f4b6912534a50b6",
     "supabase/migrations/20261121000200_criar_atualizacoes_contas.sql": "9df83d345039eaf7a51e334cbe28521096dabcd924b1aa96776d69f3a100045a",
     "supabase/verificacoes/atualizacoes_contas.sql": "55f6a7bc1c235da301089a2b3c186146fd1a25b1fea8cc864fe1cee0abd4b6ff",
-    "js/servicos/autenticacao.js": "15fa0dedc7b6fcbffeb3ea52b3dd9734e4bec362ac41ef865fd4d4223e64c48e",
-    "js/servicos/atualizacoes-conta.js": "81e3e64282840a2b13dafd68d236ba3c48309312e5025cbf3eb3707e4c7d477e",
-    "js/servicos/comprovantes-conta.js": "1126214fd193127691b9c5f3f1eef2d775b36c98bbd72e5b719e4a94686de5b7",
-    "js/eventos.js": "f97315625c63e4604b09bc0adf990a9a90a2441d5a5a71d4426ac981d764cafb",
-    "js/aplicacao.js": "55dbb8211093edc826ada6ce7da20d5308609a67d055107300893d41d534620a",
-    "index.html": "3507a9678230516d1782022f698614bab68212b034202982694e5a9b423e951d",
+    "js/servicos/autenticacao.js": "a9276876a95c5bbcf8765a6ac87299200857b29c8fda8915535354fba955bced",
+    "js/servicos/atualizacoes-conta.js": "c39503bb55858caa7fc716ae6ea778d7391fb97dd55ab67addf416c10ed9edd8",
+    "js/servicos/comprovantes-conta.js": "70b3b4aa367ac9653c1891f9e96ab6dd164cc0498a1f321c9d3f22a3f3c00d4d",
+    "js/eventos.js": "be95ff81602df418db69690aac6dbf12a235a6d0ef81badcf8b53d86981a65d1",
+    "js/aplicacao.js": "f9f665ca4830b2cb177bd878a9e02de89448c373705051f51bd79211607e0010",
+    "index.html": "7f1db473589177b990de314bf1b9a10077a518a1c11c750c7545fde37f7eff8b",
     "testes/verificar-realtime-local.cjs": "5cc065d2e881cb90a8b5c896424056b113e79e0b224ebfa7359e7e4169be9620"
   },
   "limites": [

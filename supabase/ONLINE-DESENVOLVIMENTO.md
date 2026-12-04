@@ -1,5 +1,9 @@
 # Preparação do banco online de desenvolvimento
 
+## Realtime habilitado em 04/12/2026
+
+Aplicada somente `20261121000200_criar_atualizacoes_contas.sql` após relato de pedido no painel só com F5: 16 migrações online, publicação exclusiva de `public.atualizacoes_contas`, sem coleta/extensões/seed/Auth. Ferramenta `npm.cmd run realtime:online -- simular|aplicar|conferir`, plano isolado com `--include-all`. Doze auditorias, visitante recusado e RLS com claims simuladas/rollback aprovados; pedidos, itens, catálogo/estoque e permissões preservados. Endereço mudou durante a atividade simultânea e ficou registrado separadamente. [Evidência](evidencias/20261204_realtime_online.json). Flag do frontend habilitada na revisão `20261204-4`; publicação permanece com o usuário. WebSocket/interface hospedados aguardam conferir cliente e painel após atualizar; bateria equivalente real no Docker passou. Comprovantes ainda desativados no frontend. Quatro versões de coleta/extensões permanecem pendentes; não aplicar o config local de OTPs na nuvem. As notas abaixo descrevem o estado anterior.
+
 ## Acesso online preparado em 04/12/2026
 
 Depois de o usuário conferir o fluxo local, aplicada somente política mínima de senha no projeto emzmtlpibcripzhzgrgx: dez caracteres, com letras e números. Comandos npm.cmd run acesso:online -- simular|aplicar|conferir usam supabase/preparacoes/acesso-online/supabase/config.toml, **nunca a configuração do Docker**. Diff revisado antes de aplicar: apenas auth.minimum_password_length e auth.password_requirements declarados. Campos comparáveis da configuração e hashes de catálogo/fotos/objetos preservados; nenhuma migração, conta/perfil/pedido/entrega criado, nenhum SMS. Segredos não foram lidos/comparados nem declarados nessa atualização. [Evidência](evidencias/20261204_acesso_online.json).

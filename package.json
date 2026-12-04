@@ -13,6 +13,7 @@
     "comprovantes:online": "node ferramentas/comprovantes-online.cjs",
     "entregas:online": "node ferramentas/entregas-online.cjs",
     "acesso:online": "node ferramentas/preparar-acesso-online.cjs",
+    "realtime:online": "node ferramentas/realtime-online.cjs",
     "loja:local": "node servidor.mjs --login-local",
     "loja:previa": "node servidor.mjs",
     "previa:preparar": "node ferramentas/preparar-previa.cjs",

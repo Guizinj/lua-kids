@@ -10,7 +10,7 @@
   window.LuaKids.configuracaoAutenticacao = Object.freeze({
     habilitada, ambiente: 'online', url: publico.URL, chavePublicavel: publico.CHAVE_PUBLICAVEL,
     captchaSitekey: '0x4AAAAAAGgB7b6gsuwvwMOL',
-    // Etapas online posteriores; leitura por foco/recarga permanece disponível.
-    realtimeHabilitado: false, comprovantesHabilitados: false,
+    // Sinais privados de pedidos habilitados; comprovantes aguardam a etapa online.
+    realtimeHabilitado: true, comprovantesHabilitados: false,
   });
 })();
