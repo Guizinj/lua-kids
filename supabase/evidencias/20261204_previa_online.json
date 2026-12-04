@@ -1,0 +1,171 @@
+{
+  "data": "2026-12-04T19:09:52.398Z",
+  "ambiente": "Supabase online de desenvolvimento; Chromium isolado no Windows",
+  "resultado": "aprovado no Chromium Windows; conferência no Mac pendente",
+  "cenarios": [
+    "API pública lê catálogo; dados privados recusados ao visitante; telefone habilitado com confirmação e sem email, mas Auth da prévia comum permanece desativado",
+    "Modos Docker e regressão demonstrativa conservam sua seleção explícita de fonte",
+    "Catálogo real online com login e operações oficiais desativados",
+    "Sacola online separada sem sobrescrever demonstração antiga ou Docker",
+    "Três modelos reais na vitrine, sem produtos de exemplo",
+    "Seis fotos online carregadas nas galerias, capa off preservada",
+    "Busca e filtros encontram o vestido por tema/grade/preço",
+    "Setas discretas trocam fotos no próprio card",
+    "Favorito real salvo somente no navegador da apresentação",
+    "Sacola informa o mínimo antes do fechamento",
+    "Uma grade de cinco vestidos não libera pedido abaixo do mínimo",
+    "Falha de conexão preserva sacola e não usa produtos fictícios",
+    "Produto indisponível permanece na sacola e bloqueia fechamento",
+    "Mudança de preço exige revisão e mantém a sacola",
+    "Fechamento cria apenas demonstração local de 10 vestidos/R$250",
+    "Painel confirma e reserva somente estoque demonstrativo",
+    "Anexo demonstrativo fica no navegador, sem envio ao Storage",
+    "Pedido, reserva simulada e anexo persistem após recarga",
+    "Acesso informa preparação sem solicitar SMS",
+    "Texto do banco é escapado, sem executar HTML",
+    "Foto de origem arbitrária é recusada",
+    "catalogo sem transbordamento em 390px",
+    "produto/vestido-3-babados-laco sem transbordamento em 390px",
+    "catalogo sem transbordamento em 1440px",
+    "produto/vestido-3-babados-laco sem transbordamento em 1440px",
+    "ZIP extraído abre index.html diretamente com catálogo online, sem servidor ou Docker",
+    "Pacote mantém sua sacola ao recarregar sem copiar pedidos do teste HTTP",
+    "Servidor --catalogo-demo conserva a demonstração antiga sem Docker"
+  ],
+  "chamadasDiretas": [
+    {
+      "metodo": "GET",
+      "caminho": "/rest/v1/produtos?select=*,fotos_produtos(*)&order=id.asc",
+      "status": 200,
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/rest/v1/perfis_clientes?select=*&limit=1",
+      "status": 401,
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/rest/v1/enderecos_clientes?select=*&limit=1",
+      "status": 401,
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/rest/v1/pedidos_clientes?select=*&limit=1",
+      "status": 401,
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/rest/v1/comprovantes_pedidos?select=*&limit=1",
+      "status": 401,
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/auth/v1/settings",
+      "status": 200,
+      "credencial": "chave publicável, sem sessão"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/rest/v1/produtos?select=*,fotos_produtos(*)&order=id.asc",
+      "status": 200,
+      "credencial": "chave publicável, sem sessão"
+    }
+  ],
+  "limites": [
+    "Sem autenticação online, SMS, CAPTCHA, administrador real, pedidos ou uploads oficiais.",
+    "Falha de rede, vazio, preço, HTML e caminho inválido são simulados somente na interface.",
+    "Prévia por arquivo e por HTTP conferida no Chromium Windows, não no Safari/macOS físico.",
+    "Catálogo e fotos públicos; a cópia para o Mac não leva sacolas/pedidos de outro navegador."
+  ],
+  "rodadasAnteriores": [
+    {
+      "data": "2026-12-04T19:07:46.611Z",
+      "resultado": "interrompido, não aprovado",
+      "falha": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'b50eed63e9f8207cb1994ea91d0f7c3cceea716942e9d5905d2c73eea11da221'\n- '015801e0933b2e0a0d4a36350154ee4136d61d2ccebfacfe6100d8d2d5fbb41d'\n",
+      "cenariosConcluidos": 25
+    }
+  ],
+  "catalogoAntes": {
+    "sha256": "ae6076abe02c2df5ba23fe351a082746932bf6ebb92421b74c7356f47a20aa69",
+    "produtos": 3,
+    "fotos": 6
+  },
+  "fotosCarregadas": 6,
+  "semChamadasDocker": true,
+  "pacote": {
+    "arquivo": "previa/Lua-Kids-previa.zip",
+    "sha256": "47bd4ee2cf71f37cbcde20e53cafd2cc72e3c309765f01a6b3543e2cfe226286",
+    "arquivos": 70,
+    "extraidoEConferido": true,
+    "semSegredosOuDadosDeNavegador": true
+  },
+  "catalogoDepois": {
+    "sha256": "ae6076abe02c2df5ba23fe351a082746932bf6ebb92421b74c7356f47a20aa69",
+    "igualAoInicial": true
+  },
+  "requisicoesOnlineDoNavegador": {
+    "total": 61,
+    "metodos": [
+      "GET",
+      "OPTIONS"
+    ],
+    "destinos": [
+      "catálogo público",
+      "fotos públicas"
+    ],
+    "semEscritasOuAuth": true
+  },
+  "excecoesJavascript": 0,
+  "fontes": [
+    {
+      "arquivo": "js/configuracao.js",
+      "sha256": "457199fbddb65243ce1eb92ed107ff964bea156e527730a714dcd9e6586cd236"
+    },
+    {
+      "arquivo": "js/configuracao-autenticacao.js",
+      "sha256": "1b3d51341342fd2dba46f5e2a4df4b041a499d3f6c6f32d8f136cdf213e31f89"
+    },
+    {
+      "arquivo": "js/servicos/catalogo-dados.js",
+      "sha256": "6b0ef917eeeb2f26a45455b3faa9a20f265a161b490f267c2ca1b993f87248e9"
+    },
+    {
+      "arquivo": "js/servicos/armazenamento.js",
+      "sha256": "454bf650c45635d6019c44148c5349ccf7693ed802a8747894444b0fe6fbb5b7"
+    },
+    {
+      "arquivo": "js/aplicacao.js",
+      "sha256": "f9f665ca4830b2cb177bd878a9e02de89448c373705051f51bd79211607e0010"
+    },
+    {
+      "arquivo": "js/paginas/acesso.js",
+      "sha256": "f5dc329375c0ad57aabc434c5397c432abf4abec914a53ef6ceebe4993a09c1f"
+    },
+    {
+      "arquivo": "servidor.mjs",
+      "sha256": "f5c614e996e12175cf6f97aeb40f60f55d2a6b66611a93cc7d375385ae05901d"
+    },
+    {
+      "arquivo": "index.html",
+      "sha256": "5eaa4f8023f0ee5d1dd4cc4f8df2227559fa1281b044673cccc3fc0a78bcabe4"
+    },
+    {
+      "arquivo": "ferramentas/preparar-previa.cjs",
+      "sha256": "c32bfd7e0b5c9bc2bb5ff75c5dd7d91b55e3b2351f222f26ad841ced5edb5661"
+    },
+    {
+      "arquivo": "testes/verificar-previa-online.cjs",
+      "sha256": "33cbb597808741adb2c0a8094cab321567410f7e08b477cacf1cb77f058fc79c"
+    },
+    {
+      "arquivo": "testes/apoio/navegador.cjs",
+      "sha256": "b2f7b6ad9ddc579cca46199286b3e0920083bce59084b4a1763fc3cab68ed623"
+    }
+  ],
+  "codigoSaida": 0
+}

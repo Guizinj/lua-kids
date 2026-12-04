@@ -72,7 +72,7 @@
     let text = admin
       ? montarAviso(order)
       : `DEMONSTRAÇÃO LUA KIDS — não é uma compra real\n\nOlá! Quero avaliar o pedido ${order.id}.\nCliente: ${order.customer.name}\n\n${order.items.map((item) => `${item.quantity} grade(s) de ${item.name} — ${LuaKids.utilitarios.formatarUnidadesModelo(item, item.quantity * item.sizes.length)} — ${formatarDinheiro(item.price * item.quantity)}\nTamanhos: ${item.sizes.join(' / ')} · 1 unidade por tamanho${item.tipoUnidade === 'conjunto' ? '\n' + item.pecasPorUnidade + ' peças por conjunto; cada conjunto conta como 1 peça no mínimo.' : ''}${item.fabric ? '\nTecido: ' + item.fabric + (item.premium ? ' · Premium' : '') : ''}${item.colors?.length ? '\nCores do modelo: ' + item.colors.map((cor) => cor.name).join(', ') + '\n' + LuaKids.cores.obterAvisoCores(item) : ''}`).join('\n')}\n\nTotal: ${order.pieces} peças\nSubtotal dos produtos: ${formatarDinheiro(order.total)}\nEntrega: ${order.delivery.fee === 0 ? 'grátis em Caruaru/PE' : 'a combinar, por conta do cliente'}\nDestino: ${order.customer.city}/${order.customer.uf}\n\nPagamento e disponibilidade a confirmar com a loja.`;
-    if (order.real) text = text.replace('DEMONSTRAÇÃO LUA KIDS', 'TESTE LOCAL LUA KIDS')
+    if (order.real) text = text.replace('DEMONSTRAÇÃO LUA KIDS', LuaKids.autenticacao.ambiente === 'online' ? 'TESTE ONLINE LUA KIDS' : 'TESTE LOCAL LUA KIDS')
       .replace('Cliente: ', `Status: ${ROTULOS_STATUS[order.status]}\nCliente: `);
     const telefone = String(order.customer.phone);
     destinatario = admin ? (telefone.trim().startsWith('+') ? '' : '55') + somenteDigitos(telefone) : WHATSAPP_LOJA;

@@ -44,10 +44,13 @@ let servidor, navegador;
   await p.navegar('finalizar');
   await verificar('!document.querySelector("#checkout-form") && !!document.querySelector("a[href*=entrar]")', 'visitante precisa entrar, mantendo sacola');
   await p.clicar('a[href="#/entrar?voltar=finalizar"]');
+  await p.clicar('[data-modo="cadastro"]');
+  await p.esperar('document.querySelector("#captcha-situacao")?.textContent === "Verificação concluída."', 'verificação antes de conferir número');
   await p.preencher('[name=celular]', '+5581999999999');
   await p.enviarFormulario('formulario-celular');
   await p.esperar('document.querySelector("#acesso-mensagem").textContent.includes("somente")', 'recusar número real no modo local');
   await p.preencher('[name=celular]', '+12025550101');
+  await p.esperar('document.querySelector("#captcha-situacao")?.textContent === "Verificação concluída."', 'verificação de teste');
   const pedidoCodigoEm = Date.now();
   await p.enviarFormulario('formulario-celular');
   await p.esperar('!!document.querySelector("#formulario-codigo")', 'solicitar OTP de A');
@@ -64,10 +67,13 @@ let servidor, navegador;
     await pausa(Math.min(10000, 61000 - (Date.now() - pedidoCodigoEm)));
   }
   await p.esperar('!document.querySelector("[data-action=acesso-reenviar]").disabled', 'liberar reenvio no prazo');
+  await p.esperar('document.querySelector("#captcha-situacao")?.textContent === "Verificação concluída."', 'verificação para reenvio');
   await p.clicar('[data-action=acesso-reenviar]');
   await p.esperar('LuaKids.autenticacao.obterDesafio().reenviarEm > 50', 'reenviar OTP pela API');
-  await p.preencher('[name=codigo]', '246810');
-  await p.enviarFormulario('formulario-codigo');
+  // Regressão de sessão/sacola/perfil: não sobrescrever senhas de A/B.
+  // O percurso completo confirmar → criar senha é testado pela fixture D em testar:senha-local.
+  await p.avaliar('LuaKids.autenticacao.confirmarCodigo("246810")');
+  await p.navegar('finalizar');
   await p.esperar('!!document.querySelector("#checkout-form")', 'entrar e voltar ao fechamento');
   await verificar('LuaKids.autenticacao.obterConta().telefone === "+12025550101" && document.querySelector("[name=phone]").type === "hidden"', 'celular confirmado vem da conta');
   await verificar('document.querySelector("[name=name]").type !== "hidden"', 'pede nome somente quando falta');
@@ -106,11 +112,13 @@ let servidor, navegador;
 
   await p.navegar('entrar?voltar=finalizar');
   if (await p.avaliar('!!document.querySelector("[data-action=acesso-trocar]")')) await p.clicar('[data-action=acesso-trocar]');
+  await p.clicar('[data-modo="cadastro"]');
+  await p.esperar('document.querySelector("#captcha-situacao")?.textContent === "Verificação concluída."', 'verificação para B');
   await p.preencher('[name=celular]', '+12025550102');
   await p.enviarFormulario('formulario-celular');
   await p.esperar('!!document.querySelector("#formulario-codigo")', 'solicitar OTP de B');
-  await p.preencher('[name=codigo]', '135790');
-  await p.enviarFormulario('formulario-codigo');
+  await p.avaliar('LuaKids.autenticacao.confirmarCodigo("135790")');
+  await p.navegar('finalizar');
   await p.esperar('!!document.querySelector("#checkout-form")', 'entrar como B');
   await verificar('document.querySelector("[name=street]").value === (LuaKids.autenticacao.obterConta().endereco?.street || "") && document.querySelector("[name=street]").value !== "Rua exclusiva de A" && document.querySelector("[name=notes]").value.trim() === "" && document.querySelector("[name=name]").value === ""', 'troca para B recupera somente seu endereço e não herda nome/rascunho de A');
   await p.preencher('[name=name]', 'Cliente da interface B');

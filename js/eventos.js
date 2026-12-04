@@ -243,7 +243,9 @@
       } catch (erro) { mostrarAviso(erro.message, true); }
     },
     'acesso-reenviar': () => LuaKids.acesso.reenviar(),
-    'acesso-trocar': () => { LuaKids.autenticacao.trocarNumero(); renderizarPagina(false); },
+    'acesso-trocar': () => LuaKids.acesso.mudarModo('entrar'),
+    'acesso-modo': botao => LuaKids.acesso.mudarModo(botao.dataset.modo),
+    'captcha-repetir': () => LuaKids.captcha.reiniciar(),
     'acesso-recuperar': () => LuaKids.autenticacao.atualizarSessao(),
     'mais-vendidos-rolar': (botao) =>
       LuaKids.maisVendidos.rolarMaisVendidos(Number(botao.dataset.step)),
@@ -376,7 +378,7 @@
       LuaKids.entregaPedido.enviarFormulario(formulario);
       return;
     }
-    if (['formulario-celular', 'formulario-codigo', 'formulario-perfil'].includes(formulario.id)) {
+    if (['formulario-login', 'formulario-senha', 'formulario-celular', 'formulario-codigo', 'formulario-perfil'].includes(formulario.id)) {
       evento.preventDefault();
       LuaKids.acesso.enviarFormulario(formulario);
       return;

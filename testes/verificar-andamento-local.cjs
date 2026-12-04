@@ -1,3 +1,4 @@
+const { comCaptchaLocal } = require('./apoio/captcha-local.cjs');
 /** Andamento real no Docker: autorização, sequência, concorrência e interface. */
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const { randomUUID, createHash } = require('node:crypto');
@@ -21,7 +22,7 @@ async function pedir(rota, { sessao, metodo = 'GET', corpo, headers = {}, token 
   const resposta = await fetch(ambiente.url + rota, { method: metodo, headers: { apikey: ambiente.chave,
     'Content-Type': 'application/json', Prefer: 'return=representation',
     ...(sessao || token ? { Authorization: 'Bearer ' + (token || sessao.access_token) } : {}), ...headers },
-    body: corpo === undefined ? undefined : JSON.stringify(corpo), signal: AbortSignal.timeout(20000) });
+    body: corpo === undefined ? undefined : JSON.stringify(comCaptchaLocal(rota, corpo)), signal: AbortSignal.timeout(20000) });
   const texto = await resposta.text(), dados = texto ? JSON.parse(texto) : null;
   if (rota.startsWith('/rest/')) chamadas.push({ rota: rota.split('?')[0], metodo,
     perfil: token ? 'JWT adulterado' : sessao ? 'ABC'[sessoes.indexOf(sessao)] : 'visitante', status: resposta.status, codigo: dados?.code || null });

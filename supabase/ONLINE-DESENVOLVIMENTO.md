@@ -1,5 +1,14 @@
 # Preparação do banco online de desenvolvimento
 
+## Acesso online preparado em 04/12/2026
+
+Depois de o usuário conferir o fluxo local, aplicada somente política mínima de senha no projeto emzmtlpibcripzhzgrgx: dez caracteres, com letras e números. Comandos npm.cmd run acesso:online -- simular|aplicar|conferir usam supabase/preparacoes/acesso-online/supabase/config.toml, **nunca a configuração do Docker**. Diff revisado antes de aplicar: apenas auth.minimum_password_length e auth.password_requirements declarados. Campos comparáveis da configuração e hashes de catálogo/fotos/objetos preservados; nenhuma migração, conta/perfil/pedido/entrega criado, nenhum SMS. Segredos não foram lidos/comparados nem declarados nessa atualização. [Evidência](evidencias/20261204_acesso_online.json).
+
+Código de avaliação preparado, sem commit/push/publicação: exige origem HTTPS guizinj.github.io, pasta lua-kids e ?acesso=online. Prévia comum e ZIP continuam demonstrativos. Sessão, desafios, perfis e armazenamento da conta online não se misturam ao Docker/demonstração; fotos históricas usam a origem online. Realtime online desligado e comprovantes indisponíveis, pois cinco migrações e CORS privado permanecem para etapa posterior. Leitura por recarga/foco continua disponível.
+
+Conferência de ambiente e fluxo com SDK simulado e nova regressão de cadastro/senha/recuperação no Docker passaram, sem provar RLS/funcionamento autenticado hospedado. Tela online foi montada em navegador isolado com arquivos locais sob a origem autorizada, sem publicar; **o Turnstile real não concluiu**, portanto token válido/expirado/reutilizado e SMS seguem pendentes. [Registro](evidencias/20261204_captcha_real.json). Próximo passo: autorização para publicar a versão de avaliação e conferência manual do CAPTCHA antes do primeiro cadastro/SMS; depois A/B/admin e testes autenticados. Não criar/importar fixtures ou liberar produção com base nas provas locais.
+
+
 Projeto autorizado: `emzmtlpibcripzhzgrgx`. Não usar este procedimento em produção ou em outro projeto.
 
 ## Estado e objetivo

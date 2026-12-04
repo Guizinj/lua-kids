@@ -1,0 +1,111 @@
+{
+  "data": "2026-12-04T19:04:35.531Z",
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "modo": "aplicar",
+  "politicaAplicada": true,
+  "alteracoes": [
+    {
+      "campo": "auth.minimum_password_length",
+      "antes": 6,
+      "depois": 10
+    },
+    {
+      "campo": "auth.password_requirements",
+      "antes": null,
+      "depois": "letters_digits"
+    }
+  ],
+  "outrasConfiguracoesPreservadas": true,
+  "antes": {
+    "catalogo": "dec620fdee002cf1fe9aaecb0f881056",
+    "contas": 0,
+    "entregas": 0,
+    "fotos": "ef9ef047c663e002bcfc33a95e5bf5ae",
+    "objetos": "fd38acb4e699ef8ea82a7b4c394af5c5",
+    "pedidos": 0,
+    "perfis": 0
+  },
+  "depois": {
+    "catalogo": "dec620fdee002cf1fe9aaecb0f881056",
+    "contas": 0,
+    "entregas": 0,
+    "fotos": "ef9ef047c663e002bcfc33a95e5bf5ae",
+    "objetos": "fd38acb4e699ef8ea82a7b4c394af5c5",
+    "pedidos": 0,
+    "perfis": 0
+  },
+  "api": {
+    "telefone": true,
+    "email": false,
+    "confirmacaoTelefone": true,
+    "recusas": [
+      {
+        "captcha": "ausente",
+        "status": 400,
+        "erro": "captcha_failed",
+        "sessao": false
+      },
+      {
+        "captcha": "invalido",
+        "status": 400,
+        "erro": "captcha_failed",
+        "sessao": false
+      }
+    ]
+  },
+  "smsEnviados": 0,
+  "contasCriadas": 0,
+  "publicacaoFrontend": false,
+  "limites": [
+    "Configuração conferida por comparação; política ainda sem teste positivo de cadastro/senha hospedado.",
+    "CAPTCHA válido/expirado/reutilizado, SMS real, excesso de limites e A/B/admin online permanecem pendentes.",
+    "Nenhum segredo ou configuração de Auth do Docker foi enviado ao projeto.",
+    "Comparação das configurações que a CLI expõe; segredos não foram lidos/conferidos e não fizeram parte da atualização."
+  ],
+  "preparacaoFrontend": {
+    "revisao": "20261204-2",
+    "publicada": false,
+    "acesso": "https://guizinj.github.io/lua-kids/?acesso=online#/entrar",
+    "previsaoLink": true,
+    "modulos": 51,
+    "contratoOnline": "aprovado com SDK simulado; não prova RLS hospedado",
+    "regressaoLocalAprovada": true,
+    "fixtureLocalRemovida": true,
+    "previa": "aprovado no Chromium Windows; conferência no Mac pendente",
+    "cenariosPrevia": 28,
+    "zipConferido": true,
+    "turnstileReal": "pendente de conferência manual",
+    "realtimeOnline": false,
+    "comprovantesOnline": false,
+    "fontes": [
+      {
+        "arquivo": "js/configuracao-autenticacao.js",
+        "sha256": "1b3d51341342fd2dba46f5e2a4df4b041a499d3f6c6f32d8f136cdf213e31f89"
+      },
+      {
+        "arquivo": "js/servicos/autenticacao.js",
+        "sha256": "f04f59caf20cd2e6409cb27201d99664972305a9104e6fe8907e41614a7066f1"
+      },
+      {
+        "arquivo": "js/servicos/catalogo-dados.js",
+        "sha256": "6b0ef917eeeb2f26a45455b3faa9a20f265a161b490f267c2ca1b993f87248e9"
+      },
+      {
+        "arquivo": "js/servicos/pedidos-dados.js",
+        "sha256": "e095b4fa229d9de70a5c65d366f973b4c2e01efc972b88537ca288f8d46d70b4"
+      },
+      {
+        "arquivo": "js/servicos/armazenamento.js",
+        "sha256": "454bf650c45635d6019c44148c5349ccf7693ed802a8747894444b0fe6fbb5b7"
+      },
+      {
+        "arquivo": "index.html",
+        "sha256": "5eaa4f8023f0ee5d1dd4cc4f8df2227559fa1281b044673cccc3fc0a78bcabe4"
+      },
+      {
+        "arquivo": "testes/verificar-acesso-online.cjs",
+        "sha256": "c50b42e034c1ba2849c49e07bf5f47f2840db9ee2a70b986579951ffad57d920"
+      }
+    ]
+  }
+}

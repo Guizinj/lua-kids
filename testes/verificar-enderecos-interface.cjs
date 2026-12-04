@@ -67,13 +67,10 @@ const cenarios = [];
   };
   const entrar = async (telefone, codigo) => {
     await p.navegar('entrar?voltar=endereco');
-    if (await p.avaliar('!!document.querySelector("[data-action=acesso-trocar]")'))
-      await p.clicar('[data-action=acesso-trocar]');
-    await p.preencher('[name=celular]', telefone);
-    await p.enviarFormulario('formulario-celular');
-    await p.esperar('!!document.querySelector("#formulario-codigo")', 'código de teste local');
-    await p.preencher('[name=codigo]', codigo);
-    await p.enviarFormulario('formulario-codigo');
+    // Esta regressão verifica endereços; não altera senhas existentes de A/B.
+    await p.avaliar(`LuaKids.autenticacao.solicitarCodigo(${JSON.stringify(telefone)}, {captchaToken:'XXXX.DUMMY.TOKEN.XXXX'})`);
+    await p.avaliar(`LuaKids.autenticacao.confirmarCodigo(${JSON.stringify(codigo)})`);
+    await p.navegar('endereco');
     await p.esperar('!!document.querySelector("#formulario-endereco")', 'endereço da conta');
   };
   const encherSacola = async () => p.avaliar(`(() => {

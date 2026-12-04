@@ -87,7 +87,7 @@
     solicitar();
   }
   function inicializar() {
-    if (iniciado || !LuaKids.pedidosConta.ativo) return;
+    if (iniciado || !LuaKids.pedidosConta.ativo || LuaKids.configuracaoAutenticacao?.realtimeHabilitado === false) return;
     iniciado = true;
     LuaKids.autenticacao.acompanhar(atualizarConta);
     window.addEventListener('offline', () => {

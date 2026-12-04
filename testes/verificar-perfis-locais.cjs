@@ -1,3 +1,4 @@
+const { comCaptchaLocal } = require('./apoio/captcha-local.cjs');
 /**
  * Confere permissões de perfis diretamente pela API do Supabase local.
  * Somente números fictícios A/B, chave pública e sessões individuais.
@@ -48,7 +49,7 @@ async function verificarPerfis() {
         Prefer: 'return=representation',
         ...(token ? { Authorization: 'Bearer ' + token } : {}),
       },
-      body: corpo === undefined ? undefined : JSON.stringify(corpo),
+      body: corpo === undefined ? undefined : JSON.stringify(comCaptchaLocal(caminho, corpo)),
       redirect: 'error', signal: AbortSignal.timeout(10000),
     });
     const texto = await resposta.text();

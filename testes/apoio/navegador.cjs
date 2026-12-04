@@ -10,6 +10,7 @@ async function conectar(endereco, erros, respostas, requisicoes) {
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
   let sequencia = 0;
   const pendentes = new Map();
+  const ouvintes = new Map();
   const enviar = (metodo, parametros = {}) => new Promise((resolve, reject) => {
     const id = ++sequencia;
     const temporizador = setTimeout(() => { pendentes.delete(id); reject(new Error('Tempo esgotado: ' + metodo)); }, 25000);
@@ -18,6 +19,8 @@ async function conectar(endereco, erros, respostas, requisicoes) {
   });
   socket.onmessage = evento => {
     const mensagem = JSON.parse(evento.data);
+    for (const ouvinte of ouvintes.get(mensagem.method) || [])
+      Promise.resolve().then(() => ouvinte(mensagem.params)).catch(() => erros.push('Falha no apoio de eventos do navegador.'));
     const pendente = pendentes.get(mensagem.id);
     if (pendente) {
       clearTimeout(pendente.temporizador);
@@ -74,7 +77,12 @@ async function conectar(endereco, erros, respostas, requisicoes) {
     await esperar(`window.marcaDeRecarga !== ${marca} && document.readyState === 'complete' &&
       window.LuaKids?.autenticacao && !LuaKids.autenticacao.obterConta().carregando`, 'documento novo recuperar a sessão');
   };
-  return { enviar, avaliar, esperar, clicar, preencher, navegar, enviarFormulario, recarregar, fechar: () => socket.close() };
+  const aoEvento = (metodo, ouvinte) => {
+    if (!ouvintes.has(metodo)) ouvintes.set(metodo, new Set());
+    ouvintes.get(metodo).add(ouvinte);
+    return () => ouvintes.get(metodo).delete(ouvinte);
+  };
+  return { enviar, avaliar, esperar, clicar, preencher, navegar, enviarFormulario, recarregar, aoEvento, fechar: () => socket.close() };
 }
 
 async function abrirNavegador(porta = 9251) {

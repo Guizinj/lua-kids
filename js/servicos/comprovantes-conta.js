@@ -49,7 +49,7 @@
     LuaKids.administracao.acompanhar(conferirImagem);
     window.addEventListener('hashchange', () => { limpar(); avisar(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) { limpar(); avisar(); } });
-    try { canal = new BroadcastChannel('lua-kids:pedidos-local:v1'); } catch { /* Foco/recarga consulta o banco. */ }
+    try { canal = new BroadcastChannel('lua-kids:pedidos-' + LuaKids.autenticacao.ambiente + ':v1'); } catch { /* Foco/recarga consulta o banco. */ }
   }
   async function carregar(codigo, admin) {
     if (ocupado) return;
@@ -97,6 +97,8 @@
     return g === geracao && atual === LuaKids.autenticacao.obterConta().id;
   }
   function montar(pedido, admin) {
+    if (LuaKids.configuracaoAutenticacao?.comprovantesHabilitados === false)
+      return '<p class="small-print">O envio de comprovantes ainda está em preparação. Fale com a loja pelo WhatsApp.</p>';
     const { escaparHTML: e } = LuaKids.utilitarios;
     if (imagem && (imagem.pedidoId !== pedido.bancoId || imagem.id !== pedido.attachment?.id)) {
       URL.revokeObjectURL(imagem.url); imagem = null;

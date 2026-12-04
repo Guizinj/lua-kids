@@ -1,3 +1,4 @@
+const { comCaptchaLocal } = require('./apoio/captcha-local.cjs');
 /** Favoritos reais: API visitante/A/B, auditorias e interface isolada, somente no Docker. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -18,7 +19,7 @@ async function requisitar(caminho, { metodo = 'GET', corpo, sessao, token } = {}
   const resposta = await fetch(ambiente.url + caminho, { method: metodo,
     headers: { apikey: ambiente.chave, 'Content-Type': 'application/json', Prefer: 'return=representation',
       ...(token || sessao ? { Authorization: 'Bearer ' + (token || sessao.access_token) } : {}) },
-    body: corpo === undefined ? undefined : JSON.stringify(corpo), redirect: 'error', signal: AbortSignal.timeout(12000),
+    body: corpo === undefined ? undefined : JSON.stringify(comCaptchaLocal(caminho, corpo)), redirect: 'error', signal: AbortSignal.timeout(12000),
   });
   const texto = await resposta.text(), dados = texto ? JSON.parse(texto) : null;
   if (caminho.startsWith(tabela)) chamadas.push({ metodo, status: resposta.status, codigo: dados?.code || null });

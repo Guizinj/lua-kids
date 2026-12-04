@@ -125,11 +125,10 @@ let servidor, navegador, pedidoBancoCriado;
   await p.navegar('finalizar');
   await verificar('!!document.querySelector("a[href*=entrar]") && !document.querySelector("#checkout-form")', 'fechamento real local pede a sessão e mantém sacola');
   await p.clicar('a[href="#/entrar?voltar=finalizar"]');
-  await p.preencher('[name=celular]', '+12025550101');
-  await p.enviarFormulario('formulario-celular');
-  await p.esperar('!!document.querySelector("#formulario-codigo")', 'pedir código local');
-  await p.preencher('[name=codigo]', '246810');
-  await p.enviarFormulario('formulario-codigo');
+  // Sessão de fixture para testar catálogo/fechamento, preservando a senha de A.
+  await p.avaliar('LuaKids.autenticacao.solicitarCodigo("+12025550101", {captchaToken:"XXXX.DUMMY.TOKEN.XXXX"})');
+  await p.avaliar('LuaKids.autenticacao.confirmarCodigo("246810")');
+  await p.navegar('finalizar');
   await p.esperar('!!document.querySelector("#checkout-form")', 'voltar ao fechamento');
   await p.avaliar('LuaKids.dialogos.fecharTodos()');
   assert.equal(await bag(), sacola);

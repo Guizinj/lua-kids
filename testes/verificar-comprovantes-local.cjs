@@ -1,3 +1,4 @@
+const { comCaptchaLocal } = require('./apoio/captcha-local.cjs');
 /** Comprovantes privados: chamadas diretas reais, concorrência, limites e navegador. */
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const { randomUUID, createHash } = require('node:crypto');
@@ -28,7 +29,7 @@ const foto = fs.readFileSync(path.join(raiz,'catalogo/recebidos/vestido-3-babado
 async function pedir(rota,{sessao,metodo='GET',corpo,tipo='application/json',token,headers={}}={}) {
   const r=await fetch(ambiente.url+rota,{method:metodo,headers:{apikey:ambiente.chave,
     ...(sessao||token?{Authorization:'Bearer '+(token||sessao.access_token)}:{}), 'Content-Type':tipo,...headers},
-    body:corpo===undefined?undefined:tipo==='application/json'?JSON.stringify(corpo):corpo,signal:AbortSignal.timeout(40000)});
+    body:corpo===undefined?undefined:tipo==='application/json'?JSON.stringify(comCaptchaLocal(rota, corpo)):corpo,signal:AbortSignal.timeout(40000)});
   const bytes=Buffer.from(await r.arrayBuffer());let dados;try{dados=JSON.parse(bytes.toString());}catch{}
   chamadas.push({rota:rota.split('?')[0],metodo,perfil:token?'JWT adulterado':sessao?'ABC'[sessoes.indexOf(sessao)]:'visitante',status:r.status,codigo:dados?.code||null});
   return {status:r.status,dados,bytes,cache:r.headers.get('cache-control'),tipo:r.headers.get('content-type')};

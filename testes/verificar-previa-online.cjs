@@ -9,7 +9,7 @@ const { createHash, randomUUID } = require('node:crypto');
 const { abrirNavegador, pausa } = require('./apoio/navegador.cjs');
 const raiz = path.resolve(__dirname, '..');
 const endereco = 'http://127.0.0.1:5198';
-const relatorio = 'supabase/evidencias/20261123_previa_online.json';
+const relatorio = 'supabase/evidencias/20261204_previa_online.json';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const contexto = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(raiz, 'js/configuracao.js'), 'utf8'), contexto);
@@ -85,8 +85,10 @@ const instrumentacao = `(() => {
     assert.ok([401, 403].includes(r.status)); assert.equal((await r.json()).code, '42501');
   }
   const auth = await consultar('/auth/v1/settings'); assert.equal(auth.status, 200);
-  assert.equal((await auth.json()).external.phone, false);
-  evidencia.cenarios.push('API pública lê catálogo real; ficha/endereço/pedidos/comprovantes recusados ao visitante; telefone desativado');
+  const provedores = await auth.json();
+  assert.equal(provedores.external.phone, true); assert.equal(provedores.external.email, false);
+  assert.equal(provedores.phone_autoconfirm, false);
+  evidencia.cenarios.push('API pública lê catálogo; dados privados recusados ao visitante; telefone habilitado com confirmação e sem email, mas Auth da prévia comum permanece desativado');
 
   // Verifica a seleção de fonte sem iniciar, parar ou consultar qualquer container.
   for (const [acesso, esperado] of [[{ habilitada: true, catalogoLocal: true, ambiente: 'local', url: 'http://127.0.0.1:54321' }, 'local'],
@@ -234,6 +236,7 @@ const instrumentacao = `(() => {
     (/^\/rest\/v1\/produtos\?/.test(new URL(r.url).pathname + new URL(r.url).search) ||
       new URL(r.url).pathname.startsWith('/storage/v1/object/public/fotos-produtos/'))));
   assert.ok(!navegador.requisicoes.some(r => r.url.startsWith('http://127.0.0.1:54321')));
+  assert.ok(!navegador.requisicoes.some(r => r.url.includes('challenges.cloudflare.com')));
   evidencia.requisicoesOnlineDoNavegador = { total: online.length, metodos: [...new Set(online.map(r => r.metodo))],
     destinos: ['catálogo público', 'fotos públicas'], semEscritasOuAuth: true };
   assert.equal(navegador.erros.length, 0); evidencia.excecoesJavascript = 0;

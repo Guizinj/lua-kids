@@ -1,3 +1,4 @@
+const { comCaptchaLocal } = require('./apoio/captcha-local.cjs');
 /** Pedidos: criação validada, repetição, histórico e RLS pela API local e interface isolada. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -25,7 +26,7 @@ async function requisitar(caminho, { metodo='GET', corpo, sessao, token }={}) {
   const r = await fetch(ambiente.url+caminho,{method:metodo,
     headers:{apikey:ambiente.chave,'Content-Type':'application/json',Prefer:'return=representation',
       ...(token||sessao?{Authorization:'Bearer '+(token||sessao.access_token)}:{})},
-    body:corpo===undefined?undefined:JSON.stringify(corpo),redirect:'error',signal:AbortSignal.timeout(20000)});
+    body:corpo===undefined?undefined:JSON.stringify(comCaptchaLocal(caminho, corpo)),redirect:'error',signal:AbortSignal.timeout(20000)});
   const texto=await r.text(), dados=texto?JSON.parse(texto):null;
   if(caminho.startsWith('/rest/v1/')) chamadas.push({rota:caminho.split('?')[0],metodo,status:r.status,codigo:dados?.code||null,
     perfil:sessao?(sessao===sessoes[0]?'A':'B'):token?'JWT adulterado':'visitante'});

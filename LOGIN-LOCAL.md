@@ -1,5 +1,18 @@
 # Experimentar o login local
 
+**Após “testeado”, em 04/12/2026:** preparada também a adaptação do acesso online; não publicada. O link local e os números fictícios abaixo continuam exclusivamente no Docker. Não usar esses números/códigos na nuvem. A futura avaliação online terá sessão própria, celular brasileiro e CAPTCHA real; por enquanto a prévia comum/ZIP continua demonstrativa. [Estado e limites online](INTEGRACAO-SUPABASE.md).
+
+
+**Conferência final de 04/12/2026:** cadastro/senha/recuperação local, regressão de sessão A/B, contrato simulado do widget e 51 módulos aprovados. Fixture D removida; nenhuma senha A/B redefinida. ZIP atualizado e 70 hashes conferidos; login online continua desativado. [Resultado e limites](supabase/evidencias/20261204_senha_local.json).
+
+**Celular + senha em 04/12/2026:** abra `http://127.0.0.1:5173/#/entrar` com o Docker e `npm.cmd run loja:local` ligados. No primeiro acesso, escolha **Criar conta**, informe um dos números A/B/C abaixo, conclua o Turnstile e use seu código fixo. Só depois da confirmação escolha uma senha de teste com 10 a 64 caracteres, incluindo letras e números. Nos acessos seguintes use **celular + essa senha**; o login comum não pede código. **Esqueci minha senha** confirma o número por código e permite escolher outra senha, sem e-mail. Não use senhas pessoais nos testes.
+
+A recarga conserva a sessão e a etapa de criação de senha, sem guardar a senha nos dados da loja. O Auth recebe a senha e guarda seu hash. O Docker exige mínimo de dez caracteres e letras/números também pela API; a interface limita 64 caracteres/72 bytes. A conta D (`+12025550104` / `445566`) é exclusiva da conferência automática e é removida ao terminar; não apaga A/B/C nem redefine suas senhas.
+
+Turnstile usa o par oficial **de teste** no Docker (precisa de internet para carregar o widget). O segredo fictício é público/documentado e aceita tokens arbitrários no serviço de teste; isso não comprova recusa de tokens inválidos reais. A chave pública fornecida pelo usuário está no arquivo estático com `habilitada: false`, reservada a `guizinj.github.io`; a Secret key real permanece somente no Supabase. Esta etapa não habilita Auth na prévia/ZIP nem altera o Supabase online ou envia SMS reais. Não copiar `supabase/config.toml` para a nuvem.
+
+Conferência: `npm.cmd run testar:senha-local`, `npm.cmd run testar:captcha` e `npm.cmd run testar:login-interface`. O primeiro usa fixture descartável e API/navegador reais locais; o segundo simula somente o SDK do widget para expiração/erro/callback de outra tela; a regressão A/B conserva as senhas existentes usando confirmação OTP diretamente no serviço. Os registros anteriores abaixo descrevem a evolução do projeto.
+
 **Limpeza de comprovantes em 21/11/2026:** tarefa automática no Docker a cada 15 minutos; não depende do cliente estar conectado nem muda o pedido. Para conferir na loja, abra um comprovante já existente e confirme que continua disponível. A remoção de sobras ocorre nos bastidores. Situação técnica: `npm.cmd run limpeza:conferir-local`. [Guia e testes](supabase/LIMPEZA-COMPROVANTES.md). Nenhuma aplicação online nesta etapa.
 
 **Realtime em 21/11/2026:** cliente acompanha mudanças de andamento/comprovante e administração recebe pedidos novos sem F5. Queda de conexão mostra aviso e o retorno refaz a consulta. Confira com cliente A em uma janela e administrador C em outra anônima, ambas no computador; altere um pedido de A pelo painel e observe a janela de A. Antes, Ctrl+F5 nas duas. Sacola preservada. [Explicação, evidência e limites locais](supabase/REALTIME.md). Nenhuma aplicação online nesta etapa.

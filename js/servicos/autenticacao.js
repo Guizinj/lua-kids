@@ -3,10 +3,20 @@
   'use strict';
   const LuaKids = window.LuaKids;
   const configuracao = LuaKids.configuracaoAutenticacao;
-  const ativa = Boolean(configuracao?.habilitada && configuracao.ambiente === 'local' &&
+  const local = Boolean(configuracao?.habilitada && configuracao.ambiente === 'local' &&
     location.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(location.hostname) &&
-    new URL(configuracao.url).origin === 'http://127.0.0.1:54321');
-  const numerosDeTeste = ['+12025550101', '+12025550102', '+12025550103'];
+    configuracao.url === 'http://127.0.0.1:54321');
+  const online = Boolean(configuracao?.habilitada && configuracao.ambiente === 'online' &&
+    location.origin === 'https://guizinj.github.io' && /^\/lua-kids\/(?:index\.html)?$/.test(location.pathname) &&
+    new URLSearchParams(location.search).get('acesso') === 'online' &&
+    configuracao.url === 'https://emzmtlpibcripzhzgrgx.supabase.co' &&
+    configuracao.chavePublicavel === LuaKids.configuracao.SUPABASE.CHAVE_PUBLICAVEL &&
+    configuracao.captchaSitekey === '0x4AAAAAAGgB7b6gsuwvwMOL');
+  const ativa = local || online;
+  const ambiente = online ? 'online' : local ? 'local' : '';
+  const chavePerfil = id => 'auth-' + (online ? 'online' : 'local') + ':' + id;
+  const telefonePermitido = telefone => local ? numerosDeTeste.includes(telefone) : online && /^\+55[1-9]\d9\d{8}$/.test(telefone);
+  const numerosDeTeste = ['+12025550101', '+12025550102', '+12025550103', '+12025550104'];
   let cliente;
   let conta = { carregando: ativa, id: '', nome: '', telefone: '', erro: '', somenteMemoria: false };
   let versao = 0;
@@ -14,12 +24,23 @@
   let temporizadorEvento;
   let desafio = { telefone: '', proximoEnvio: 0, ocupado: false };
   const ouvintes = new Set();
-  const chaveDesafio = 'lua-kids:desafio-local:v1';
+  const chaveDesafio = 'lua-kids:desafio-' + (online ? 'online' : 'local') + ':v1';
+  const chaveSenhaPendente = 'lua-kids:senha-pendente-' + (online ? 'online' : 'local') + ':v1';
+  let senhaPendente = null;
 
   function avisar() { for (const ouvinte of ouvintes) ouvinte(); }
   const obterConta = () => ({ ...conta, endereco: conta.endereco ? { ...conta.endereco } : null });
   const obterDesafio = () => ({ ...desafio,
     reenviarEm: Math.max(0, Math.ceil((desafio.proximoEnvio - Date.now()) / 1000)) });
+  const obterSenhaPendente = () => senhaPendente && conta.id === senhaPendente.id ? { ...senhaPendente } : null;
+  function guardarSenhaPendente(valor) {
+    senhaPendente = valor;
+    // Apenas indicação de tela. Autorização continua sendo a sessão validada no Auth.
+    try {
+      if (valor) sessionStorage.setItem(chaveSenhaPendente, JSON.stringify(valor));
+      else sessionStorage.removeItem(chaveSenhaPendente);
+    } catch { /* Nenhuma senha é persistida. */ }
+  }
   function acompanhar(ouvinte) { ouvintes.add(ouvinte); return () => ouvintes.delete(ouvinte); }
 
   /** Mantém rascunhos separados e nunca usa o perfil local como identidade da sessão. */
@@ -31,7 +52,7 @@
       anterior.telefone !== novaConta.telefone ||
       JSON.stringify(anterior.endereco) !== JSON.stringify(novaConta.endereco) ||
       anterior.erroEndereco !== novaConta.erroEndereco || Boolean(enderecoSalvo) ||
-      LuaKids.armazenamento.obterEstado().profile.id !== (novaConta.id ? 'auth-local:' + novaConta.id : '');
+      LuaKids.armazenamento.obterEstado().profile.id !== (novaConta.id ? chavePerfil(novaConta.id) : '');
     if (mudou) {
       const formulario = document.querySelector('#checkout-form');
       let rascunho;
@@ -42,12 +63,12 @@
       // Outra aba pode ter gravado um pedido enquanto a consulta ao perfil aguardava.
       LuaKids.armazenamento.sincronizarEstadoPersistido();
       LuaKids.armazenamento.alterarEstado(estado => {
-        if (rascunho) estado.draftsByCustomer[anterior.id ? 'auth-local:' + anterior.id : 'visitante'] = rascunho;
-        const chave = 'auth-local:' + novaConta.id;
+        if (rascunho) estado.draftsByCustomer[anterior.id ? chavePerfil(anterior.id) : 'visitante'] = rascunho;
+        const chave = chavePerfil(novaConta.id);
         if (enderecoSalvo && novaConta.id && estado.draftsByCustomer[chave])
           Object.assign(estado.draftsByCustomer[chave], enderecoSalvo);
         LuaKids.contas.projetarPerfil(estado, novaConta.id ? {
-          id: 'auth-local:' + novaConta.id, name: novaConta.nome, phone: novaConta.telefone,
+          id: chavePerfil(novaConta.id), name: novaConta.nome, phone: novaConta.telefone,
         } : {});
       });
     }
@@ -61,7 +82,13 @@
       return new Error('Muitas tentativas. Aguarde um pouco antes de tentar novamente.');
     if (['otp_expired', 'otp_disabled', 'validation_failed'].includes(erro?.code))
       return new Error('Código inválido ou expirado. Confira ou solicite outro código.');
-    return new Error('Não foi possível concluir. Confira se o ambiente local está ligado e tente novamente.');
+    if (erro?.code === 'invalid_credentials') return new Error('Celular ou senha incorretos. Confira e tente novamente.');
+    if (erro?.code === 'phone_not_confirmed') return new Error('Confirme seu celular em Criar conta antes de entrar.');
+    if (erro?.code === 'captcha_failed') return new Error('Refaça a verificação de segurança e tente novamente.');
+    if (erro?.code === 'weak_password') return new Error('Use uma senha com pelo menos 10 caracteres, incluindo letras e números.');
+    if (erro?.code === 'same_password') return new Error('Escolha uma senha diferente da anterior.');
+    return new Error(local ? 'Não foi possível concluir. Confira se o ambiente local está ligado e tente novamente.' :
+      'Não foi possível concluir. Confira sua conexão e tente novamente.');
   }
 
   /** A identidade é consultada no Auth; a ficha vem do banco protegido por RLS. */
@@ -76,8 +103,8 @@
       }
       const { data, error } = await cliente.auth.getUser();
       if (error) throw error;
-      if (!data.user?.phone_confirmed_at || !numerosDeTeste.includes('+' + data.user.phone))
-        throw new Error('Conta fora dos números de desenvolvimento.');
+      if (!data.user?.phone_confirmed_at || !telefonePermitido('+' + data.user.phone))
+        throw new Error('Celular da conta não confirmado ou incompatível com este ambiente.');
       let ficha = await cliente.from('perfis_clientes').select('id,nome').eq('id', data.user.id).maybeSingle();
       if (ficha.error) throw ficha.error;
       if (!ficha.data) {
@@ -94,7 +121,8 @@
         nome: ficha.data.nome || '', telefone: '+' + data.user.phone, erro: '', endereco, erroEndereco });
     } catch {
       if (atual === versao) projetarConta({ carregando: false, id: '', nome: '', telefone: '',
-        erro: 'Não foi possível recuperar sua conta. Confira o ambiente local e tente novamente.' });
+        erro: local ? 'Não foi possível recuperar sua conta. Confira o ambiente local e tente novamente.' :
+          'Não foi possível recuperar sua conta. Confira sua conexão e tente novamente.' });
     }
   }
 
@@ -103,8 +131,12 @@
     // A projeção só muda após recuperar a sessão; abrir outra aba não grava visitante.
     try {
       const salvo = JSON.parse(sessionStorage.getItem(chaveDesafio) || 'null');
-      if (salvo && numerosDeTeste.includes(salvo.telefone))
-        desafio = { ...desafio, telefone: salvo.telefone, proximoEnvio: Number(salvo.proximoEnvio) || 0 };
+      if (salvo && telefonePermitido(salvo.telefone))
+        desafio = { ...desafio, telefone: salvo.telefone, proximoEnvio: Number(salvo.proximoEnvio) || 0,
+          finalidade: ['cadastro', 'recuperacao'].includes(salvo.finalidade) ? salvo.finalidade : 'cadastro' };
+      const pendente = JSON.parse(sessionStorage.getItem(chaveSenhaPendente) || 'null');
+      if (pendente?.id && telefonePermitido(pendente.telefone) &&
+          ['cadastro', 'recuperacao'].includes(pendente.finalidade)) senhaPendente = pendente;
     } catch { /* O desafio pode recomeçar sem armazenamento; o servidor mantém seus limites. */ }
     const memoria = new Map();
     let armazenamento = {
@@ -122,11 +154,12 @@
     }
     cliente = window.supabase.createClient(configuracao.url, configuracao.chavePublicavel, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
-        storageKey: 'lua-kids:auth:local:v1', storage: armazenamento },
+        storageKey: online ? 'lua-kids:auth:online:emzmtlpibcripzhzgrgx:v1' : 'lua-kids:auth:local:v1', storage: armazenamento },
     });
     cliente.auth.onAuthStateChange((evento) => {
       if (evento === 'SIGNED_OUT') {
         ++versao;
+        guardarSenhaPendente(null);
         projetarConta({ carregando: false, id: '', nome: '', telefone: '', erro: '' });
         return;
       }
@@ -139,34 +172,98 @@
     await atualizarSessao();
   }
 
-  async function solicitarCodigo(telefone) {
+  function validarTelefone(telefone) {
+    let digitos = String(telefone).replace(/\D/g, '');
+    if (online && digitos.length === 11) digitos = '55' + digitos;
+    const normalizado = '+' + digitos;
+    if (!telefonePermitido(normalizado))
+      throw new Error(local ? 'Neste teste, use somente uma das contas fictícias informadas na tela.' :
+        'Informe um celular brasileiro com DDD e nove dígitos, por exemplo: (81) 99999-9999.');
+    return normalizado;
+  }
+
+  async function solicitarCodigo(telefone, { finalidade = 'cadastro', captchaToken } = {}) {
     if (!cliente) throw new Error('Aguarde a inicialização do login.');
-    const normalizado = '+' + String(telefone).replace(/\D/g, '');
-    if (!numerosDeTeste.includes(normalizado))
-      throw new Error('Neste teste, use uma das contas fictícias informadas na tela.');
+    const normalizado = validarTelefone(telefone);
+    if (!['cadastro', 'recuperacao'].includes(finalidade)) throw new Error('Escolha cadastro ou recuperação.');
     if (desafio.ocupado) throw new Error('Aguarde a solicitação atual.');
     if (desafio.telefone === normalizado && obterDesafio().reenviarEm)
       throw new Error('Aguarde o contador antes de solicitar outro código.');
     desafio.ocupado = true;
     try {
       const { error } = await cliente.auth.signInWithOtp({ phone: normalizado,
-        options: { channel: 'sms', shouldCreateUser: true } });
+        options: { channel: 'sms', shouldCreateUser: finalidade === 'cadastro', captchaToken } });
       if (error) throw traduzirErro(error);
-      desafio = { telefone: normalizado, proximoEnvio: Date.now() + 60000, ocupado: true };
+      desafio = { telefone: normalizado, finalidade, proximoEnvio: Date.now() + 60000, ocupado: true };
       try { sessionStorage.setItem(chaveDesafio, JSON.stringify(desafio)); } catch { /* Apenas experiência. */ }
     } finally { desafio.ocupado = false; }
   }
 
-  async function confirmarCodigo(codigo) {
+  async function confirmarCodigo(codigo, { definirSenha = false } = {}) {
     if (!cliente || !desafio.telefone) throw new Error('Solicite um código primeiro.');
     if (!/^\d{6}$/.test(codigo)) throw new Error('Informe os seis dígitos do código.');
     if (desafio.ocupado) throw new Error('Aguarde a solicitação atual.');
     desafio.ocupado = true;
     try {
-      const { error } = await cliente.auth.verifyOtp({ phone: desafio.telefone, token: codigo, type: 'sms' });
+      const { data, error } = await cliente.auth.verifyOtp({ phone: desafio.telefone, token: codigo, type: 'sms' });
       if (error) throw traduzirErro(error);
+      if (definirSenha) guardarSenhaPendente({ id: data.user.id, telefone: desafio.telefone,
+        finalidade: desafio.finalidade || 'cadastro' });
       await atualizarSessao();
-      if (!conta.id) throw new Error(conta.erro || 'Tente recuperar sua conta novamente.');
+      if (!conta.id || conta.id !== data.user.id)
+        throw new Error(conta.erro || 'A conta mudou. Confira o acesso antes de continuar.');
+    } finally { desafio.ocupado = false; }
+  }
+
+  /** Entrada comum não solicita código nem envia SMS. */
+  async function entrarComSenha(telefone, senha, captchaToken) {
+    if (!cliente) throw new Error('Aguarde a inicialização do login.');
+    const phone = validarTelefone(telefone);
+    if (!senha) throw new Error('Informe sua senha.');
+    if (desafio.ocupado) throw new Error('Aguarde a solicitação atual.');
+    desafio.ocupado = true;
+    try {
+      const { data, error } = await cliente.auth.signInWithPassword({ phone, password: senha, options: { captchaToken } });
+      if (error) throw traduzirErro(error);
+      guardarSenhaPendente(null);
+      trocarNumero();
+      await atualizarSessao();
+      if (!conta.id || conta.id !== data.user.id || conta.telefone !== phone)
+        throw new Error(conta.erro || 'A conta mudou. Confira o acesso antes de continuar.');
+    } finally { desafio.ocupado = false; }
+  }
+
+  /** A senha vai apenas ao Auth. Token fixado impede uma troca de aba de alterar outra conta. */
+  async function definirSenha(senha, confirmacao) {
+    const pendente = obterSenhaPendente(), id = conta.id, geracao = geracaoConta;
+    if (!cliente || !pendente) throw new Error('Confirme seu celular antes de criar a senha.');
+    if (typeof senha !== 'string' || senha.length < 10 || senha.length > 64 ||
+        !/[a-zA-Z]/.test(senha) || !/[0-9]/.test(senha))
+      throw new Error('Use de 10 a 64 caracteres, com letras e números.');
+    if (new TextEncoder().encode(senha).length > 72)
+      throw new Error('Sua senha ficou longa demais. Tente uma senha mais curta.');
+    if (senha !== confirmacao) throw new Error('As senhas não são iguais. Confira os dois campos.');
+    if (desafio.ocupado) throw new Error('Aguarde a solicitação atual.');
+    desafio.ocupado = true;
+    try {
+      const { data, error } = await cliente.auth.getSession();
+      if (error || data.session?.user.id !== id) throw new Error('Sua sessão mudou. Confirme o celular novamente.');
+      const token = data.session.access_token;
+      const identidade = await cliente.auth.getUser(token);
+      if (identidade.error || identidade.data.user?.id !== id || !identidade.data.user.phone_confirmed_at ||
+          '+' + identidade.data.user.phone !== pendente.telefone || conta.id !== id || geracao !== geracaoConta)
+        throw new Error('A conta mudou. Confirme seu celular novamente.');
+      const resposta = await fetch(configuracao.url + '/auth/v1/user', { method: 'PUT',
+        headers: { apikey: configuracao.chavePublicavel, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: senha }), signal: AbortSignal.timeout(15000) });
+      if (!resposta.ok) {
+        const erro = await resposta.json().catch(() => ({}));
+        throw traduzirErro({ status: resposta.status, code: erro.error_code });
+      }
+      if (conta.id !== id || geracao !== geracaoConta) throw new Error('A conta mudou. Confira o acesso antes de continuar.');
+      guardarSenhaPendente(null);
+      trocarNumero();
+      avisar();
     } finally { desafio.ocupado = false; }
   }
 
@@ -187,6 +284,8 @@
     const { error } = await cliente.auth.signOut({ scope: 'local' });
     if (error) throw traduzirErro(error);
     ++versao;
+    guardarSenhaPendente(null);
+    trocarNumero();
     projetarConta({ carregando: false, id: '', nome: '', telefone: '', erro: '' });
   }
 
@@ -319,6 +418,7 @@
 
   /** Arquivo trafega pela função autenticada. JWT/SDK continuam privados a este módulo. */
   async function solicitarComprovante(metodo, pedidoId, referencia, { arquivo, base, contaEsperada } = {}) {
+    if (configuracao.comprovantesHabilitados === false) throw new Error('O envio de comprovantes ainda está em preparação. Fale com a loja pelo WhatsApp.');
     const id = conta.id, geracao = geracaoConta;
     if (!cliente || !id || conta.erro || contaEsperada && contaEsperada !== id) throw new Error('Confira sua conta antes de continuar.');
     const { data, error } = await cliente.auth.getSession();
@@ -362,8 +462,9 @@
     };
   }
 
-  LuaKids.autenticacao = { ativa, inicializar, obterConta, obterDesafio, acompanhar, acompanharAtualizacoes,
-    solicitarCodigo, confirmarCodigo, salvarNome, salvarEndereco, sair, atualizarSessao, trocarNumero,
+  LuaKids.autenticacao = { ativa, ambiente, chavePerfil, inicializar, obterConta, obterDesafio, acompanhar, acompanharAtualizacoes,
+    solicitarCodigo, confirmarCodigo, entrarComSenha, definirSenha, obterSenhaPendente,
+    salvarNome, salvarEndereco, sair, atualizarSessao, trocarNumero,
     restaurarProjecao, consultarFavoritos, salvarFavorito, consultarPedidos, registrarPedido,
     consultarAcessoAdministrativo, consultarPedidosAdministrativos, confirmarPedidoAdministrativo, cancelarPedidoAdministrativo, avancarPedidoAdministrativo, salvarEntregaAdministrativa, solicitarComprovante };
 })();

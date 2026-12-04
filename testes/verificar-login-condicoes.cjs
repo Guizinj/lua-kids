@@ -5,7 +5,7 @@ const origem = process.env.ORIGEM_LOGIN_LOCAL || 'http://127.0.0.1:5173';
 assert.equal(new URL(origem).hostname, '127.0.0.1');
 let navegador;
 async function solicitarComIntervalo(pagina, telefone) {
-  const expressao = `LuaKids.autenticacao.solicitarCodigo(${JSON.stringify(telefone)})`;
+  const expressao = `LuaKids.autenticacao.solicitarCodigo(${JSON.stringify(telefone)}, {captchaToken:'XXXX.DUMMY.TOKEN.XXXX'})`;
   try { await pagina.avaliar(expressao); }
   catch (erro) {
     if (!erro.message.includes('Muitas tentativas')) throw erro;

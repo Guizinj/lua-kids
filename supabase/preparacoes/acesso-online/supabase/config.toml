@@ -1,0 +1,8 @@
+# Configuração PARCIAL para o projeto online de desenvolvimento.
+# Não contém SMS, CAPTCHA, contas de teste, seeds ou segredos do Docker.
+# Conferir config diff antes de aplicar; somente estes dois campos de Auth.
+project_id = "lua-kids-acesso-online"
+
+[auth]
+minimum_password_length = 10
+password_requirements = "letters_digits"

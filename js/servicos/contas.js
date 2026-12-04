@@ -42,7 +42,7 @@
       name: cliente.name || '',
       phone: cliente.phone || '',
       // No modo autenticado, o endereço vem do serviço real e não desta cópia demo.
-      ...((window.LuaKids.autenticacao?.ativa && chave.startsWith('auth-local:'))
+      ...((window.LuaKids.autenticacao?.ativa)
         ? {} : estado.addressesByCustomer[chave]),
     };
     estado.favorites = [...(estado.favoritesByCustomer[chave] || [])];

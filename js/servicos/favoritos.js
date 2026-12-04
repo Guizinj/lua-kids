@@ -70,7 +70,7 @@
     // Só anuncia que houve alteração. Cada aba consulta sua própria sessão sob RLS.
     if (typeof BroadcastChannel === 'function') {
       try {
-        canal = new BroadcastChannel('lua-kids:favoritos-local:v1');
+        canal = new BroadcastChannel('lua-kids:favoritos-' + LuaKids.autenticacao.ambiente + ':v1');
         canal.onmessage = evento => { if (evento.data === 'favoritos-alterados') carregar(); };
       } catch { /* Retomar foco/recarregar continua consultando o banco. */ }
     }

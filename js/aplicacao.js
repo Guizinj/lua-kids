@@ -105,6 +105,7 @@
     }
     LuaKids.catalogo.aplicarRolagemSolicitada();
     LuaKids.acesso.atualizarReenvio();
+    void LuaKids.captcha.sincronizar();
   }
   registrarRenderizador(renderizarPagina);
   // Não consulta a sacola antes da leitura: uma rede lenta não deve apagar seus IDs.
@@ -113,7 +114,8 @@
     await LuaKids.catalogoDados.carregar();
     selecionar('.demo-bar span:last-child').textContent =
       LuaKids.catalogoDados.ambiente === 'online'
-        ? 'Produtos reais do catálogo online. Pedidos e painel são demonstrações neste navegador.'
+        ? LuaKids.autenticacao.ativa ? 'Acesso online em avaliação. Não finalize compras reais nesta etapa.'
+          : 'Produtos reais do catálogo online. Pedidos e painel são demonstrações neste navegador.'
         : 'Catálogo real em avaliação. Os pedidos continuam sendo testes, sem envio à loja.';
   }
   carregarEstado();
@@ -148,7 +150,7 @@
     renderizarPagina(false);
   });
   LuaKids.autenticacao.inicializar().catch(() =>
-    LuaKids.avisos.mostrarAviso('Não foi possível iniciar o login local. Confira o ambiente e recarregue.', true));
+    LuaKids.avisos.mostrarAviso('Não foi possível iniciar o acesso à conta. Confira a conexão e recarregue.', true));
   renderizarCabecalho();
   renderizarRodape();
   LuaKids.eventos.registrarEventos();

@@ -7,7 +7,8 @@
   'use strict';
   const LuaKids = window.LuaKids;
   const chaveArmazenamento = LuaKids.configuracao.CHAVE_ARMAZENAMENTO +
-    (LuaKids.catalogoDados?.ativo ? ':catalogo-' + (LuaKids.catalogoDados.ambiente || 'local') : '');
+    (LuaKids.configuracaoAutenticacao?.habilitada && LuaKids.configuracaoAutenticacao.ambiente === 'online'
+      ? ':conta-online' : LuaKids.catalogoDados?.ativo ? ':catalogo-' + (LuaKids.catalogoDados.ambiente || 'local') : '');
   const { criarEstadoInicial } = LuaKids.demonstracao;
   const { encontrarProduto } = LuaKids.utilitarios;
 

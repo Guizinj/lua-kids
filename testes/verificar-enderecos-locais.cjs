@@ -1,3 +1,4 @@
+const { comCaptchaLocal } = require('./apoio/captcha-local.cjs');
 /**
  * Testa endereço único/RLS pela API local com sessões A/B e chave publicável.
  * Sem nuvem, SMS, credencial administrativa ou cópia dos endereços da loja demo.
@@ -58,7 +59,7 @@ async function verificarEnderecos() {
         apikey: chave, 'Content-Type': 'application/json', Prefer: 'return=representation',
         ...(sessao ? { Authorization: 'Bearer ' + sessao.token } : {}),
       },
-      body: corpo === undefined ? undefined : JSON.stringify(corpo),
+      body: corpo === undefined ? undefined : JSON.stringify(comCaptchaLocal(caminho, corpo)),
       redirect: 'error', signal: AbortSignal.timeout(10000),
     });
     const texto = await resposta.text();

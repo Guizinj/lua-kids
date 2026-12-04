@@ -1,3 +1,4 @@
+const { comCaptchaLocal } = require('./apoio/captcha-local.cjs');
 /** Regressão do seletor: abrir arquivos, retomar foco, escolher/cancelar e trocar de conta. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const{randomUUID,createHash}=require('node:crypto');const{createClient}=require('@supabase/supabase-js');
@@ -16,7 +17,7 @@ let ambiente,operador,sessao,antes,navegador,pedido,reproducao,resultado,limpeza
 const ok=t=>{cenarios.push(t);console.log('OK: '+t);};
 async function pedir(rota,{metodo='GET',corpo,autenticado=true}={}){
  const r=await fetch(ambiente.url+rota,{method:metodo,headers:{apikey:ambiente.chave,'Content-Type':'application/json',
- ...(autenticado&&sessao?{Authorization:'Bearer '+sessao.access_token}:{})},body:corpo===undefined?undefined:JSON.stringify(corpo),signal:AbortSignal.timeout(30000)});
+ ...(autenticado&&sessao?{Authorization:'Bearer '+sessao.access_token}:{})},body:corpo===undefined?undefined:JSON.stringify(comCaptchaLocal(rota, corpo)),signal:AbortSignal.timeout(30000)});
  const dados=await r.json().catch(()=>null);return{status:r.status,dados};
 }
 (async()=>{

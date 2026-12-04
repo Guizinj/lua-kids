@@ -47,6 +47,15 @@ refresh_token_reuse_interval = 10
 enable_signup = true
 enable_anonymous_sign_ins = false
 enable_manual_linking = false
+minimum_password_length = 10
+password_requirements = "letters_digits"
+
+[auth.captcha]
+enabled = true
+provider = "turnstile"
+# Segredo PÚBLICO de teste da Cloudflare. Não é a Secret key do widget online.
+# Esta configuração é exclusivamente do Docker e nunca deve ser enviada à nuvem.
+secret = "1x0000000000000000000000000000000AA"
 
 [auth.email]
 # Clientes usarão celular, sem e-mail.
@@ -64,6 +73,8 @@ max_frequency = "60s"
 12025550101 = "246810"
 12025550102 = "135790"
 12025550103 = "112233"
+# D: fixture isolada de cadastro/senha; os testes removem apenas a conta que criaram.
+12025550104 = "445566"
 
 [auth.sms.twilio]
 # Valores de exemplo aceitos no ambiente local para os números de teste.

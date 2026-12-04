@@ -1,3 +1,4 @@
+const { comCaptchaLocal } = require('./apoio/captcha-local.cjs');
 /** Cancelamento/devolução reais: API A/B/C, transações concorrentes e interface isolada. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {randomUUID,createHash}=require('node:crypto');
@@ -13,7 +14,7 @@ const consulta=texto=>JSON.parse(executarSqlLocal(texto,{somenteLeitura:true})).
 const alterar=texto=>executarSqlLocal(`do $teste$ begin ${texto} end $teste$;`);
 const capturar=()=>Object.fromEntries(Object.entries(consulta('select jsonb_build_object('+tabelas.map(t=>sql(t)+`,(select coalesce(jsonb_agg(to_jsonb(r)),'[]'::jsonb) from ${t} r)`).join(',')+') as dados')[0].dados).map(([t,r])=>[t,r.sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))]));
 async function pedir(rota,{sessao,metodo='GET',corpo,headers={},token}={}){
- const r=await fetch(ambiente.url+rota,{method:metodo,headers:{apikey:ambiente.chave,'Content-Type':'application/json',Prefer:'return=representation',...(sessao||token?{Authorization:'Bearer '+(token||sessao.access_token)}:{}),...headers},body:corpo===undefined?undefined:JSON.stringify(corpo),signal:AbortSignal.timeout(20000)});
+ const r=await fetch(ambiente.url+rota,{method:metodo,headers:{apikey:ambiente.chave,'Content-Type':'application/json',Prefer:'return=representation',...(sessao||token?{Authorization:'Bearer '+(token||sessao.access_token)}:{}),...headers},body:corpo===undefined?undefined:JSON.stringify(comCaptchaLocal(rota, corpo)),signal:AbortSignal.timeout(20000)});
  const texto=await r.text(),dados=texto?JSON.parse(texto):null;
  if(rota.startsWith('/rest/'))chamadas.push({rota:rota.split('?')[0],metodo,perfil:token?'JWT adulterado':sessao?'ABC'[sessoes.indexOf(sessao)]:'visitante',status:r.status,codigo:dados?.code||null});
  return {status:r.status,dados};

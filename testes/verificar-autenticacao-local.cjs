@@ -1,3 +1,4 @@
+const { comCaptchaLocal } = require('./apoio/captcha-local.cjs');
 /**
  * Testa o Supabase Auth real, exclusivamente no ambiente Docker local.
  * Usa dois números fictícios e os códigos fixos de supabase/config.toml.
@@ -56,7 +57,7 @@ async function verificarAutenticacao() {
         'Content-Type': 'application/json',
         ...(token ? { Authorization: 'Bearer ' + token } : {}),
       },
-      body: corpo === undefined ? undefined : JSON.stringify(corpo),
+      body: corpo === undefined ? undefined : JSON.stringify(comCaptchaLocal(caminho, corpo)),
       redirect: 'error',
       signal: AbortSignal.timeout(10000),
     });

@@ -15,8 +15,8 @@
       if (!inteiro(item.preco_grade_centavos) || !inteiro(item.quantidade_grades) ||
           !Array.isArray(item.tamanhos) || !item.tamanhos.length || !Array.isArray(item.cores))
         throw new Error('Não foi possível confirmar os itens do pedido.');
-      const url = item.foto_caminho ? 'http://127.0.0.1:54321/storage/v1/object/public/fotos-produtos/' + item.foto_caminho : '';
-      if (url && !LuaKids.catalogoDados.validarUrlFoto(url)) throw new Error('Foto histórica inválida.');
+      const url = item.foto_caminho ? LuaKids.catalogoDados.urlFoto(item.foto_caminho) : '';
+      if (item.foto_caminho && (!url || !LuaKids.catalogoDados.validarUrlFoto(url))) throw new Error('Foto histórica inválida.');
       return { productId: item.produto_id, name: item.nome, fabric: item.tecido,
         colors: item.cores.map(name => ({ name })), sizes: [...item.tamanhos],
         tipoUnidade: item.tipo_unidade, pecasPorUnidade: item.pecas_por_unidade,
@@ -27,7 +27,7 @@
         items.reduce((total, item) => total + item.sizes.length * item.quantity, 0) !== linha.unidades_total)
       throw new Error('Não foi possível conferir o total histórico do pedido.');
     return { id: linha.codigo, bancoId: linha.id, solicitacaoId: linha.solicitacao_id, real: true,
-      customer: { id: 'auth-local:' + clienteId, name: linha.nome_cliente, phone: linha.telefone_cliente,
+      customer: { id: LuaKids.autenticacao.chavePerfil(clienteId), name: linha.nome_cliente, phone: linha.telefone_cliente,
         cep: linha.cep, city: linha.cidade, uf: linha.uf, neighborhood: linha.bairro,
         street: linha.logradouro, number: linha.numero_endereco, complement: linha.complemento || '' },
       items, total: linha.subtotal_centavos, pieces: linha.unidades_total,

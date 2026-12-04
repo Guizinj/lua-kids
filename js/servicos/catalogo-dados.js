@@ -8,7 +8,8 @@
     ['127.0.0.1', 'localhost'].includes(location.hostname) &&
     acesso.url === 'http://127.0.0.1:54321');
   const publico = LuaKids.configuracao.SUPABASE;
-  const online = Boolean(!acesso?.habilitada && !acesso?.catalogoDemonstrativo && publico?.CATALOGO_PUBLICO);
+  const online = Boolean(!local && !acesso?.catalogoDemonstrativo && publico?.CATALOGO_PUBLICO &&
+    (!acesso?.habilitada || acesso.ambiente === 'online'));
   const ativo = local || online;
   const ambiente = local ? 'local' : online ? 'online' : 'demonstracao';
   const configuracao = local ? acesso : { url: publico?.URL, chavePublicavel: publico?.CHAVE_PUBLICAVEL };
@@ -106,5 +107,5 @@
       situacao.carregando ? 'Aguarde um instante para consultar os modelos.' : situacao.erro,
       situacao.carregando ? '' : '<button class="button secondary" data-action="catalogo-recarregar">Tentar novamente</button>')}</div>`;
   }
-  LuaKids.catalogoDados = { ativo, ambiente, listar, obterSituacao, carregar, montarIndisponivel, validarUrlFoto };
+  LuaKids.catalogoDados = { ativo, ambiente, listar, obterSituacao, carregar, montarIndisponivel, urlFoto, validarUrlFoto };
 })();

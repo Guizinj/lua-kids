@@ -1,0 +1,86 @@
+{
+  "data": "2026-12-04T18:15:41.878Z",
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "ambiente": "Supabase online de desenvolvimento",
+  "escopo": "Conferência parcial: leitura pública de Auth e recusa de login com senha sem CAPTCHA válido; sem cadastro ou solicitação de OTP.",
+  "antes": {
+    "contas": 0,
+    "entregas": 0,
+    "pedidos": 0,
+    "perfis": 0
+  },
+  "chamadasDiretas": [
+    {
+      "metodo": "POST",
+      "rota": "/auth/v1/token?grant_type=password",
+      "captcha": "ausente",
+      "status": 400,
+      "codigo": 400,
+      "captchaMencionadoNaRecusa": true,
+      "sessaoEmitida": false
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/v1/token?grant_type=password",
+      "captcha": "invalido",
+      "status": 400,
+      "codigo": 400,
+      "captchaMencionadoNaRecusa": true,
+      "sessaoEmitida": false
+    }
+  ],
+  "auth": {
+    "status": 200,
+    "telefoneHabilitado": true,
+    "emailHabilitado": true,
+    "confirmacaoTelefoneExigida": true,
+    "cadastroDesativado": false
+  },
+  "depois": {
+    "contas": 0,
+    "entregas": 0,
+    "pedidos": 0,
+    "perfis": 0
+  },
+  "contagensPreservadas": true,
+  "resultado": "recusas_de_CAPTCHA_confirmadas_no_escopo_testado",
+  "semSolicitacoesDeCadastroOuSMS": true,
+  "conferenciaPosteriorProvedores": {
+    "data": "2026-12-04T18:20:41.521Z",
+    "projeto": "emzmtlpibcripzhzgrgx",
+    "metodo": "GET",
+    "rota": "/auth/v1/settings",
+    "status": 200,
+    "telefoneHabilitado": true,
+    "emailHabilitado": false,
+    "confirmacaoTelefoneExigida": true,
+    "observacao": "Usuário desativou o provedor de email no painel; leitura posterior confirma a configuração. O bloco auth anterior conserva a primeira leitura, quando email ainda estava habilitado. Nenhuma solicitação de login, cadastro ou SMS nesta leitura."
+  },
+  "fontes": [
+    {
+      "arquivo": "js/configuracao.js",
+      "sha256": "457199fbddb65243ce1eb92ed107ff964bea156e527730a714dcd9e6586cd236"
+    },
+    {
+      "arquivo": "js/configuracao-autenticacao.js",
+      "sha256": "25885b2094a5a1a84bc2cd58bdaa546a4e1092227994cc9976638547ca778061"
+    }
+  ],
+  "limitesObservadosNoPainel": {
+    "smsPorHoraNoProjeto": 10,
+    "verificacoesPorCincoMinutosPorIP": 10,
+    "cadastrosESolicitacoesPorCincoMinutosPorIP": 10,
+    "tokenRefreshPorCincoMinutosPorIP": 150,
+    "encaminhamentoDeIP": false,
+    "aplicacaoDosLimitesTestada": false
+  },
+  "limitacoes": [
+    "Sem consulta ao segredo do CAPTCHA, Auth Token ou credenciais do provedor.",
+    "As duas recusas comprovam somente a exigência de CAPTCHA no endpoint de login por senha testado; não comprovam que um CAPTCHA válido será aceito.",
+    "Sem solicitação de OTP, envio real de SMS, cadastro, escrita de pedido, importação ou alteração de configurações por este script.",
+    "Limites observados no painel; não foi provocado excesso de solicitações. Os limites por IP podem admitir rajadas e não representam teto de cobrança.",
+    "Cadastro, confirmação, recuperação, telefone perdido/reciclado, MFA, sessão, RLS autenticado e entrega real de SMS permanecem para suas etapas.",
+    "Email ainda habilitado no Auth; configurar conforme a decisão de entrada somente por celular antes da publicação.",
+    "Frontend continua sem CAPTCHA ou login online; Sitekey pública ainda precisa ser copiada como texto para integração."
+  ]
+}

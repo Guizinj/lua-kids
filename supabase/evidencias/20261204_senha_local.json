@@ -1,0 +1,85 @@
+{
+  "data": "2026-12-04T19:05:48.304Z",
+  "ambiente": "Docker local",
+  "aprovado": true,
+  "verificacoes": [
+    "API recusa OTP e senha sem CAPTCHA, sem criar conta ou sessão.",
+    "API recusa definir senha sem sessão.",
+    "Cadastro cria somente a fixture; API não permite senha antes de confirmar o celular.",
+    "OTP errado recusado; recarga preserva etapa; API exige tamanho e letras/números.",
+    "Senha errada não entra; CAPTCHA renova; senha correta/recarga entram sem pedir OTP e preservam sacola.",
+    "Entrada sem transbordamento em 390 e 1440 pixels.",
+    "Recuperação exige OTP, troca senha no Auth, recusa senha anterior e não cria conta desconhecida.",
+    "Senhas ausentes dos armazenamentos; catálogo/pedidos/entregas preservados; nenhum acesso ao Supabase online/Twilio."
+  ],
+  "chamadas": [
+    {
+      "rota": "otp",
+      "metodo": "POST",
+      "status": 400,
+      "erro": "captcha_failed"
+    },
+    {
+      "rota": "token?grant_type=password",
+      "metodo": "POST",
+      "status": 400,
+      "erro": "captcha_failed"
+    },
+    {
+      "rota": "user",
+      "metodo": "PUT",
+      "status": 403,
+      "erro": "bad_jwt"
+    },
+    {
+      "rota": "token?grant_type=password",
+      "metodo": "POST",
+      "status": 400,
+      "erro": "phone_not_confirmed"
+    },
+    {
+      "rota": "user",
+      "metodo": "PUT",
+      "status": 422,
+      "erro": "weak_password"
+    },
+    {
+      "rota": "user",
+      "metodo": "PUT",
+      "status": 422,
+      "erro": "weak_password"
+    },
+    {
+      "rota": "token?grant_type=password",
+      "metodo": "POST",
+      "status": 400,
+      "erro": "invalid_credentials"
+    },
+    {
+      "rota": "token?grant_type=password",
+      "metodo": "POST",
+      "status": 200,
+      "erro": null
+    },
+    {
+      "rota": "logout?scope=local",
+      "metodo": "POST",
+      "status": 204,
+      "erro": null
+    },
+    {
+      "rota": "otp",
+      "metodo": "POST",
+      "status": 422,
+      "erro": "otp_disabled"
+    }
+  ],
+  "fixtureRemovida": true,
+  "smsReais": 0,
+  "alteracoesOnline": 0,
+  "limites": [
+    "Chaves fictícias Turnstile aceitam respostas arbitrárias no servidor; CAPTCHA inválido real tem apenas a evidência online parcial anterior.",
+    "Expiração/reutilização de tokens reais, excesso de limites, SMS real, Safari/Mac e autenticação online não testados.",
+    "Sessões de outros dispositivos após recuperação e perda/reciclagem de número requerem etapa própria."
+  ]
+}

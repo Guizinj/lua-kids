@@ -91,7 +91,7 @@
     const conhecido = listarClientes().find(
       (cliente) => somenteDigitos(cliente.phone) === telefone,
     );
-    const cliente = { id: conta ? 'auth-local:' + conta.id : conhecido?.id || 'demo-' + telefone };
+    const cliente = { id: conta ? window.LuaKids.autenticacao.chavePerfil(conta.id) : conhecido?.id || 'demo-' + telefone };
     for (const campo of [
       'name',
       'phone',

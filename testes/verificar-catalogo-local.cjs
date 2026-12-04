@@ -1,3 +1,4 @@
+const { comCaptchaLocal } = require('./apoio/captcha-local.cjs');
 /** Catálogo público, escrita bloqueada e fotos reais somente no Supabase local. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -18,7 +19,7 @@ const hash = dados => createHash('sha256').update(dados).digest('hex');
     const r = await fetch(ambiente.url + caminho, { method: metodo,
       headers: { apikey: ambiente.chave, 'Content-Type': 'application/json', Prefer: 'return=representation',
         ...(token ? { Authorization: 'Bearer ' + token } : {}), ...cabecalhos },
-      body: binario || (corpo === undefined ? undefined : JSON.stringify(corpo)),
+      body: binario || (corpo === undefined ? undefined : JSON.stringify(comCaptchaLocal(caminho, corpo))),
       redirect: 'error', signal: AbortSignal.timeout(10000) });
     const texto = await r.text();
     return { status: r.status, dados: texto ? JSON.parse(texto) : null };

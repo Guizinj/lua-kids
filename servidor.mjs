@@ -28,6 +28,8 @@ if (loginLocal) {
     configuracaoLogin = {
       habilitada: true, ambiente: 'local', url: estado.API_URL,
       chavePublicavel: estado.PUBLISHABLE_KEY,
+      // Chave pública oficial de TESTE, somente com API/servidor em loopback.
+      captchaSitekey: '1x00000000000000000000AA',
       // O modo de regressão conserva o catálogo fictício, sem alterar o padrão da loja local.
       catalogoLocal: !catalogoDemo,
     };

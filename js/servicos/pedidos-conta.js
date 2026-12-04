@@ -56,7 +56,7 @@
     window.addEventListener('focus', aoRetomar);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) aoRetomar(); });
     if (typeof BroadcastChannel === 'function') {
-      try { canal = new BroadcastChannel('lua-kids:pedidos-local:v1'); canal.onmessage = e => { if (['pedido-registrado', 'pedido-confirmado', 'pedido-cancelado', 'pedido-atualizado'].includes(e.data)) carregar(); }; }
+      try { canal = new BroadcastChannel('lua-kids:pedidos-' + LuaKids.autenticacao.ambiente + ':v1'); canal.onmessage = e => { if (['pedido-registrado', 'pedido-confirmado', 'pedido-cancelado', 'pedido-atualizado'].includes(e.data)) carregar(); }; }
       catch { /* Recarregar/retomar foco continua consultando o banco. */ }
     }
     atualizarConta();
@@ -72,7 +72,7 @@
         const sacolaEnviada = JSON.stringify(Object.entries(pendente.sacola).sort());
         if (sacolaAtual === sacolaEnviada) estado.cart = {};
         else aviso = 'Pedido registrado. Sua sacola mudou durante o envio e foi mantida para revisão.';
-        const chave = 'auth-local:' + id;
+        const chave = LuaKids.autenticacao.chavePerfil(id);
         try {
           if (JSON.stringify(LuaKids.pedidosDados.montarEntrega(estado.draftsByCustomer[chave] || {})) === JSON.stringify(pendente.parametros.p_entrega)) {
             estado.draftsByCustomer[chave] = {};

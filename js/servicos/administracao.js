@@ -45,7 +45,7 @@
     const retomar = () => { if (LuaKids.navegacao.lerRota().parts[0] === 'painel') carregar(); };
     window.addEventListener('focus', retomar);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) retomar(); });
-    try { canal = new BroadcastChannel('lua-kids:pedidos-local:v1'); canal.onmessage = e => { if (['pedido-registrado', 'pedido-confirmado', 'pedido-cancelado', 'pedido-atualizado'].includes(e.data)) retomar(); }; } catch { /* Recarga/foco consulta o banco. */ }
+    try { canal = new BroadcastChannel('lua-kids:pedidos-' + LuaKids.autenticacao.ambiente + ':v1'); canal.onmessage = e => { if (['pedido-registrado', 'pedido-confirmado', 'pedido-cancelado', 'pedido-atualizado'].includes(e.data)) retomar(); }; } catch { /* Recarga/foco consulta o banco. */ }
     atualizarConta();
   }
   async function alterar(codigo, administradorEsperado, status) {
