@@ -1,0 +1,13 @@
+{
+  "data": "2026-12-04T20:20:22.828Z",
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "falha": "The operation was aborted due to timeout",
+  "chamadaSemResposta": {
+    "rota": "/functions/v1/comprovantes",
+    "metodo": "POST",
+    "perfil": "admin temporario",
+    "bytesEnviados": 1048577
+  },
+  "limpezaConcluida": true,
+  "diagnosticoComplementar": "POST sem autentica??o de 1 KB e JPEG 99 KB retornam 401; corpo de 1048577 bytes expira tamb?m sem autentica??o. N?o prova recusa 413 no ambiente hospedado."
+}

@@ -30,8 +30,12 @@ module.exports=async({sessoes,pedido,modelo,foto,aprovado})=>{
     }
     await entrar(p,sessoes[2]);await entrar(q,sessoes[0]);await abrir(p,true);
     assert.ok(await p.avaliar('!!document.querySelector("#dispatch-file") && !document.querySelector("[data-action=comprovante-ver]")'));
+    await p.enviar('Page.setInterceptFileChooserDialog',{enabled:true});
     const enviar=async()=>{
       const doc=await p.enviar('DOM.getDocument');const n=await p.enviar('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'#dispatch-file'});
+      // Exercita a abertura real: o clique registra a preservação do input durante
+      // releituras de foco/Realtime, assim como na regressão específica do seletor.
+      await p.enviar('Runtime.evaluate',{expression:'document.querySelector("#dispatch-file").click()',userGesture:true});
       await p.enviar('DOM.setFileInputFiles',{nodeId:n.nodeId,files:[foto]});
     };
     const terminou=()=>p.esperar('!LuaKids.comprovantesConta.obterSituacao().ocupado','operação de comprovante terminar',35000);
@@ -84,5 +88,11 @@ module.exports=async({sessoes,pedido,modelo,foto,aprovado})=>{
     const respostas=[...navegador.respostas,...cliente.respostas];assert.ok(!respostas.some(r=>r.url.includes('emzmtlpibcripzhzgrgx')));
     assert.ok(!respostas.some(r=>r.url.startsWith(origem+'/')&&r.status===404));
     return{verificacoes,capturas,larguras:[390,1440],semExcecoes:true,semChamadasOnline:true};
+  }catch(erro){
+    if(navegador)try{
+      const estado=await navegador.pagina.avaliar('({aviso:document.querySelector("#toast")?.textContent,ocupado:LuaKids.comprovantesConta.obterSituacao().ocupado,seletor:LuaKids.comprovantesConta.preservarSeletor(),campo:!!document.querySelector("#dispatch-file"),visualizacao:!!document.querySelector("[data-action=comprovante-ver]")})');
+      fs.writeFileSync(path.join(raiz,'.cache/comprovantes-interface-falha.json'),JSON.stringify({estado,erros:navegador.erros,respostas:navegador.respostas.filter(r=>r.url.includes('/functions/v1/comprovantes'))},null,2));
+    }catch{}
+    throw erro;
   }finally{await navegador?.fechar();await cliente?.fechar();servidor?.kill();}
 };

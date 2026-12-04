@@ -1,5 +1,5 @@
 {
-  "data": "2026-11-21T20:01:12.840Z",
+  "data": "2026-12-04T20:24:33.282Z",
   "ambiente": "Docker local",
   "resultado": "aprovado",
   "codigoSaida": 0,
@@ -13,23 +13,18 @@
     "supabase/migrations/20261121000100_serializar_limpeza_comprovantes.sql": "430ce34fa630445e2740adb4d35ad45ce2f201daa7fb733ac6998d866621b138",
     "supabase/functions/comprovantes/index.js": "1bbc9d5a3a5ccebbdeb60133940c76fd5b28b0029dcee214e4878b085f79acd6",
     "supabase/functions/comprovantes/magick.wasm": "9d4d47d8cce4317c8dd2c05a57d896d71d99af454ac5d2ab51b43058cee417ae",
-    "js/servicos/comprovantes-conta.js": "12d7ad5fd86f673da92af3d5b30b903ff3eb7cd2d1e5d7f399ff096cd4a68378",
-    "js/servicos/autenticacao.js": "fe1af2acd29f0d37ed7fc2c5695aacb7bf57054c23bdc1825f445e44b5a9fc37",
-    "js/servicos/pedidos-dados.js": "a6e60c691cb743082ba980792fc269135e32a7ddf5b9d0ef3c270e964db109e3",
-    "js/servicos/administracao.js": "8e54894591a7e2c11970a07013adfbd13813c00896cdcb1db586b8fae7ceb286",
-    "js/servicos/pedidos-conta.js": "115b43fdc5c3ee0e8b299c81640005bbd30c596fb8813cd9dfe899105f41f119",
-    "js/paginas/pedidos.js": "b3b27305815626a8ebcfa6f24eb2f690b77fc5da3bad752cf9fbdc477b626de8",
-    "js/eventos.js": "0b0f45f881e2b0b0d90122ffd86d869e6167581d0140270df55d9c004355daae",
-    "js/aplicacao.js": "1039934119ae82c13791f810c952a0d95eb5f73789e8d4f09977dbf1f74e6d53",
-    "index.html": "687d33e7deba934f00442d8ec75301dc9985bc8cce99ffb31fe3b5db716a8558",
-    "testes/verificar-comprovantes-local.cjs": "0dbaa510b6f8bfdf9b4f0c493f5fcaee5d3a664b31db46ab716d631f861ea71e",
-    "testes/apoio/comprovantes-interface.cjs": "4ace6f4bc1199b948e27d6738fe91b0fc9aeb1004ff67f8cd02c5aad2a0f8381",
-    "supabase/verificacoes/comprovantes_pedidos.sql": "bfbf5aac89f9f66133d5efb68199c74ed9177dda460063706a71b3be41d8fa23",
-    "supabase/config.toml": "ea08853cbb3db7f4cfcb70c7437bf4c5cc8894f791e3383d2db08e02cb2ca45e",
-    "package.json": "9483111aadc5479a6e3d5c534e0a0d6a0361da072c905e16c984e78fbfa6f484",
-    "package-lock.json": "c47b816e2432a23ec7699c2c857732960b714a440fbcf680c361fb54504fa66c",
-    "supabase/functions/comprovantes/LICENCA-MAGICK-WASM.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-    "supabase/functions/comprovantes/LICENCAS-IMAGENS.txt": "253997f509bd6a2397b4cb33a4e6ecd671feec8c09117b03fd698e6e824e2e68"
+    "js/servicos/comprovantes-conta.js": "70b3b4aa367ac9653c1891f9e96ab6dd164cc0498a1f321c9d3f22a3f3c00d4d",
+    "js/servicos/autenticacao.js": "a9276876a95c5bbcf8765a6ac87299200857b29c8fda8915535354fba955bced",
+    "js/servicos/pedidos-dados.js": "e095b4fa229d9de70a5c65d366f973b4c2e01efc972b88537ca288f8d46d70b4",
+    "js/servicos/administracao.js": "92cfcd21e430732d12381cca4aeef2ced32c1e86af0f3b846893d42881fb0771",
+    "js/servicos/pedidos-conta.js": "62a19c647ef5cb8c7ee6d755c2c69defe88a2e239516dbe1e5824018bbcd60e6",
+    "js/paginas/pedidos.js": "2e63080fa78458251e645140a2ea57bbe3dd43845f3fc200464264179360756f",
+    "js/eventos.js": "be95ff81602df418db69690aac6dbf12a235a6d0ef81badcf8b53d86981a65d1",
+    "js/aplicacao.js": "f9f665ca4830b2cb177bd878a9e02de89448c373705051f51bd79211607e0010",
+    "index.html": "30d79cdc7390e8519fa49a4afd327e6022b57e837aaeaf3126badf259376f5a3",
+    "testes/verificar-comprovantes-local.cjs": "fce6771c96a1668f388b91ff71265dda64d53a2020442ce82c8f052f35449947",
+    "testes/apoio/comprovantes-interface.cjs": "f1ccbdbbdb438745ea10038ebcea2451b0db96b39f0b06cbb9648b29504ca899",
+    "supabase/verificacoes/comprovantes_pedidos.sql": "bfbf5aac89f9f66133d5efb68199c74ed9177dda460063706a71b3be41d8fa23"
   },
   "cenarios": [
     "Visitante/A/B, JWT adulterado e metadados administrativos forjados recusados. Nem C escreve metadados, trilha ou chama funções privilegiadas diretamente.",
@@ -446,21 +441,21 @@
       "codigo": null
     },
     {
-      "rota": "/storage/v1/object/public/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/public/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "GET",
       "perfil": "visitante",
       "status": 400,
       "codigo": "NoSuchBucket"
     },
     {
-      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "GET",
       "perfil": "visitante",
       "status": 400,
       "codigo": "NoSuchKey"
     },
     {
-      "rota": "/storage/v1/object/sign/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "POST",
       "perfil": "visitante",
       "status": 400,
@@ -474,14 +469,14 @@
       "codigo": null
     },
     {
-      "rota": "/storage/v1/object/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/91c9fdf8-d766-445c-ab8d-b8e314116270.jpg",
+      "rota": "/storage/v1/object/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/24a72ad9-f553-4ef0-bace-8d60856b182e.jpg",
       "metodo": "POST",
       "perfil": "visitante",
       "status": 400,
       "codigo": "AccessDenied"
     },
     {
-      "rota": "/storage/v1/object/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "PUT",
       "perfil": "visitante",
       "status": 400,
@@ -502,21 +497,21 @@
       "codigo": "NoSuchKey"
     },
     {
-      "rota": "/storage/v1/object/public/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/public/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "GET",
       "perfil": "A",
       "status": 400,
       "codigo": "NoSuchBucket"
     },
     {
-      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "GET",
       "perfil": "A",
       "status": 400,
       "codigo": "NoSuchKey"
     },
     {
-      "rota": "/storage/v1/object/sign/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "POST",
       "perfil": "A",
       "status": 400,
@@ -530,14 +525,14 @@
       "codigo": null
     },
     {
-      "rota": "/storage/v1/object/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/f41219b0-ae2e-44be-b6d0-1ed009ce3e11.jpg",
+      "rota": "/storage/v1/object/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/8fcd3277-1fc1-46d8-8c34-1d4ffbd2dfe1.jpg",
       "metodo": "POST",
       "perfil": "A",
       "status": 400,
       "codigo": "AccessDenied"
     },
     {
-      "rota": "/storage/v1/object/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "PUT",
       "perfil": "A",
       "status": 400,
@@ -558,21 +553,21 @@
       "codigo": "NoSuchKey"
     },
     {
-      "rota": "/storage/v1/object/public/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/public/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "GET",
       "perfil": "B",
       "status": 400,
       "codigo": "NoSuchBucket"
     },
     {
-      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "GET",
       "perfil": "B",
       "status": 400,
       "codigo": "NoSuchKey"
     },
     {
-      "rota": "/storage/v1/object/sign/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "POST",
       "perfil": "B",
       "status": 400,
@@ -586,14 +581,14 @@
       "codigo": null
     },
     {
-      "rota": "/storage/v1/object/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/ccb03726-d1dc-44ab-930f-6f8a38229eec.jpg",
+      "rota": "/storage/v1/object/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d7c4cf27-cad1-4e10-9212-46ff0e96db86.jpg",
       "metodo": "POST",
       "perfil": "B",
       "status": 400,
       "codigo": "AccessDenied"
     },
     {
-      "rota": "/storage/v1/object/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "PUT",
       "perfil": "B",
       "status": 400,
@@ -614,21 +609,21 @@
       "codigo": "NoSuchKey"
     },
     {
-      "rota": "/storage/v1/object/public/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/public/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "GET",
       "perfil": "C",
       "status": 400,
       "codigo": "NoSuchBucket"
     },
     {
-      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/authenticated/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "GET",
       "perfil": "C",
       "status": 400,
       "codigo": "NoSuchKey"
     },
     {
-      "rota": "/storage/v1/object/sign/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "POST",
       "perfil": "C",
       "status": 400,
@@ -642,14 +637,14 @@
       "codigo": null
     },
     {
-      "rota": "/storage/v1/object/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/27461533-94ca-46e7-89d4-87cc8e36b7f8.jpg",
+      "rota": "/storage/v1/object/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/c5a01f80-8ec4-43cf-b117-d6f347507be9.jpg",
       "metodo": "POST",
       "perfil": "C",
       "status": 400,
       "codigo": "AccessDenied"
     },
     {
-      "rota": "/storage/v1/object/comprovantes-despacho/3a4d81d5-7876-4e59-8396-b72b459edf2d/66c827f3-4199-4969-91ce-930d84a77343.jpg",
+      "rota": "/storage/v1/object/comprovantes-despacho/c2f9618f-211a-481f-9e42-b71a1aa2b7d0/d67328e9-ccd4-42d1-9c4a-db99fc089fc7.jpg",
       "metodo": "PUT",
       "perfil": "C",
       "status": 400,
@@ -1274,53 +1269,5 @@
     "Coleta de órfãos executada após operações; agendamento e recuperação de falhas prolongadas pendentes antes de produção.",
     "Arquivo baixado pelo destinatário não pode ser recolhido; sessão/URL em memória são limpas na saída.",
     "MFA/recuperação, HTTPS, restauração de backup e testes de carga/produção pendentes."
-  ],
-  "regressoes": {
-    "modulos": {
-      "resultado": "aprovado",
-      "quantidade": 45,
-      "codigoSaida": 0
-    },
-    "navegacaoDemonstrativa": {
-      "resultado": "aprovado",
-      "codigoSaida": 0,
-      "log": ".cache/navegacao-comprovantes.log"
-    },
-    "diffCheck": {
-      "resultado": "aprovado"
-    }
-  },
-  "conferenciaFinal": {
-    "data": "2026-11-21T20:05:20.600Z",
-    "previa": {
-      "http": 200,
-      "porta": 5173,
-      "revisao": "20261121-1",
-      "configuracaoPublicaLocal": true,
-      "semSegredoPrivilegiado": true
-    },
-    "limpezaPorLeituraDoOperador": {
-      "arquivosNoBucket": 0,
-      "comprovantesAtuais": 0,
-      "intencoes": 0,
-      "pedidosFixture": 0,
-      "sessoesFicticiasCriadasNoDiaAindaAtivas": 0
-    },
-    "saidaDasSessoes": "A saiu pela interface e B foi encerrada no teste direto; tentativas finais com seus JWTs retornaram 403. C retornou 204. Consulta ao banco confirmou zero sessões fictícias criadas no dia ainda ativas.",
-    "portas": "Função mapeada em 127.0.0.1; proxies 54321/54322/54323 observados em 0.0.0.0, sob regra de Firewall conferida pelo iniciador. Nenhum listener 8081/8083/54324 observado. Teste externo de rede ainda pendente."
-  },
-  "revisaoVisual": {
-    "resultado": "aprovado",
-    "larguras": [
-      390,
-      1440
-    ],
-    "capturas": [
-      ".cache/comprovante-administrador-390.png",
-      ".cache/comprovante-cliente-390.png",
-      ".cache/comprovante-administrador-1440.png",
-      ".cache/comprovante-cliente-1440.png"
-    ],
-    "observacao": "Seção/estilos existentes preservados, imagem inteira, controles legíveis e ausência de transbordamento."
-  }
+  ]
 }

@@ -1,0 +1,313 @@
+{
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "rodada": "96c76bca-9980-45ef-a674-f972d1089787",
+  "data": "2026-12-04T20:24:01.212Z",
+  "cenarios": [
+    "Três sessões temporárias reais, sem envio de mensagens; pedidos artificiais sem alterar catálogo/estoque.",
+    "PNG decodificado/regravado como JPEG pelo runtime online; cliente dono/admin leem, outra cliente não lê metadados nem arquivo.",
+    "Arquivo real do teste inacessível por download direto ou link assinado, inclusive para administrador do site.",
+    "Navegador isolado na origem HTTPS do GitHub Pages lê o JPEG pela função real, com CORS e sessão válidos.",
+    "JPEG de 99 KB substituído e remoção idempotente online; versão antiga e imagem forjada recusadas.",
+    "Administrador temporário revogado perde leitura/escrita; JWT da cliente após logout não abre o arquivo.",
+    "Contas, sessões, pedidos e arquivos temporários removidos; pedidos reais, produtos, estoque, permissões e configuração Auth preservados."
+  ],
+  "chamadas": [
+    {
+      "rota": "/auth/v1/settings",
+      "metodo": "GET",
+      "perfil": "visitante",
+      "status": 200,
+      "duracaoMs": 532
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "bytesEnviados": 72,
+      "status": 401,
+      "duracaoMs": 676
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "cliente A",
+      "bytesEnviados": 72,
+      "status": 403,
+      "duracaoMs": 696
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "cliente B",
+      "bytesEnviados": 72,
+      "status": 403,
+      "duracaoMs": 203
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "admin temporario",
+      "bytesEnviados": 72,
+      "status": 400,
+      "duracaoMs": 355
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "admin temporario",
+      "bytesEnviados": 72,
+      "status": 200,
+      "duracaoMs": 1311
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "cliente A",
+      "status": 200,
+      "duracaoMs": 86
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "cliente A",
+      "status": 200,
+      "duracaoMs": 621
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "admin temporario",
+      "status": 200,
+      "duracaoMs": 651
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "cliente B",
+      "status": 404,
+      "duracaoMs": 210
+    },
+    {
+      "rota": "/rest/v1/comprovantes_pedidos",
+      "metodo": "GET",
+      "perfil": "cliente B",
+      "status": 200,
+      "duracaoMs": 87
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/f2fdf4c2-1555-49be-ba31-cc6f56e80cdb/dbe02758-13c0-4832-a21b-f84ba5778432.jpg",
+      "metodo": "GET",
+      "perfil": "visitante",
+      "status": 400,
+      "duracaoMs": 280
+    },
+    {
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/f2fdf4c2-1555-49be-ba31-cc6f56e80cdb/dbe02758-13c0-4832-a21b-f84ba5778432.jpg",
+      "metodo": "POST",
+      "perfil": "visitante",
+      "status": 400,
+      "duracaoMs": 120
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/f2fdf4c2-1555-49be-ba31-cc6f56e80cdb/dbe02758-13c0-4832-a21b-f84ba5778432.jpg",
+      "metodo": "GET",
+      "perfil": "cliente A",
+      "status": 400,
+      "duracaoMs": 128
+    },
+    {
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/f2fdf4c2-1555-49be-ba31-cc6f56e80cdb/dbe02758-13c0-4832-a21b-f84ba5778432.jpg",
+      "metodo": "POST",
+      "perfil": "cliente A",
+      "status": 400,
+      "duracaoMs": 103
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/f2fdf4c2-1555-49be-ba31-cc6f56e80cdb/dbe02758-13c0-4832-a21b-f84ba5778432.jpg",
+      "metodo": "GET",
+      "perfil": "cliente B",
+      "status": 400,
+      "duracaoMs": 142
+    },
+    {
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/f2fdf4c2-1555-49be-ba31-cc6f56e80cdb/dbe02758-13c0-4832-a21b-f84ba5778432.jpg",
+      "metodo": "POST",
+      "perfil": "cliente B",
+      "status": 400,
+      "duracaoMs": 112
+    },
+    {
+      "rota": "/storage/v1/object/comprovantes-despacho/f2fdf4c2-1555-49be-ba31-cc6f56e80cdb/dbe02758-13c0-4832-a21b-f84ba5778432.jpg",
+      "metodo": "GET",
+      "perfil": "admin temporario",
+      "status": 400,
+      "duracaoMs": 214
+    },
+    {
+      "rota": "/storage/v1/object/sign/comprovantes-despacho/f2fdf4c2-1555-49be-ba31-cc6f56e80cdb/dbe02758-13c0-4832-a21b-f84ba5778432.jpg",
+      "metodo": "POST",
+      "perfil": "admin temporario",
+      "status": 400,
+      "duracaoMs": 160
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "admin temporario",
+      "bytesEnviados": 99321,
+      "status": 200,
+      "duracaoMs": 683
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "cliente A",
+      "status": 404,
+      "duracaoMs": 217
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "admin temporario",
+      "bytesEnviados": 6,
+      "status": 400,
+      "duracaoMs": 308
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "admin temporario",
+      "bytesEnviados": 1048577
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "cliente A",
+      "status": 200,
+      "duracaoMs": 1152
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "DELETE",
+      "perfil": "admin temporario",
+      "status": 200,
+      "duracaoMs": 592
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "DELETE",
+      "perfil": "admin temporario",
+      "status": 200,
+      "duracaoMs": 257
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "cliente A",
+      "status": 404,
+      "duracaoMs": 192
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "admin temporario",
+      "bytesEnviados": 72,
+      "status": 200,
+      "duracaoMs": 409
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "admin temporario",
+      "status": 404,
+      "duracaoMs": 254
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "POST",
+      "perfil": "admin temporario",
+      "bytesEnviados": 72,
+      "status": 403,
+      "duracaoMs": 615
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "cliente A",
+      "status": 200,
+      "duracaoMs": 455
+    },
+    {
+      "rota": "/auth/v1/logout",
+      "metodo": "POST",
+      "perfil": "cliente A",
+      "status": 204,
+      "duracaoMs": 182
+    },
+    {
+      "rota": "/functions/v1/comprovantes",
+      "metodo": "GET",
+      "perfil": "cliente A",
+      "status": 401,
+      "duracaoMs": 113
+    },
+    {
+      "rota": "/auth/v1/settings",
+      "metodo": "GET",
+      "perfil": "visitante",
+      "status": 200,
+      "duracaoMs": 107
+    }
+  ],
+  "limites": [
+    "Sessões de teste obtidas por links administrativos gerados e verificados em memória, sem enviar e-mail ou SMS; não testa login celular/senha/CAPTCHA.",
+    "Dois pedidos históricos artificiais criados diretamente para testar arquivos; não representam compras, confirmação comercial nem reserva de produtos reais.",
+    "Permissões administrativas concedidas somente à conta temporária marcada; contas e pedidos do usuário não são usados.",
+    "Coleta periódica continua pendente; limpeza após operações continua existente. Carga, sessão prolongada e aparelhos físicos não testados."
+  ],
+  "antes": {
+    "administradores": "b34704353413753a51ca1c273084cb28",
+    "arquivos": "fd38acb4e699ef8ea82a7b4c394af5c5",
+    "contas": 2,
+    "fotos": "ef9ef047c663e002bcfc33a95e5bf5ae",
+    "itens": "d751713988987e9331980363e24189ce",
+    "pedidos": "d751713988987e9331980363e24189ce",
+    "produtos": "dec620fdee002cf1fe9aaecb0f881056"
+  },
+  "navegador": {
+    "origem": "https://guizinj.github.io",
+    "requisicaoAutenticadaReal": true,
+    "arquivoLidoComCors": true,
+    "excecoes": 0
+  },
+  "limiteTamanhoHttpOnline": {
+    "resultado": "inconclusivo por timeout de transporte acima de 1 MB",
+    "protegidoNaInterface": true,
+    "recusa413ConferidaNoDocker": true
+  },
+  "depois": {
+    "administradores": "b34704353413753a51ca1c273084cb28",
+    "arquivos": "fd38acb4e699ef8ea82a7b4c394af5c5",
+    "contas": 2,
+    "fotos": "ef9ef047c663e002bcfc33a95e5bf5ae",
+    "itens": "d751713988987e9331980363e24189ce",
+    "pedidos": "d751713988987e9331980363e24189ce",
+    "produtos": "dec620fdee002cf1fe9aaecb0f881056"
+  },
+  "comparacao": {
+    "preservados": [
+      "administradores",
+      "arquivos",
+      "contas",
+      "fotos",
+      "itens",
+      "pedidos",
+      "produtos"
+    ],
+    "alteradosDuranteTeste": []
+  },
+  "limpezaConcluida": true,
+  "smsEnviados": 0,
+  "emailsEnviados": 0,
+  "resultado": "função hospedada, isolamento e CORS aprovados; ressalvas no limite HTTP acima de 1 MB e conferência da interface pelo usuário"
+}

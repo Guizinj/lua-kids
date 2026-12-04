@@ -63,8 +63,9 @@ Quando tiver o endereço fixo da Vercel (ou domínio próprio):
   E na guarda de site/js/servicos/autenticacao.js. Na Vercel a raiz costuma ser /.
 - Cadastrar o hostname exato no widget Turnstile do Cloudflare. Não usar
   uma liberação ampla para todos os projetos *.vercel.app.
-- Revisar URLs do Supabase para esse destino e, na etapa de comprovantes,
-  autorizar a origem exata no serviço privado antes de habilitá-lo.
+- Revisar URLs do Supabase para esse destino e adicionar a origem exata da Vercel
+  em ORIGENS_LOJA, preservando as origens que ainda estiverem em uso.
+  Comprovantes já estão habilitados no GitHub Pages; a Vercel exige essa revisão.
 - Publicar novamente e conferir CAPTCHA/cadastro/senha/recuperação nesse endereço.
 Não colocar Auth Token da Twilio, Secret key do Turnstile ou chave secreta
 do Supabase nos arquivos públicos. Não usar códigos/chaves de teste do Docker online.

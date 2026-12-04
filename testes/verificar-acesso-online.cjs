@@ -87,7 +87,7 @@ function criar(endereco, configuracaoLocal = null) {
   const html = L.acesso.montarAcesso(); assert.ok(!/12025550|246810|Teste local/.test(html));
   assert.match(html, /99999-9999/); assert.match(html, /código recebido por SMS/);
   assert.equal(L.configuracaoAutenticacao.realtimeHabilitado, true);
-  assert.equal(L.configuracaoAutenticacao.comprovantesHabilitados, false);
+  assert.equal(L.configuracaoAutenticacao.comprovantesHabilitados, true);
   assert.equal(L.catalogoDados.urlFoto('vestido/foto.jpg'), 'https://emzmtlpibcripzhzgrgx.supabase.co/storage/v1/object/public/fotos-produtos/vestido/foto.jpg');
   assert.equal(L.catalogoDados.urlFoto('../foto.jpg'), '');
   carregar(c, 'servicos/pedidos-dados');

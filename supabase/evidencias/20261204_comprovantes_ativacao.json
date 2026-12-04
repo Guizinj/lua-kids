@@ -1,0 +1,106 @@
+{
+  "data": "2026-12-04T20:14:25.092Z",
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "modo": "habilitar",
+  "origemLoja": "https://guizinj.github.io",
+  "estado": {
+    "bucket_privado": true,
+    "migracoes": 16
+  },
+  "auditoria": {
+    "bucket_privado_e_limitado": true,
+    "cliente_admin_sem_operacao_privilegiada": true,
+    "cliente_consulta_sob_rls": true,
+    "cliente_sem_coleta": true,
+    "cliente_sem_escrita_direta": true,
+    "coleta_trava_envio": true,
+    "correcao_de_coleta_registrada": true,
+    "envio_pendente_unico": true,
+    "funcoes_com_caminho_fixo": true,
+    "metadados_com_rls_forcado": true,
+    "migracao_unica": true,
+    "servidor_usa_operacao_validada": true,
+    "sessao_duravel_conferida": true,
+    "somente_servidor_opera": true,
+    "trilha_com_rls_forcado": true,
+    "trilha_privada": true,
+    "trilha_somente_por_funcao": true,
+    "visitante_sem_metadados": true,
+    "visitante_sem_operacao": true
+  },
+  "funcao": {
+    "nome": "comprovantes",
+    "versao": 3,
+    "status": "ACTIVE"
+  },
+  "cors": [
+    {
+      "origem": "https://guizinj.github.io",
+      "metodo": "OPTIONS",
+      "status": 204
+    },
+    {
+      "origem": "https://guizinj.github.io",
+      "metodo": "GET",
+      "status": 401
+    },
+    {
+      "origem": "https://exemplo.invalid",
+      "metodo": "OPTIONS",
+      "status": 403
+    },
+    {
+      "origem": "https://exemplo.invalid",
+      "metodo": "GET",
+      "status": 403
+    },
+    {
+      "origem": "http://localhost:5173",
+      "metodo": "OPTIONS",
+      "status": 403
+    },
+    {
+      "origem": "http://localhost:5173",
+      "metodo": "GET",
+      "status": 403
+    },
+    {
+      "origem": "null",
+      "metodo": "OPTIONS",
+      "status": 403
+    },
+    {
+      "origem": "null",
+      "metodo": "GET",
+      "status": 403
+    }
+  ],
+  "alteracao": "Somente ORIGENS_LOJA na função existente; nenhuma migração, publicação de função ou alteração de Auth.",
+  "frontendPublicadoPeloAgente": false,
+  "smsEnviados": 0,
+  "frontend": {
+    "revisao": "20261204-5",
+    "realtimeHabilitado": true,
+    "comprovantesHabilitados": true,
+    "publicadoPeloAgente": false
+  },
+  "testes": {
+    "local": "Bateria de comprovantes aprovada, API e interface em dois navegadores; seletor aberto por clique no apoio do teste.",
+    "online": "Teste autenticado com fixtures pr?prias aprovado, com limite HTTP acima de 1 MB inconclusivo por timeout.",
+    "modulos": 51,
+    "acesso": "SDK simulado aprovado",
+    "zip": "Manifestos e hashes iguais ?s fontes."
+  },
+  "pacotes": [
+    {
+      "arquivo": "previa/Lua-Kids-previa.zip",
+      "bytes": 11607787,
+      "sha256": "58c5c1af879e664dd781e9e64c7fad52153b4dcdc05f4507a709f2446992170e"
+    },
+    {
+      "arquivo": "deploy/Lua-Kids-vercel.zip",
+      "bytes": 11607845,
+      "sha256": "d879b92fbab9aa441df80861a7980abb53b1330862cca4b7ed9b742f61680c60"
+    }
+  ]
+}

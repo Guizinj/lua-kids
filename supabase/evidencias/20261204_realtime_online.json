@@ -3,7 +3,7 @@
   "migracao": "20261121000200_criar_atualizacoes_contas.sql",
   "limites": [
     "Somente sinais por conta: pedidos, itens e dados pessoais não são publicados no canal.",
-    "Teste positivo autenticado WebSocket/interface no projeto hospedado depende das contas do usuário; não usa senhas nem sessões dele.",
+    "Fluxo hospedado de pedido/status sem F5 confirmado pelo usuário; não houve nova bateria automatizada autenticada online nem uso de suas senhas ou sessões pelo agente.",
     "Não altera Auth, Twilio, CAPTCHA, comprovantes, coleta, estoque ou permissões administrativas.",
     "Não publica o frontend no GitHub Pages; publicação feita pelo usuário."
   ],
@@ -203,7 +203,15 @@
   "dadosComerciaisPreservados": false,
   "pedidosEstoquePermissoesPreservados": true,
   "smsEnviados": 0,
-  "resultado": "estrutura online habilitada e auditada; teste positivo autenticado hospedado pendente",
+  "resultado": "estrutura online habilitada e auditada; chegada de pedidos e andamento sem F5 no site hospedado confirmados pelo usuário",
+  "conferenciaUsuario": {
+    "data": "2026-12-04",
+    "origem": "relato do usuário na conversa, após publicação por ele",
+    "pedidoNovoNoPainelSemF5": true,
+    "andamentoNaClienteSemF5": true,
+    "respostas": ["agora sim", "ja testei tbm"],
+    "limites": "Não amplia a evidência para automação autenticada online, aparelhos diferentes, carga ou sessões prolongadas."
+  },
   "frontend": {
     "revisao": "20261204-4",
     "realtimeHabilitado": true,

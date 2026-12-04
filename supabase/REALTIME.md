@@ -1,5 +1,7 @@
 # Atualização automática de pedidos no Docker
 
+**Conferência online do usuário em 04/12/2026:** confirmado pedido novo chegando ao painel sem F5 (“agora sim”) e mudança de andamento chegando à cliente sem recarga (“ja testei tbm”). A conferência manual dos dois sentidos no site hospedado está concluída por relato do usuário; substitui essa pendência nas notas da implementação abaixo. Não representa nova bateria automatizada online nem teste entre aparelhos/carga/sessão prolongada. Comprovantes online permanecem desligados.
+
 ## Habilitação online em 04/12/2026
 
 Após o usuário observar que um pedido só aparecia no painel com F5, confirmados dois bloqueios: flag online desligada e ausência da tabela/publicação de sinais no Supabase. Aplicada exclusivamente a migração já testada `20261121000200` no projeto de desenvolvimento `emzmtlpibcripzhzgrgx` (16 versões no total), sem aplicar coleta/extensões, seeds, Vault ou configuração Auth local. `npm.cmd run realtime:online -- simular|aplicar|conferir` prepara pacote isolado e valida o plano de uma única migração, hashes do SQL e patrimônio comercial.

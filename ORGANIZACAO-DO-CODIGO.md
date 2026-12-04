@@ -1,5 +1,7 @@
 # Lua Kids · como ler e continuar o código
 
+**Revisão 20261204-5:** comprovantes habilitados na configuração online e origem exata do GitHub Pages liberada na função existente. `ferramentas/habilitar-comprovantes-online.cjs` confere destino, bucket, 19 indicadores e CORS; `testes/verificar-comprovantes-online.cjs` usa somente fixtures marcadas, credenciais em memória e limpeza por IDs próprios. Sem segredos no pacote público ou nova migração. Apoio local de interface agora abre o seletor antes de definir o arquivo pelo DevTools, como no fluxo real; diagnóstico de falha não inclui sessão/armazenamento. [Guia atual](supabase/COMPROVANTES.md).
+
 **Revisão 20261204-3:** as guardas em configuracao-autenticacao.js e servicos/autenticacao.js passam a habilitar o acesso no endereço normal autorizado, sem consultar o parâmetro acesso. Index referencia a revisão nova dos dois módulos. O teste de ambiente cobre endereço normal, index.html, parâmetro antigo e busca arbitrária, preservando recusa de outras origens/pastas/HTTP e uso demonstrativo em arquivo/localhost. Nenhuma mudança no protocolo Auth/CAPTCHA ou dados. ZIPs regenerados, sem publicação pelo agente.
 
 
