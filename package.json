@@ -16,6 +16,7 @@
     "loja:local": "node servidor.mjs --login-local",
     "loja:previa": "node servidor.mjs",
     "previa:preparar": "node ferramentas/preparar-previa.cjs",
+    "vercel:preparar": "node ferramentas/preparar-vercel.cjs",
     "testar:previa-online": "node testes/verificar-previa-online.cjs",
     "testar:modulos": "node testes/verificar-modulos.cjs",
     "testar:entrega-previa": "node testes/verificar-entrega-previa.cjs",

@@ -8,7 +8,6 @@
     configuracao.url === 'http://127.0.0.1:54321');
   const online = Boolean(configuracao?.habilitada && configuracao.ambiente === 'online' &&
     location.origin === 'https://guizinj.github.io' && /^\/lua-kids\/(?:index\.html)?$/.test(location.pathname) &&
-    new URLSearchParams(location.search).get('acesso') === 'online' &&
     configuracao.url === 'https://emzmtlpibcripzhzgrgx.supabase.co' &&
     configuracao.chavePublicavel === LuaKids.configuracao.SUPABASE.CHAVE_PUBLICAVEL &&
     configuracao.captchaSitekey === '0x4AAAAAAGgB7b6gsuwvwMOL');

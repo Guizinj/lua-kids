@@ -5,7 +5,7 @@ const assert = require('node:assert/strict'), fs = require('node:fs'), path = re
 const { abrirNavegador } = require('./apoio/navegador.cjs');
 const raiz = path.resolve(__dirname, '..');
 let navegador;
-const resultado = { data: new Date().toISOString(), origem: 'https://guizinj.github.io/lua-kids/?acesso=online',
+const resultado = { data: new Date().toISOString(), origem: 'https://guizinj.github.io/lua-kids/',
   frontend: 'Arquivos locais substituídos somente na sessão DevTools isolada, sem publicação.',
   captchaValido: false, tokenReutilizadoRecusado: false, sms: 0, contasCriadas: 0, chamadas: [] };
 (async () => {

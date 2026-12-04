@@ -1,0 +1,35 @@
+﻿{
+    "data":  "2026-12-04T19:31:03.6710873Z",
+    "revisao":  "20261204-3",
+    "aprovado":  true,
+    "exigenciaParametroRemovidaNosDoisPontos":  true,
+    "verificacoes":  [
+                         "testar:acesso-online: endereço normal/index.html/parâmetro antigo e rejeição de origens não autorizadas, com SDK simulado",
+                         "testar:modulos: 51 módulos aprovados",
+                         "testar:captcha: contrato de tokens com SDK simulado aprovado"
+                     ],
+    "pacotes":  [
+                    {
+                        "arquivo":  "previa/Lua-Kids-previa.zip",
+                        "arquivos":  70,
+                        "bytes":  11607795,
+                        "sha256":  "dcdbc1164af66597831dc771797a3638b22fae828d55669e32230c4b42a7110c",
+                        "hashesConferidos":  true,
+                        "revisao":  "20261204-3"
+                    },
+                    {
+                        "arquivo":  "deploy/Lua-Kids-vercel.zip",
+                        "arquivos":  69,
+                        "bytes":  11607799,
+                        "sha256":  "0b12aaea05ddc11cb6b962a67394b0c717032091fa600193ccc695097f8b73a7",
+                        "hashesConferidos":  true,
+                        "revisao":  "20261204-3"
+                    }
+                ],
+    "publicacaoPeloAgente":  false,
+    "smsReais":  0,
+    "limites":  [
+                    "Publicação será feita pelo usuário; não conferido o deploy remoto desta revisão.",
+                    "Teste autenticado/CAPTCHA real online continua pendente; nenhuma alteração no banco/provedor nesta edição."
+                ]
+}

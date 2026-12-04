@@ -1,0 +1,28 @@
+{
+  "data": "2026-12-04T19:23:05.200Z",
+  "aprovado": true,
+  "arquivo": "deploy/Lua-Kids-vercel.zip",
+  "bytes": 11607839,
+  "sha256": "d5381fe41b37dcb5bbaf2d720547b531f344771c259a308cab0b856238877ca8",
+  "arquivosPublicos": 69,
+  "arquivosTotais": 72,
+  "hashesConferidos": true,
+  "recursosDoIndexConferidos": true,
+  "configuracaoVercel": {
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": null,
+    "installCommand": "",
+    "buildCommand": "",
+    "outputDirectory": "site"
+  },
+  "catalogoSacolaRecargaRotas": "aprovados no pacote extraído, servidor estático local e Chromium",
+  "semSegredosOuFerramentas": true,
+  "leituraOnlinePublica": true,
+  "dominioVercelAindaNaoAutorizado": true,
+  "deployRealizado": false,
+  "limites": [
+    "Nenhuma publicação no GitHub Pages ou Vercel.",
+    "Vercel real não testada; conferidos configuração, ZIP e arquivos servidos localmente.",
+    "Login Vercel exige autorizar o endereço exato no código e Turnstile; permanece desativado nesse destino."
+  ]
+}

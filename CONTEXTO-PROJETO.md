@@ -1,5 +1,17 @@
 # Lua Kids · contexto e continuidade
 
+## Acesso pelo endereço normal · 04/12/2026, revisão 20261204-3
+
+Usuário pediu “pois tire e atualize”: removida a exigência de ?acesso=online nas DUAS guardas (configuracao-autenticacao.js e servicos/autenticacao.js). No GitHub Pages autorizado, HTTPS e pasta lua-kids continuam exigidos, e o acesso real agora é padrão em https://guizinj.github.io/lua-kids/ (entrada direta em #/entrar). Links antigos com o parâmetro continuam aceitos. Arquivo/localhost/Vercel ainda não autorizado conservam o comportamento anterior; CAPTCHA, Supabase/credenciais, isolamento de sessão, Realtime e comprovantes não foram alterados. Módulos (51), contrato de CAPTCHA e testes de ambiente/SDK simulado aprovados. Revisão dos dois scripts no index atualizada para evitar cache antigo. ZIPs de prévia e Vercel regenerados; guia Vercel usa o link normal. Nenhum SMS, escrita online, commit/push ou publicação nesta alteração. O próprio usuário publicará no GitHub Pages; depois recarregar com Ctrl+F5. Esta decisão substitui as notas históricas abaixo que exigiam o parâmetro.
+
+
+## Publicação pelo usuário e ZIP Vercel · 04/12/2026
+
+O usuário informou que ele próprio publicará no GitHub Pages; não publicar, fazer push ou pedir novamente essa mesma autorização. Ele pediu um ZIP separado só com o necessário para deploy posterior na Vercel. Gerado deploy/Lua-Kids-vercel.zip (ignorado pelo Git), com site/ (69 arquivos públicos), vercel.json, COMECE-AQUI.txt e manifesto.json. Sem servidor.mjs, package.json/node_modules, Docker, ferramentas, testes, banco, .env ou segredos. A pasta raiz extraída, que contém vercel.json, é o projeto Vercel; outputDirectory=site, framework=null e instalação/build vazios. Script npm.cmd run vercel:preparar gera novamente.
+
+ZIP extraído, hashes/recursos conferidos e catálogo/sacola/recarga/rotas aprovados em servidor estático local/Chromium; somente leitura pública do Supabase. Nenhum deploy, Auth/SMS ou alteração de serviços. [Evidência](supabase/evidencias/20261204_pacote_vercel.json). **O login permanece restrito ao endereço do GitHub Pages:** quando o usuário tiver endereço fixo Vercel/domínio próprio, autorizar origem/caminho exatos nas duas guardas e hostname no Turnstile antes do login nessa hospedagem. Isso está explicado no guia do ZIP; não liberar *.vercel.app genericamente. Na Vercel, a versão atual abre o catálogo com operações demonstrativas. Link para conferir o acesso após publicação pelo usuário: https://guizinj.github.io/lua-kids/?acesso=online#/entrar. Estado do deploy remoto não foi conferido nesta entrega.
+
+
 ## Preparação do acesso online · 04/12/2026, após “testeado”
 
 O usuário conferiu o fluxo local. Preparada revisão 20261204-2 para avaliação online **sem publicação, commit/push ou SMS real**. O acesso somente é habilitado em HTTPS, origem guizinj.github.io, pasta /lua-kids/ (ou index.html) e opção explícita ?acesso=online. Link previsto depois de publicar: https://guizinj.github.io/lua-kids/?acesso=online#/entrar. A prévia comum/ZIP/arquivo/localhost continuam demonstrativos. O link ainda publicado não contém esta mudança.

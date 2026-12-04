@@ -1,5 +1,8 @@
 # Lua Kids · como ler e continuar o código
 
+**Revisão 20261204-3:** as guardas em configuracao-autenticacao.js e servicos/autenticacao.js passam a habilitar o acesso no endereço normal autorizado, sem consultar o parâmetro acesso. Index referencia a revisão nova dos dois módulos. O teste de ambiente cobre endereço normal, index.html, parâmetro antigo e busca arbitrária, preservando recusa de outras origens/pastas/HTTP e uso demonstrativo em arquivo/localhost. Nenhuma mudança no protocolo Auth/CAPTCHA ou dados. ZIPs regenerados, sem publicação pelo agente.
+
+
 **Preparação online revisão 20261204-2:** configuracao-autenticacao.js habilita avaliação somente no endereço HTTPS conhecido e com ?acesso=online; a prévia comum continua desativada. autenticacao.js repete guardas de destino e separa session/challenge/profile keys por ambiente; chavePerfil centraliza auth-local/auth-online. armazenamento.js usa :conta-online próprio, sem importar demonstrações; catálogo pode ser online mesmo com Auth habilitado. pedidos-dados.js constrói fotos históricas pelo mesmo validador/origem do catálogo. Canais entre abas também usam o ambiente. Atualizações por Realtime e comprovantes online ficam fechados por flags explícitas até suas etapas. preparar-acesso-online.cjs compara/aplica somente dois campos de política de senha usando config parcial separada do Docker. testar:acesso-online usa SDK simulado; conferir-captcha-online.cjs substitui recursos apenas em DevTools, sem publicar nem solicitar OTP/SMS; o desafio real ficou pendente de conferência manual. O código preparado ainda não foi publicado no GitHub Pages.
 
 

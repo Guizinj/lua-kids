@@ -41,15 +41,17 @@ function criar(endereco, configuracaoLocal = null) {
   for (const [url, esperado] of [
     ['https://guizinj.github.io/lua-kids/?acesso=online', true],
     ['https://guizinj.github.io/lua-kids/index.html?acesso=online', true],
-    ['https://guizinj.github.io/lua-kids/', false],
+    ['https://guizinj.github.io/lua-kids/', true],
+    ['https://guizinj.github.io/lua-kids/index.html', true],
+    ['https://guizinj.github.io/lua-kids/?origem=compartilhamento', true],
     ['https://outro.example/lua-kids/?acesso=online', false],
     ['http://guizinj.github.io/lua-kids/?acesso=online', false],
     ['https://guizinj.github.io/outro/?acesso=online', false],
     ['http://127.0.0.1:5173/?acesso=online', false],
     ['file:///C:/previa/index.html?acesso=online', false],
   ]) { const { L } = criar(url); assert.equal(L.autenticacao.ativa, esperado, url); assert.equal(L.catalogoDados.ambiente, 'online'); }
-  console.log('OK: acesso online exige origem, pasta, HTTPS e opção explícita; prévia comum/arquivo/localhost conservados.');
-  const { L, c, chamadas, gravacoes, consultas } = criar('https://guizinj.github.io/lua-kids/?acesso=online');
+  console.log('OK: endereço normal habilita acesso online; origem, pasta e HTTPS exigidos; arquivo/localhost conservados.');
+  const { L, c, chamadas, gravacoes, consultas } = criar('https://guizinj.github.io/lua-kids/');
   assert.ok(consultas.includes('lua-kids:prototype:v1:conta-online'));
   assert.ok(!consultas.includes('lua-kids:prototype:v1:catalogo-online'));
   L.armazenamento.alterarEstado(e => { e.cart = { 'vestido-3-babados-laco': 2 }; });
