@@ -1,0 +1,126 @@
+/* Papel de fundo da loja inteira. As ilustrações não recebem foco ou cliques,
+ * não acompanham os dados das contas e permanecem atrás do conteúdo.
+ */
+body {
+  isolation: isolate;
+  background: var(--cream);
+}
+.kids-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.kids-fundo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('../recursos/imagens/fundo-kids.svg?v=20261205-3') 20px 30px / 520px 520px repeat;
+  opacity: .34;
+}
+/* Um véu suave deixa o centro mais calmo, sem apagar o desenho nas laterais. */
+.kids-fundo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #fcfaf660 25%, #fcfaf660 75%, transparent);
+}
+/* Preços, tamanhos e cores conservam uma base limpa mesmo com a estampa mais presente. */
+.product-card {
+  background: var(--cream);
+  border-radius: 12px;
+}
+.kids-enfeite {
+  position: absolute;
+  width: clamp(65px, 7vw, 115px);
+  height: auto;
+  opacity: .55;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kids-flutuar 10s ease-in-out infinite;
+}
+.kids-lua { left: -15px; top: 26%; }
+.kids-nuvem { right: -12px; top: 52%; animation-duration: 13s; animation-delay: -4s; }
+.kids-arco { left: -20px; bottom: 3%; animation-duration: 14s; animation-delay: -7s; }
+.kids-estrelas { right: -10px; top: 21%; animation: kids-brilhar 8s ease-in-out infinite; }
+.kids-ursinho { left: -18px; top: 56%; width: clamp(70px, 6.5vw, 100px); animation-duration: 15s; animation-delay: -6s; }
+.kids-pipa { right: -10px; top: 75%; width: clamp(60px, 5.5vw, 85px); animation-duration: 12s; animation-delay: -3s; }
+@keyframes kids-flutuar {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+@keyframes kids-brilhar {
+  0%, 100% { opacity: .38; transform: scale(.92); }
+  50% { opacity: .62; transform: scale(1.04); }
+}
+/* O padrão continua no cabeçalho e no rodapé, sobre as cores que a marca já usa. */
+.site-header,
+.site-footer {
+  background-image: url('../recursos/imagens/fundo-kids.svg?v=20261205-3');
+  background-size: 620px 620px;
+  background-blend-mode: soft-light;
+}
+/* O controle discreto vale para todas as rotas e não é recriado ao navegar. */
+.kids-pausa {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.kids-controle {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fffdf8ed;
+  color: var(--rose);
+  cursor: pointer;
+}
+.kids-controle:hover { background: var(--blush); }
+.kids-controle svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.kids-controle span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.kids-pausa:focus-visible ~ .kids-controle { outline: 3px solid var(--rose); outline-offset: 3px; }
+.kids-texto-play, .kids-icone-play { display: none; }
+.kids-pausa:checked ~ .kids-fundo .kids-enfeite { animation-play-state: paused; }
+.kids-pausa:checked ~ .kids-controle .kids-texto-pausa,
+.kids-pausa:checked ~ .kids-controle .kids-icone-pausa { display: none; }
+.kids-pausa:checked ~ .kids-controle .kids-texto-play,
+.kids-pausa:checked ~ .kids-controle .kids-icone-play { display: block; }
+.modal-aberto .kids-controle { visibility: hidden; }
+@media (max-width: 760px) {
+  .kids-fundo::before { background-size: 390px 390px; opacity: .28; }
+  .kids-fundo::after { background: #fcfaf630; }
+  .kids-enfeite { width: 72px; opacity: .42; }
+  .kids-lua { left: -25px; top: 28%; }
+  .kids-nuvem { right: -26px; top: 60%; }
+  .kids-arco { left: -27px; bottom: 8%; }
+  .kids-estrelas { right: -28px; top: 34%; width: 65px; }
+  .kids-ursinho { left: -32px; top: 53%; width: 68px; }
+  .kids-pipa { right: -28px; top: 78%; width: 63px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kids-enfeite { animation: none; }
+  .kids-controle, .kids-pausa { display: none; }
+}
+@media print {
+  .kids-fundo, .kids-controle, .kids-pausa { display: none; }
+  .site-header, .site-footer { background-image: none; }
+}

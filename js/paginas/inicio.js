@@ -1,5 +1,5 @@
 /**
- * Página inicial: apresenta a marca e a seleção de modelos de demonstração.
+ * Página inicial: apresenta a marca e a seleção de modelos da loja.
  * Módulo encapsulado: só os métodos listados no final ficam disponíveis em LuaKids.
  * Os scripts tradicionais preservam a abertura direta pelo index.html, sem instalação.
  */

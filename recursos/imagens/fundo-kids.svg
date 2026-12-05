@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520" fill="none">
+  <!-- Desenhos originais da loja: traços arredondados na paleta Lua Kids. -->
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path d="m74 48 5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" stroke="#bd8798" />
+    <path d="M348 72c-12 0-14-18-2-21-2-17 23-22 29-7 13-10 29 1 26 13 16-1 18 15 3 15Z" stroke="#9baa8e" />
+    <path d="M220 203a24 24 0 1 1-24-34c-12 22 4 40 24 34Z" stroke="#c3a06d" />
+    <path d="m442 232 4 11 12 4-12 4-4 12-4-12-12-4 12-4Z" fill="#b9c4af" stroke="#b9c4af" />
+    <path d="M53 330a27 27 0 0 1 54 0m-46 0a19 19 0 0 1 38 0" stroke="#c792a3" />
+    <path d="M69 330a11 11 0 0 1 22 0" stroke="#9baa8e" />
+    <path d="M300 390c-9-11-23 4-13 14l13 12 13-12c10-10-4-25-13-14Z" stroke="#c792a3" />
+    <path d="m430 459 5 5m-5 0 5-5m-271-90 5 5m-5 0 5-5" stroke="#b6a17e" />
+    <path d="m285 112 3 7m-149 119 6-3m262 121 4 6m-180 115 6-2" stroke="#9baa8e" stroke-width="3" />
+    <!-- Pipa, balão, laço e flor completam a estampa sem preencher o fundo. -->
+    <g stroke="#bd8798" transform="translate(254 29) rotate(12 15 20)">
+      <path d="m15 0 15 18-15 22L0 18Zm0 0v40M0 18h30" />
+      <path d="M15 40c14 11-14 15-3 27" />
+      <path d="m15 51-4-3v6Zm0 0 4-3v6Z" fill="#dfbdc6" />
+    </g>
+    <g stroke="#9baa8e" transform="translate(263 260)">
+      <ellipse cx="16" cy="18" rx="14" ry="18" fill="#e6ecdF" />
+      <path d="m16 36-3 5h6Zm0 5c-9 9 10 14 0 23" />
+      <path d="M9 12q0-5 5-6" />
+    </g>
+    <g stroke="#c792a3" transform="translate(82 431) rotate(-15 18 12)">
+      <path d="M18 12C4-4-9 3 4 17c7 5 14-5 14-5Zm0 0C32-4 45 3 32 17c-7 5-14-5-14-5Z" fill="#f2e4e5" />
+      <path d="m15 16-6 12m12-12 6 12" />
+      <circle cx="18" cy="12" r="3" fill="#c792a3" />
+    </g>
+    <g stroke="#c3a06d" transform="translate(455 64)">
+      <path d="M0-5c-13-16-23 1-8 7-16 10-2 23 8 8 10 15 24 2 8-8 15-6 5-23-8-7Z" fill="#f3e9d8" />
+      <circle cy="3" r="4" />
+    </g>
+  </g>
+  <g fill="#c792a3"><circle cx="155" cy="108" r="2.5" /><circle cx="375" cy="314" r="3" /></g>
+  <g fill="#b6a17e"><circle cx="38" cy="206" r="3" /><circle cx="208" cy="418" r="2.5" /><circle cx="486" cy="127" r="2" /></g>
+</svg>

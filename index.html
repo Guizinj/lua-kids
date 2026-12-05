@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="estilos/ajustes-previa.css?v=20261123-6" />
     <link rel="stylesheet" href="estilos/contato-pedido.css?v=20261205-4" />
     <link rel="stylesheet" href="estilos/acesso.css?v=20261204-1" />
+    <link rel="stylesheet" href="estilos/universo-kids.css?v=20261205-3" />
     <!-- defer mantém a ordem: configuração → serviços/componentes → telas → eventos → aplicação. -->
     <!-- Scripts tradicionais permitem continuar abrindo este arquivo diretamente no navegador. -->
     <script defer src="js/configuracao.js?v=20261123-1"></script>
@@ -48,7 +49,7 @@
     <script defer src="js/componentes/estrutura.js?v=20261205-4"></script>
     <script defer src="js/componentes/cartao-produto.js?v=20261119-12"></script>
     <script defer src="js/componentes/mais-vendidos.js?v=20261119-6"></script>
-    <script defer src="js/paginas/inicio.js?v=20261205-4"></script>
+    <script defer src="js/paginas/inicio.js?v=20261205-8"></script>
     <script defer src="js/paginas/catalogo.js?v=20261119-6"></script>
     <script defer src="js/componentes/painel-filtros.js?v=20261028-5"></script>
     <script defer src="js/paginas/produto.js?v=20261205-4"></script>
@@ -79,6 +80,47 @@
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <!-- Fundo compartilhado por todas as rotas, fora da área substituída pelo roteador. -->
+    <input class="kids-pausa" type="checkbox" id="pausar-fundo-kids" />
+    <div class="kids-fundo" aria-hidden="true">
+      <svg class="kids-enfeite kids-lua" viewBox="0 0 100 110" fill="none" focusable="false">
+        <path d="M61 13a40 40 0 1 0 27 67C56 89 32 52 61 13Z" fill="#dfbe8b" />
+        <path d="M34 63q4 5 8 0m12 4q4 5 8 0m-22 13q7 5 13 0" stroke="#a98760" stroke-width="2" stroke-linecap="round" />
+        <path d="m82 18 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#bc7b90" />
+      </svg>
+      <svg class="kids-enfeite kids-nuvem" viewBox="0 0 120 90" fill="none" focusable="false">
+        <path d="M17 67C0 67-1 43 16 39 13 16 45 8 55 29c17-15 41-1 37 17 24-3 28 21 6 21Z" fill="#f2e4df" stroke="#c997a3" stroke-width="2" />
+        <path d="m36 77-3 6m36-6-3 6m21-9-3 6" stroke="#a6b69b" stroke-width="3" stroke-linecap="round" />
+      </svg>
+      <svg class="kids-enfeite kids-arco" viewBox="0 0 100 90" fill="none" focusable="false">
+        <path d="M10 76a40 40 0 0 1 80 0" stroke="#cb9ba8" stroke-width="7" />
+        <path d="M21 76a29 29 0 0 1 58 0" stroke="#dfbfa8" stroke-width="6" />
+        <path d="M32 76a18 18 0 0 1 36 0" stroke="#a6b39a" stroke-width="6" />
+      </svg>
+      <svg class="kids-enfeite kids-estrelas" viewBox="0 0 90 110" fill="none" focusable="false">
+        <path d="m40 14 6 18 18 6-18 6-6 18-6-18-18-6 18-6Z" stroke="#bd8798" stroke-width="2" stroke-linejoin="round" />
+        <path d="m69 77 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#a4b495" />
+      </svg>
+      <svg class="kids-enfeite kids-ursinho" viewBox="0 0 100 110" fill="none" focusable="false">
+        <g stroke="#c2987b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="25" cy="30" r="13" fill="#ead6ba" />
+          <circle cx="75" cy="30" r="13" fill="#ead6ba" />
+          <path d="M17 51c0-40 66-40 66 0 0 43-66 43-66 0Z" fill="#f1e1ca" />
+          <ellipse cx="50" cy="65" rx="17" ry="13" fill="#fcfaf6" />
+          <path d="M44 59q6-5 12 0l-6 5Z" fill="#c2987b" />
+          <path d="M50 64v6m0 0q-5 4-9 0m9 0q5 4 9 0" />
+        </g>
+        <g fill="#aa846d"><circle cx="34" cy="48" r="2.5" /><circle cx="66" cy="48" r="2.5" /></g>
+        <g fill="#d2a1aa"><ellipse cx="29" cy="60" rx="6" ry="3" /><ellipse cx="71" cy="60" rx="6" ry="3" /></g>
+        <path d="m50 90-14-7v14l14-7 14-7v14Z" fill="#bd8798" />
+      </svg>
+      <svg class="kids-enfeite kids-pipa" viewBox="0 0 90 130" fill="none" focusable="false">
+        <path d="m44 8 29 32-23 39-30-34Z" fill="#e5cec9" stroke="#bd8798" stroke-width="2" stroke-linejoin="round" />
+        <path d="m44 8 6 71m-30-34 53-5" stroke="#bd8798" stroke-width="1.5" />
+        <path d="M50 79c23 16-27 23-7 43" stroke="#a2b094" stroke-width="2" stroke-linecap="round" />
+        <path d="m53 94-8-5v10Zm0 0 8-5v10ZM39 111l-7-5v10Zm0 0 8-5v10Z" fill="#a2b094" />
+      </svg>
+    </div>
     <div class="announcement"
       ><span>Atacado em grades fechadas <b>·</b> Pedido mínimo de 10 peças</span
       ><span class="announcement-delivery">Entrega grátis em Caruaru/PE</span></div
@@ -88,6 +130,14 @@
     <!-- aplicacao.js troca somente esta área ao navegar pelas rotas. -->
     <main id="conteudo" tabindex="-1"></main>
     <footer class="site-footer" id="footer"></footer>
+    <label class="kids-controle" for="pausar-fundo-kids" title="Pausar ou retomar animações do fundo">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+        <path class="kids-icone-pausa" d="M7 5v10m6-10v10" />
+        <path class="kids-icone-play" d="m7 4 8 6-8 6Z" />
+      </svg>
+      <span class="kids-texto-pausa">Pausar animações do fundo</span>
+      <span class="kids-texto-play">Retomar animações do fundo</span>
+    </label>
     <!-- Diálogos nativos: o navegador controla foco e fechamento pelo teclado. -->
     <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title"></dialog>
     <dialog id="message-dialog" class="message-dialog" aria-labelledby="message-title"></dialog>
