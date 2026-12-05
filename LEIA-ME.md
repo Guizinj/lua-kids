@@ -67,9 +67,11 @@ Execute as baterias que gravam fixtures uma por vez. Elas verificam o destino lo
 
 O usuário publica o GitHub Pages. O código público de acesso autoriza https://guizinj.github.io/lua-kids/. O banco online não recebe as configurações de teste do Docker.
 
-**Migração de pagamento preparada em 05/12/2026; banco online ainda com 16 migrações.** A revisão automática bloqueou a aplicação antes de publicar uma interface compatível: o cancelamento mudará de assinatura. O código agora confirma o contrato do banco, sem ler linhas, antes de habilitar pagamento, motivos e convite de WhatsApp. Funciona com o banco anterior e com o novo; rede/permissão não provocam fallback.
+**Migração de pagamento concluída em 05/12/2026; banco online com 18 migrações.** Após a publicação pelo usuário, 61 arquivos de interface foram conferidos e as duas migrações aplicadas. Nove conjuntos de auditoria, com 132 indicadores, passaram; teste transacional revertido confirmou pagamento, motivos, isolamento e permissões. Contas, estoque, dados anteriores e numeração preservados; nenhum SMS ou WhatsApp enviado. [Evidência](supabase/evidencias/20261205_pagamentos_online.json).
 
-Ordem obrigatória:
+A interface confirma o contrato do banco antes de habilitar pagamento, motivos e convite de WhatsApp. O navegador publicado abriu catálogo/tela de senha sem exceções; a conferência autenticada do fluxo nas contas de teste ainda depende do usuário. Abra a loja com Ctrl+F5 antes de conferir.
+
+Ordem usada na promoção e mantida para futuras atualizações de contrato:
 
 1. Gerar o pacote com `npm.cmd run github:preparar` e publicar o **conteúdo de site/** no GitHub Pages.
 2. Conferir a publicação com `npm.cmd run pagamentos:online -- conferir-publicacao`.

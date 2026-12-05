@@ -145,17 +145,6 @@
     return pagamento ? `<div>${status}${pagamento}</div>` : status;
   }
 
-  function montarPagamento(order) {
-    if (!order.payment || !LuaKids.autenticacao.pagamentosHabilitados) return '';
-    const texto = order.status === 'cancelado' ? (order.payment.status === 'pago'
-      ? 'O registro do pagamento foi preservado. Combine eventual devolução pelo atendimento; o cancelamento não devolve o dinheiro automaticamente.'
-      : 'Pedido cancelado, sem pagamento registrado.') : order.status === 'aguardando'
-      ? 'Aguarde a loja confirmar a disponibilidade antes de combinar o pagamento.' : order.payment.status === 'pago'
-        ? 'A loja registrou o recebimento do pagamento.'
-        : '';
-    return `<section class="panel-card"><h2>Pagamento</h2>${montarSituacaoPagamento(order)}${texto ? `<p>${texto}</p>` : ''}</section>`;
-  }
-
   function montarAcompanhamento(order) {
     const local = LuaKids.autenticacao.pagamentosHabilitados && order.payment;
     const eventos = order.timeline.map(evento => ({ ...evento,
@@ -246,7 +235,7 @@
             ><ol class="timeline"
               >${montarAcompanhamento(order)}</ol
             ></section
-          >${montarPagamento(order)}${LuaKids.entregaPedido.montar(order, admin)}<section class="panel-card"
+          >${LuaKids.entregaPedido.montar(order, admin)}<section class="panel-card"
             ><h2>Comprovante de despacho</h2>${montarComprovante(order)}${admin && !adminBanco
               ? `<hr class="form-divider"><label class="upload" for="dispatch-file">${montarIcone('upload')}Anexar foto do despacho<small>JPG, PNG ou WebP · até 1 MB · visível na área deste cliente</small></label><input id="dispatch-file" type="file" accept="image/jpeg,image/png,image/webp" data-order="${escaparHTML(order.id)}" aria-label="Foto do comprovante de despacho">${order.attachment ? `<button class="text-link" data-action="remove-attachment" data-id="${escaparHTML(order.id)}">Remover anexo</button>` : ''}`
               : ''}</section

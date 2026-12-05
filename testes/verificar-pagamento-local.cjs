@@ -156,14 +156,14 @@ async function interfacePagamento(pedido, outro, externo) {
   await p.preencher('#dialogo-motivo', 'Cancelado a pedido da cliente — teste local');
   await p.clicar('[data-action=dialogo-confirmar]');
   await p.esperar(`LuaKids.administracao.obterPedido(${JSON.stringify(pedido.codigo)})?.status==='cancelado'`, 'cancelamento pago');
-  await q.esperar('document.body.textContent.includes("eventual devolução")', 'devolução manual informada');
+  await q.esperar('!!document.querySelector(".order-heading [data-pagamento=pago]")', 'pagamento preservado no cabeçalho');
   await q.esperar('document.querySelector(".timeline").textContent.includes("Cancelado a pedido da cliente — teste local")', 'motivo de cancelamento visível');
   await p.clicar('[data-action=message]');
   assert.ok(await p.avaliar('document.querySelector("#message-text").value.includes("Cancelado a pedido da cliente — teste local")'));
   await p.clicar('[data-action=message-close]');
   assert.equal((await ler(pedido))[0].pagamento_status, 'pago');
   assert.ok(navegadores.every(n => n.erros.length === 0));
-  ok('Interface: preparação liberada após pagamento, correção removida depois de preparar, celular/desktop sem transbordamento e cancelamento pago mantém aviso de devolução manual.');
+  ok('Interface: preparação liberada após pagamento, correção removida depois de preparar, celular/desktop sem transbordamento e cancelamento pago mantém registro e aviso de devolução no diálogo.');
 }
 (async () => {
   ambiente = obterAmbienteLocal(); antes = capturar();

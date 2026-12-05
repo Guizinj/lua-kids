@@ -101,10 +101,10 @@
   ],
   "estado": {
     "administradores": 1,
-    "cancelamento_antigo": true,
-    "cancelamento_com_motivo": false,
+    "cancelamento_antigo": false,
+    "cancelamento_com_motivo": true,
     "contas": 2,
-    "pagamento": false,
+    "pagamento": true,
     "pedidos": 0,
     "publicadas": [
       "public.atualizacoes_contas"
@@ -125,15 +125,14 @@
       "20261121000200",
       "20261123000000",
       "20261123000100",
-      "20261123000200"
+      "20261123000200",
+      "20261205000000",
+      "20261205000100"
     ]
   },
   "simulacao": {
-    "data": "2026-12-05T15:42:25.516Z",
-    "migracoes": [
-      "20261205000000_registrar_pagamento_pedidos.sql",
-      "20261205000100_motivos_visiveis_pedidos.sql"
-    ],
+    "data": "2026-12-05T16:37:28.711Z",
+    "migracoes": [],
     "seeds": [],
     "roles": []
   },
@@ -164,129 +163,16 @@
       "valor": "1"
     }
   },
-  "atualizadoEm": "2026-12-05T15:47:02.820Z",
-  "publicacaoPendente": {
-    "data": "2026-12-05T15:45:06.252Z",
-    "arquivos": [
-      {
-        "arquivo": "estilos/contato-pedido.css",
-        "status": 404
-      },
-      {
-        "arquivo": "estilos/estrutura.css",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "estilos/responsivo.css",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "index.html",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/aplicacao.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/componentes/contato-pedido.js",
-        "status": 404
-      },
-      {
-        "arquivo": "js/componentes/dialogos.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/componentes/estrutura.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/componentes/mensagem-whatsapp.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/configuracao-autenticacao.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/eventos.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/paginas/acesso.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/paginas/como-comprar.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/paginas/endereco.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/paginas/favoritos.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/paginas/fechamento.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/paginas/inicio.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/paginas/painel.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/paginas/pedidos.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/paginas/produto.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/paginas/sacola.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/servicos/administracao.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/servicos/armazenamento.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/servicos/autenticacao.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/servicos/catalogo-dados.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/servicos/pedidos-dados.js",
-        "conteudo": "versão diferente"
-      },
-      {
-        "arquivo": "js/servicos/sacola.js",
-        "conteudo": "versão diferente"
-      }
-    ]
-  },
-  "resultado": "migração preparada; aplicação bloqueada até publicar e conferir a interface de transição",
+  "atualizadoEm": "2026-12-05T16:37:35.636Z",
+  "resultado": "banco online migrado e auditado; interface publicada e conferida; teste autenticado hospedado pendente",
   "revisaoAutomatica": {
     "acao": "npm.cmd run pagamentos:online -- aplicar",
     "executada": false,
     "motivo": "Remover a assinatura antiga de cancelamento antes de atualizar o site publicado pode quebrar cancelamentos.",
     "alternativa": "Interface compatível com os dois contratos; publicação e conferência de hashes obrigatórias antes da aplicação."
   },
-  "bancoOnlineAlterado": false,
-  "publicacaoFrontend": false,
+  "bancoOnlineAlterado": true,
+  "publicacaoFrontend": true,
   "smsEnviados": 0,
   "testesPreparacao": {
     "pagamentoDocker": "aprovado",
@@ -303,5 +189,539 @@
     "sha256": "821ef125d8cb95a5061770b6f27911aae39cdc1e40fd37b8be8990e20a39ad39",
     "verificado": true,
     "publicar": "conteúdo de site/ na raiz do GitHub Pages"
-  }
+  },
+  "publicacaoConferida": {
+    "data": "2026-12-05T16:30:16.222Z",
+    "origem": "https://guizinj.github.io/lua-kids/",
+    "arquivos": [
+      {
+        "arquivo": "estilos/acesso.css",
+        "sha256": "6b70666b14e0e83580cdfe557b3a78e285b01bbfa82544948dd2cb257dd417a9"
+      },
+      {
+        "arquivo": "estilos/ajustes-previa.css",
+        "sha256": "bea59b1f2c905318dc8956cbf792b5631d4c177258fb9cd84ecc7cb6a7905406"
+      },
+      {
+        "arquivo": "estilos/base.css",
+        "sha256": "03dbb5971e9c63ce05dd0f4ade98452581f3a491ea877b92579e46e045e49a5b"
+      },
+      {
+        "arquivo": "estilos/contato-pedido.css",
+        "sha256": "98969700e4b1349d6a53c50158f9e19bc579431ecc334d09b92120235128f435"
+      },
+      {
+        "arquivo": "estilos/estrutura.css",
+        "sha256": "f4325c0fc4dfadd63b1a66822bf2efa83352e6e17b4de24d106bfdf169b37c7e"
+      },
+      {
+        "arquivo": "estilos/paginas.css",
+        "sha256": "e021a3fe89ad893ff2cdd426007f6df77775e5515eaf5f4ff4c94f2e4ee5e598"
+      },
+      {
+        "arquivo": "estilos/responsivo.css",
+        "sha256": "2c6194664c37ebea48cdd984a68d6d82a3031333b0cacc6ea6877bd35da1c27c"
+      },
+      {
+        "arquivo": "estilos/rodape.css",
+        "sha256": "f4ec938df590faff2b5384f832a5b8b447aa90a2573ffc5e483d8e815d6aeda4"
+      },
+      {
+        "arquivo": "estilos/vitrine.css",
+        "sha256": "7d4b41deb2642851eba7d8c54e809b304b7070783fbf3dfaa1c7e8c31a9680bf"
+      },
+      {
+        "arquivo": "index.html",
+        "sha256": "ddd9911bef4b1c463fef8a50fe0de4bc7085ddada02a71182bf9e46c006f4ef2"
+      },
+      {
+        "arquivo": "js/aplicacao.js",
+        "sha256": "4c01dec441245958df54accacc6e4659b3229735fa683e016959d322150a9535"
+      },
+      {
+        "arquivo": "js/componentes/area-cliente.js",
+        "sha256": "9b351e0ec199fe077c438a9cfef4d086cf1128f82e28b7bd7b4d1ed5b0b41fdb"
+      },
+      {
+        "arquivo": "js/componentes/avisos.js",
+        "sha256": "6a0c045aacadfde8dc7ce2993656166051f6b97b20d41ef531236a8d5c4b298d"
+      },
+      {
+        "arquivo": "js/componentes/cartao-produto.js",
+        "sha256": "93e6bceccb804dd66e25b0a968304250f47af9fc7e41b2eb5e555f53c56e044e"
+      },
+      {
+        "arquivo": "js/componentes/comuns.js",
+        "sha256": "7623be439c306aafbe20f033790ed773b326adeb2ea2e9ca92830114b33fe51f"
+      },
+      {
+        "arquivo": "js/componentes/contato-pedido.js",
+        "sha256": "5d269aae41e9f3abdb3947f053cf5ca58b228bda0515dd716b539b74cb021aa5"
+      },
+      {
+        "arquivo": "js/componentes/cores.js",
+        "sha256": "30ad4fb1aea990f2b960b5f85c50b2d484110dc9ac07a3aef49124fcce9d534f"
+      },
+      {
+        "arquivo": "js/componentes/dialogos.js",
+        "sha256": "5a968006860a10e5fa5abbde1cfc35e9525e3f0ba611ce0a35a75d63c053c7cc"
+      },
+      {
+        "arquivo": "js/componentes/entrega-pedido.js",
+        "sha256": "6f58d1d03bfe20c5cd8a0fd05cb373192ed3fcaaa94f8a3a7d421a89fcad9500"
+      },
+      {
+        "arquivo": "js/componentes/estrutura.js",
+        "sha256": "3d410aa4a4a469e3ace92e0782250134536464462c9a0731a8b5098b038229f5"
+      },
+      {
+        "arquivo": "js/componentes/icones.js",
+        "sha256": "7ec3d66df473b6378681033010df39ded4de582b2d8a003a4f916815e68a80aa"
+      },
+      {
+        "arquivo": "js/componentes/mais-vendidos.js",
+        "sha256": "bf327602275a0f3feedacbe825ffa119dee15b128f331e093ae12d97b05c2975"
+      },
+      {
+        "arquivo": "js/componentes/mensagem-whatsapp.js",
+        "sha256": "6045a4e2715dd695cfff816747e3179cab63900f7e601c842918ee4a7eedf54b"
+      },
+      {
+        "arquivo": "js/componentes/menu.js",
+        "sha256": "cff4a97167c7588421045ea487ad0d9335c8ed359aa80981545da322f501df8e"
+      },
+      {
+        "arquivo": "js/componentes/painel-filtros.js",
+        "sha256": "7b9c221cd7eb345ed64cd0147ef0cf09658110c986041509e07ff4a40256f03d"
+      },
+      {
+        "arquivo": "js/configuracao-autenticacao.js",
+        "sha256": "a0861f316f2ed8aecdc4c05c688ec5c2297cc94538715ca408cd15e01c256d79"
+      },
+      {
+        "arquivo": "js/configuracao.js",
+        "sha256": "457199fbddb65243ce1eb92ed107ff964bea156e527730a714dcd9e6586cd236"
+      },
+      {
+        "arquivo": "js/dados/demonstracao.js",
+        "sha256": "cc2674bacb972c1cbf1037674f833ec8184fc682bd4f61695de814f2fdcb5271"
+      },
+      {
+        "arquivo": "js/eventos.js",
+        "sha256": "1da26a08b536d04334b381e51b440fa42975292e78cecaf6b5b49c7c64f28f5d"
+      },
+      {
+        "arquivo": "js/navegacao.js",
+        "sha256": "92fa472e4c8e0289524bad5f333185c9282cec26d415386ea6c4013be1bbf3f6"
+      },
+      {
+        "arquivo": "js/paginas/acesso.js",
+        "sha256": "720810a7d415b9f60068911c35275be475177d3d985e3fe6704a76579484444c"
+      },
+      {
+        "arquivo": "js/paginas/catalogo.js",
+        "sha256": "fb72c475b9ea0f1741a6d7dad468c2ad89aadc51551d78adde4805326f83181a"
+      },
+      {
+        "arquivo": "js/paginas/como-comprar.js",
+        "sha256": "dfb47e0a56b1ae739904b59e5fed04a4302ae5c9bd4783113b21d9710ed0652b"
+      },
+      {
+        "arquivo": "js/paginas/conta.js",
+        "sha256": "feb912fdcd905596bf6f99f06af0eba7db369601f24c4335f7c2a9a7a5fb2eb6"
+      },
+      {
+        "arquivo": "js/paginas/endereco.js",
+        "sha256": "841235ee9ddad9fd89085637e00f08345434d0717eda77af3ee5fcefe8281564"
+      },
+      {
+        "arquivo": "js/paginas/favoritos.js",
+        "sha256": "2ee826557e6fd870e3c70522094812fc78692a621db75c950f4861ae8d07acd8"
+      },
+      {
+        "arquivo": "js/paginas/fechamento.js",
+        "sha256": "bbff82331498aaaed9716574547b8f184b9b7b62d0c4d0b723d5654962bc7cee"
+      },
+      {
+        "arquivo": "js/paginas/inicio.js",
+        "sha256": "ce7f69989dd231526130a61acacaaad6c36a3ee9a1f88f7a0d350da0ed8536f9"
+      },
+      {
+        "arquivo": "js/paginas/painel.js",
+        "sha256": "9ce273fd2d235a6a767232e4b8cb6ceb87c8206992ea3f12f50316f48659b0d6"
+      },
+      {
+        "arquivo": "js/paginas/pedidos.js",
+        "sha256": "737f4a15426d1e28bdcbda16ef2f38ca13aada6f685a60258da747f931792d5d"
+      },
+      {
+        "arquivo": "js/paginas/produto.js",
+        "sha256": "6c435b7f2242be76ed2871772e78d25f37d74c1441468fdd0baba160b1345eb4"
+      },
+      {
+        "arquivo": "js/paginas/sacola.js",
+        "sha256": "90421b7c8053bb4eaf1af4f53b3b7172795f4d53ccf24bb694fca769e031a9cf"
+      },
+      {
+        "arquivo": "js/servicos/administracao.js",
+        "sha256": "79171279026d53bf6a712e26b1108f511b429f9359c9378cf58ac259893ca2ad"
+      },
+      {
+        "arquivo": "js/servicos/anexos.js",
+        "sha256": "9f2415d5af68b13661211a085def32f7874aba303310f7cfb89bdf347575a3d4"
+      },
+      {
+        "arquivo": "js/servicos/armazenamento.js",
+        "sha256": "99a7f8963c746bb6533238d1dbb4eef83f8e02b75a8977fba5cef66fc9a71c95"
+      },
+      {
+        "arquivo": "js/servicos/atualizacoes-conta.js",
+        "sha256": "c39503bb55858caa7fc716ae6ea778d7391fb97dd55ab67addf416c10ed9edd8"
+      },
+      {
+        "arquivo": "js/servicos/autenticacao.js",
+        "sha256": "6be7251cf7e6909657c87732585e1717f4a589526b2536e61cf20fb7d2308998"
+      },
+      {
+        "arquivo": "js/servicos/captcha.js",
+        "sha256": "30085834805d2d53a2c24fa3a6038f04926ee31bcfc7f7b08478471016d6d7ea"
+      },
+      {
+        "arquivo": "js/servicos/catalogo-dados.js",
+        "sha256": "29c34a4112876c8a47718bf729d557acc1ccb020bf071616d12f51d84dd4ee9f"
+      },
+      {
+        "arquivo": "js/servicos/comprovantes-conta.js",
+        "sha256": "70b3b4aa367ac9653c1891f9e96ab6dd164cc0498a1f321c9d3f22a3f3c00d4d"
+      },
+      {
+        "arquivo": "js/servicos/contas.js",
+        "sha256": "69e23c4c8992f14e6c9218cbabff0640b74857b6ad17fb8a947154544069fd0e"
+      },
+      {
+        "arquivo": "js/servicos/despachos.js",
+        "sha256": "a58880c902b27e4304c74d7c1fc75dee38fae20944f5547440ed107238e8e666"
+      },
+      {
+        "arquivo": "js/servicos/enderecos.js",
+        "sha256": "b9325b64cc154cffa022b087953fbdc223cfb95fad7cf5b3a352588d94eb6ef2"
+      },
+      {
+        "arquivo": "js/servicos/entrega.js",
+        "sha256": "88c233638e00e8a0fc5be38b9a1b17a111ac5aeba5d094ba7bc6d795c2d267d0"
+      },
+      {
+        "arquivo": "js/servicos/favoritos-dados.js",
+        "sha256": "f038853a28831700981a272ad6185e6decaac346aa3869944902f75b7d4a362a"
+      },
+      {
+        "arquivo": "js/servicos/favoritos.js",
+        "sha256": "a18369d5079efc996a8ab423593d32c2bd276aa5499e927bfe07b40932caa9f5"
+      },
+      {
+        "arquivo": "js/servicos/pedidos-conta.js",
+        "sha256": "62a19c647ef5cb8c7ee6d755c2c69defe88a2e239516dbe1e5824018bbcd60e6"
+      },
+      {
+        "arquivo": "js/servicos/pedidos-dados.js",
+        "sha256": "b9c9964db01888eb7e418a36a5c13baa0107d27fa75bcd87445866df5cf6d9cb"
+      },
+      {
+        "arquivo": "js/servicos/pedidos.js",
+        "sha256": "3c9ea662f4b47c1ff9cf6c93bdc10008eda6d63331db6fc62c045b0477e4a1e0"
+      },
+      {
+        "arquivo": "js/servicos/sacola.js",
+        "sha256": "6fedb1496e40f88799a885d5d32c0e0ea783fae2eef04ca5934f69f9301a2cd2"
+      },
+      {
+        "arquivo": "js/utilitarios.js",
+        "sha256": "b80148cc41545f087914dd2ed58711988605f30b4ebbd7dc268e0175b65c07ef"
+      }
+    ],
+    "normalizacao": "Somente CRLF/LF; conteúdo deve coincidir."
+  },
+  "patrimonioAntes": {
+    "tabelas": {
+      "privado.administradores": "b34704353413753a51ca1c273084cb28",
+      "privado.alteracoes_entregas_pedidos": "d751713988987e9331980363e24189ce",
+      "privado.andamentos_pedidos": "d751713988987e9331980363e24189ce",
+      "privado.cancelamentos_pedidos": "d751713988987e9331980363e24189ce",
+      "privado.operacoes_comprovantes": "d751713988987e9331980363e24189ce",
+      "privado.reservas_pedidos": "d751713988987e9331980363e24189ce",
+      "public.comprovantes_pedidos": "d751713988987e9331980363e24189ce",
+      "public.enderecos_clientes": "be7950c47d88d3b20d748244b585b6b5",
+      "public.entregas_pedidos": "d751713988987e9331980363e24189ce",
+      "public.favoritos_clientes": "d751713988987e9331980363e24189ce",
+      "public.fotos_produtos": "7889967bc2c66f70cd8b6014658c848e",
+      "public.itens_pedidos_clientes": "d751713988987e9331980363e24189ce",
+      "public.pedidos_clientes": "d751713988987e9331980363e24189ce",
+      "public.perfis_clientes": "7ae322736c9a3371b0c8bc82233daaae",
+      "public.produtos": "dec620fdee002cf1fe9aaecb0f881056",
+      "storage.objects": "fd38acb4e699ef8ea82a7b4c394af5c5",
+      "storage.buckets": "6123e486d405de776e82436144b09ca1"
+    },
+    "administradores": "b34704353413753a51ca1c273084cb28",
+    "contas": "e9b06e42d687b19b67b65cd6bdf84151",
+    "sequencia": {
+      "usada": false,
+      "valor": "1"
+    }
+  },
+  "backup": {
+    "arquivo": ".cache/pagamentos-online/backup-db34a9dc-714c-4d42-baf4-6d15c10f589d.json",
+    "sha256": "63de23f73d21115a6dd9cae39c3aee7fe5d5b032e81178c717b1d0a8f2a5ead7"
+  },
+  "aplicacao": {
+    "data": "2026-12-05T16:31:01.786Z",
+    "migracoes": [
+      "20261205000000_registrar_pagamento_pedidos.sql",
+      "20261205000100_motivos_visiveis_pedidos.sql"
+    ],
+    "semSeeds": true,
+    "semAuth": true
+  },
+  "funcoesConferidas": [
+    {
+      "assinatura": "avancar_pedido(uuid,uuid,text)",
+      "definicao": "1c9d2ec4bdd2441450b254204c5f1f08"
+    },
+    {
+      "assinatura": "cancelar_pedido(uuid,uuid,text)",
+      "definicao": "9bdfd6cbddd25175af111d4896866dc1"
+    },
+    {
+      "assinatura": "registrar_pagamento_pedido(uuid,uuid,uuid,uuid,text,text)",
+      "definicao": "f84d3b1e179b0cf010acfac71ad23acf"
+    }
+  ],
+  "auditorias": {
+    "pagamentos_pedidos": {
+      "dados_de_pagamento_fora_da_publicacao": true,
+      "estado_e_data_coerentes": true,
+      "migracao_local_unica": true,
+      "operacao_com_caminho_fixo": true,
+      "operador_api_sem_trilha_direta": true,
+      "pagamento_sem_update_direto": true,
+      "sessao_chama_operacao_validada": true,
+      "sessao_sem_trilha_direta": true,
+      "trilha_com_rls_forcado": true,
+      "visitante_sem_operacao": true,
+      "visitante_sem_trilha": true
+    },
+    "motivos_pedidos": {
+      "cancelamento_com_caminho_fixo": true,
+      "cancelamento_privado_protegido": true,
+      "cancelamento_sem_motivo_removido": true,
+      "migracao_adicional_unica": true,
+      "motivos_fora_do_realtime_publicado": true,
+      "motivos_publicos_coerentes": true,
+      "motivos_sem_escrita_direta": true,
+      "pagamento_privado_protegido": true,
+      "sessao_chama_cancelamento_validado": true,
+      "visitante_sem_cancelamento": true
+    },
+    "atualizacoes_contas": {
+      "cliente_sem_escrita": true,
+      "dono_e_sessao_na_politica": true,
+      "funcoes_restritas": true,
+      "leitura_autenticada": true,
+      "migracao_unica": true,
+      "operador_api_sem_escrita": true,
+      "publicacao_sem_delete": true,
+      "rls_forcado": true,
+      "somente_avisos_publicados": true,
+      "somente_tres_campos": true,
+      "tres_gatilhos": true,
+      "visitante_sem_leitura": true
+    },
+    "pedidos_clientes": {
+      "cliente_pode_chamar_operacao": true,
+      "cliente_pode_consultar": true,
+      "cliente_sem_escrita_direta": true,
+      "colunas_sem_escrita_direta": true,
+      "historico_independente_do_catalogo": true,
+      "migracao_registrada_uma_vez": true,
+      "modelo_unico_por_pedido": true,
+      "operacao_privilegiada_com_caminho_fixo": true,
+      "publico_sem_concessoes": true,
+      "publico_sem_operacao": true,
+      "repeticao_unica_por_cliente": true,
+      "rls_forcado_nas_duas_tabelas": true,
+      "sequencia_nao_exposta": true,
+      "somente_duas_politicas_leitura": true,
+      "totais_dos_itens_gerados": true,
+      "visitante_sem_concessoes": true,
+      "visitante_sem_operacao": true
+    },
+    "administracao_pedidos": {
+      "confirmacao_coerente": true,
+      "funcoes_com_caminho_fixo": true,
+      "funcoes_executaveis_com_sessao": true,
+      "funcoes_negadas_ao_visitante": true,
+      "funcoes_sem_public": true,
+      "migracao_unica": true,
+      "papeis_sem_acesso_a_concessoes": true,
+      "reserva_unica_por_item": true,
+      "reservas_sem_acesso_direto": true,
+      "schema_nao_concedido": true,
+      "sem_escrita_direta_estoque_pedidos": true,
+      "sem_politicas_de_escrita_privada": true,
+      "tabelas_privadas_com_rls_forcado": true,
+      "tabelas_sem_public": true
+    },
+    "cancelamento_pedidos": {
+      "cancelamento_unico_por_pedido": true,
+      "cancelamentos_com_rls_forcado": true,
+      "cliente_nao_escreve_devolucao": true,
+      "clientes_sem_acesso_direto_ao_registro": true,
+      "devolucao_data_autor_coerentes": true,
+      "funcao_com_caminho_fixo": true,
+      "funcao_sem_execute_publico": true,
+      "migracao_unica": true,
+      "registro_sem_concessao_publica": true,
+      "registro_sem_politicas_diretas": true,
+      "reserva_conserva_dados_da_devolucao": true,
+      "schema_privado_nao_exposto": true,
+      "sem_edicao_direta_status_estoque": true,
+      "sessao_pode_chamar_operacao_validada": true,
+      "status_data_reserva_coerentes": true,
+      "visitante_sem_operacao": true
+    },
+    "andamento_pedidos": {
+      "cliente_sem_trilha_direta": true,
+      "coerencia_das_datas_e_etapas": true,
+      "datas_historicas_disponiveis": true,
+      "escrita_direta_de_status_e_estoque_negada": true,
+      "evento_unico_por_etapa": true,
+      "migracao_unica": true,
+      "operacao_com_caminho_fixo": true,
+      "operacao_sem_execute_publico": true,
+      "operador_api_sem_edicao_direta_da_trilha": true,
+      "schema_privado_restrito": true,
+      "sessao_chama_operacao_validada": true,
+      "trilha_com_rls_forcado": true,
+      "trilha_sem_concessao_publica": true,
+      "trilha_sem_politica_direta": true,
+      "visitante_sem_operacao": true,
+      "visitante_sem_trilha_direta": true
+    },
+    "entregas_pedidos": {
+      "conta_pode_consultar": true,
+      "conta_sem_escrita_direta": true,
+      "entrega_com_rls_forcado": true,
+      "entrega_unica_por_pedido": true,
+      "leitura_exige_sessao_ativa": true,
+      "migracao_unica": true,
+      "operacao_com_caminho_fixo": true,
+      "operador_api_sem_escrita_direta": true,
+      "schema_privado_fechado": true,
+      "sem_execute_publico": true,
+      "sessao_chama_operacao_validada": true,
+      "somente_politica_leitura": true,
+      "trilha_com_rls_forcado": true,
+      "trilha_privada": true,
+      "trilha_sem_operador_api": true,
+      "visitante_sem_acesso": true,
+      "visitante_sem_operacao": true
+    },
+    "comprovantes_pedidos": {
+      "bucket_privado_e_limitado": true,
+      "cliente_admin_sem_operacao_privilegiada": true,
+      "cliente_consulta_sob_rls": true,
+      "cliente_sem_coleta": true,
+      "cliente_sem_escrita_direta": true,
+      "coleta_trava_envio": true,
+      "correcao_de_coleta_registrada": true,
+      "envio_pendente_unico": true,
+      "funcoes_com_caminho_fixo": true,
+      "metadados_com_rls_forcado": true,
+      "migracao_unica": true,
+      "servidor_usa_operacao_validada": true,
+      "sessao_duravel_conferida": true,
+      "somente_servidor_opera": true,
+      "trilha_com_rls_forcado": true,
+      "trilha_privada": true,
+      "trilha_somente_por_funcao": true,
+      "visitante_sem_metadados": true,
+      "visitante_sem_operacao": true
+    }
+  },
+  "visitante": [
+    {
+      "tabela": "pedidos_clientes",
+      "status": 401
+    },
+    {
+      "tabela": "itens_pedidos_clientes",
+      "status": 401
+    },
+    {
+      "tabela": "atualizacoes_contas",
+      "status": 401
+    },
+    {
+      "tabela": "entregas_pedidos",
+      "status": 401
+    },
+    {
+      "tabela": "comprovantes_pedidos",
+      "status": 401
+    }
+  ],
+  "autenticacao": {
+    "telefone": true,
+    "email": false,
+    "confirmacaoTelefone": true,
+    "recusasCaptcha": [
+      {
+        "captcha": "ausente",
+        "status": 400,
+        "sessao": false
+      },
+      {
+        "captcha": "invalido",
+        "status": 400,
+        "sessao": false
+      }
+    ]
+  },
+  "testeTransacional": {
+    "aprovado": true,
+    "sha256": "5cd01d45b5aa8178b4fc266b7dc36d1115ceba46fccda64767b359e8e647e9bd",
+    "claimsSimuladas": true,
+    "fixturesRevertidas": true,
+    "contasSessoesPreservadas": true,
+    "sequenciaPreservada": true,
+    "smsEnviados": 0
+  },
+  "patrimonioDepois": {
+    "tabelas": {
+      "privado.administradores": "b34704353413753a51ca1c273084cb28",
+      "privado.alteracoes_entregas_pedidos": "d751713988987e9331980363e24189ce",
+      "privado.andamentos_pedidos": "d751713988987e9331980363e24189ce",
+      "privado.cancelamentos_pedidos": "d751713988987e9331980363e24189ce",
+      "privado.operacoes_comprovantes": "d751713988987e9331980363e24189ce",
+      "privado.reservas_pedidos": "d751713988987e9331980363e24189ce",
+      "public.comprovantes_pedidos": "d751713988987e9331980363e24189ce",
+      "public.enderecos_clientes": "be7950c47d88d3b20d748244b585b6b5",
+      "public.entregas_pedidos": "d751713988987e9331980363e24189ce",
+      "public.favoritos_clientes": "d751713988987e9331980363e24189ce",
+      "public.fotos_produtos": "7889967bc2c66f70cd8b6014658c848e",
+      "public.itens_pedidos_clientes": "d751713988987e9331980363e24189ce",
+      "public.pedidos_clientes": "d751713988987e9331980363e24189ce",
+      "public.perfis_clientes": "7ae322736c9a3371b0c8bc82233daaae",
+      "public.produtos": "dec620fdee002cf1fe9aaecb0f881056",
+      "storage.objects": "fd38acb4e699ef8ea82a7b4c394af5c5",
+      "storage.buckets": "6123e486d405de776e82436144b09ca1"
+    },
+    "administradores": "b34704353413753a51ca1c273084cb28",
+    "contas": "e9b06e42d687b19b67b65cd6bdf84151",
+    "sequencia": {
+      "usada": false,
+      "valor": "1"
+    }
+  },
+  "dadosComerciaisPreservados": true,
+  "publicacaoPeloUsuario": true
 }

@@ -1,12 +1,12 @@
 # Preparação do banco online de desenvolvimento
 
-## Pagamento e motivos — promoção preparada em 05/12/2026
+## Pagamento e motivos — promoção concluída em 05/12/2026
 
-Comparação real: 16 versões online, duas contas, um administrador, zero pedidos e dez grades por modelo. O dry-run isolado selecionou somente `20261205000000_registrar_pagamento_pedidos.sql` e `20261205000100_motivos_visiveis_pedidos.sql`, com os mesmos hashes aprovados no Docker. Sem seed, roles ou configuração de Auth. As quatro versões de coleta/extensões continuam adiadas.
+Antes da promoção: 16 versões online, duas contas, um administrador, zero pedidos e dez grades por modelo. Aplicadas somente `20261205000000_registrar_pagamento_pedidos.sql` e `20261205000100_motivos_visiveis_pedidos.sql`, com os mesmos hashes aprovados no Docker: **18 versões online**. Sem seed, roles ou configuração de Auth. As quatro versões de coleta/extensões continuam adiadas.
 
-A revisão automática impediu a execução porque a mudança de assinatura do cancelamento exige primeiro atualizar a interface publicada. Nenhuma migração foi aplicada. Preparada uma interface compatível com os dois contratos, com verificação autenticada sem linhas e recusa segura de falhas de rede/permissão. `npm.cmd run github:preparar` gera o pacote. O próprio usuário publica o conteúdo de `site/`. `pagamentos:online -- conferir-publicacao` verifica os hashes de index/JS/CSS publicados; `-- aplicar` passa a exigir essa etapa antes da simulação/aplicação. Não contornar essa ordem nem liberar cancelamento sem motivo no banco novo.
+A revisão automática impediu a primeira tentativa porque a mudança de assinatura do cancelamento exigia atualizar a interface. Resolvido com interface compatível com os dois contratos, publicada pelo próprio usuário e conferida por comparação de 61 arquivos. Depois da confirmação do usuário, o plano isolado foi aplicado. `pagamentos:online -- conferir-publicacao` verifica index/JS/CSS; `-- aplicar` exige essa etapa antes da simulação/aplicação. Não contornar essa ordem nem liberar cancelamento sem motivo no banco novo.
 
-Após aplicar, comparar patrimônio e executar auditorias/teste transacional revertido, depois conferir o fluxo nas contas de teste do navegador hospedado. [Procedimento completo](PAGAMENTOS.md), [evidência operacional](evidencias/20261205_pagamentos_online.json). Registros seguintes são históricos.
+Nove auditorias/132 indicadores, recusas anônimas e CAPTCHA ausente/inválido aprovados. Teste SQL com claims simuladas e fixtures integralmente revertidas passou; funções coincidem com o Docker. Contas, permissões, catálogo/estoque, dados anteriores e sequência em 1/is_called=false preservados. Nenhum SMS/WhatsApp enviado. Navegador visitante publicado abriu catálogo real/tela de senha sem exceções. Falta conferir o percurso autenticado nas contas de teste do usuário. [Resultado e limites](PAGAMENTOS.md), [evidência operacional](evidencias/20261205_pagamentos_online.json), [navegador](evidencias/20261205_interface_publicada.json). Registros seguintes são históricos.
 
 ## Reinício dos pedidos de teste em 04/12/2026
 

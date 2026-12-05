@@ -143,6 +143,8 @@ async function conferir() {
   const e = estado(); assert.equal(e.pagamento, true); assert.equal(e.cancelamento_antigo, false);
   assert.deepEqual(e.versoes, nomes.map(n => n.slice(0, 14)).sort());
   assert.deepEqual(e.publicadas, ['public.atualizacoes_contas']);
+  evidencia.estado = e; evidencia.bancoOnlineAlterado = Boolean(evidencia.aplicacao);
+  evidencia.resultado = 'migrações aplicadas; conferência final em andamento'; salvar();
   const sqlFuncoes = `select p.oid::regprocedure::text assinatura,md5(pg_get_functiondef(p.oid)) definicao
     from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public'
     and p.proname in ('registrar_pagamento_pedido','cancelar_pedido','avancar_pedido') order by 1`;
@@ -157,6 +159,7 @@ async function conferir() {
     assert.ok(Object.values(r[0]).every(v => v === true), 'Auditoria online recusada: ' + nome);
     evidencia.auditorias[nome] = r[0];
   }
+  salvar();
   const recusas = [];
   for (const tabela of ['pedidos_clientes', 'itens_pedidos_clientes', 'atualizacoes_contas', 'entregas_pedidos', 'comprovantes_pedidos']) {
     const r = await fetch(publico.URL + '/rest/v1/' + tabela + '?select=*&limit=1', {
@@ -183,7 +186,14 @@ async function conferir() {
   assert.equal(aprovado.resultado, 'aprovado'); assert.equal(hash(teste), aprovado.sha256);
   const antesTeste = patrimonio();
   const contasAntes = consultar('select (select count(*) from auth.users) contas,(select count(*) from auth.sessions) sessoes')[0];
-  assert.equal(cli(['db','query','--remote=' + projeto,'--yes','--',teste], { json: false }).trim(), 'DO');
+  const saidaTeste = cli(['db','query','--remote=' + projeto,'--yes','--',teste], { json: false }).trim();
+  // A CLI local imprime DO; o gateway remoto retorna JSON com rows vazio.
+  // Erros SQL continuam recusados pelo exit code da CLI, sem interpretar avisos como instruções.
+  if (saidaTeste !== 'DO') {
+    const respostaTeste = JSON.parse(saidaTeste);
+    assert.ok(Array.isArray(respostaTeste.rows) && !respostaTeste.error, 'Resposta inesperada do teste SQL.');
+    assert.deepEqual(respostaTeste.rows, []);
+  }
   assert.deepEqual(patrimonio(), antesTeste, 'Teste SQL deve reverter todos os registros e preservar sequência.');
   assert.deepEqual(consultar('select (select count(*) from auth.users) contas,(select count(*) from auth.sessions) sessoes')[0], contasAntes);
   evidencia.testeTransacional = { aprovado: true, sha256: hash(teste), claimsSimuladas: true, fixturesRevertidas: true,
@@ -191,8 +201,10 @@ async function conferir() {
   evidencia.patrimonioDepois = patrimonio();
   if (evidencia.patrimonioAntes) assert.deepEqual(evidencia.patrimonioDepois, evidencia.patrimonioAntes, 'Atividade simultânea ou divergência: conferir antes de continuar.');
   evidencia.estado = e; evidencia.dadosComerciaisPreservados = Boolean(evidencia.patrimonioAntes);
-  evidencia.smsEnviados = 0; evidencia.publicacaoFrontend = false;
-  evidencia.resultado = 'banco online migrado e auditado; publicação e teste autenticado hospedado pendentes'; salvar();
+  evidencia.smsEnviados = 0; evidencia.publicacaoFrontend = Boolean(evidencia.publicacaoConferida);
+  evidencia.publicacaoPeloUsuario = Boolean(evidencia.publicacaoConferida);
+  evidencia.bancoOnlineAlterado = Boolean(evidencia.aplicacao);
+  evidencia.resultado = 'banco online migrado e auditado; interface publicada e conferida; teste autenticado hospedado pendente'; salvar();
 }
 async function executar(modo) {
   assert.ok(['simular','aplicar','conferir','conferir-publicacao'].includes(modo), 'Use simular, aplicar, conferir ou conferir-publicacao.');
@@ -215,7 +227,7 @@ async function executar(modo) {
       assert.equal(r.target.project_ref, projeto);
       evidencia.aplicacao = { data: new Date().toISOString(), migracoes: novas, semSeeds: true, semAuth: true }; salvar();
     }
-    await conferir(); console.log('Banco online: pagamento/motivos auditados e dados anteriores preservados. Publicação do site ainda necessária.');
+    await conferir(); console.log('Banco online: pagamento/motivos auditados e dados anteriores preservados. Interface publicada e conferida; falta a conferência autenticada no navegador.');
   }
   if (modo === 'conferir-publicacao') { await conferirPublicacao(); console.log('Interface de transição publicada e conferida.'); }
   if (modo === 'conferir') { await conferir(); console.log('Banco online conferido.'); }

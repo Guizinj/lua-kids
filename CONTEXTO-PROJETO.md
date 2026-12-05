@@ -1,12 +1,12 @@
 # Lua Kids · estado atual e continuidade
 
-Atualizado em 05/12/2026 após a preparação da migração online. O banco online permanece com 16 migrações; aguarda a publicação da interface de transição pelo usuário. Evidências técnicas e migrações preservadas.
+Atualizado em 05/12/2026 após a migração online de pagamento e motivos. Banco online com 18 migrações; interface publicada pelo usuário e conferida. Nove auditorias/132 indicadores e teste SQL transacional hospedado aprovados; patrimônio, contas e sequência preservados. Conferência autenticada nas contas do usuário ainda pendente.
 
 ## Escopo autorizado e preferências
 
 - Usuário autorizou avançar da versão local para o online, mantendo ou melhorando segurança.
 - O próprio usuário publica o GitHub Pages. Não fazer commit, push, deploy ou publicação por inferência.
-- Primeira aplicação das duas migrações de pagamento foi bloqueada pela revisão automática por incompatibilidade com o site publicado. Nenhuma escrita remota ocorreu. Antes de reaplicar, publicar e conferir a interface compatível; não contornar a recusa nem restaurar cancelamento sem motivo após a mudança.
+- Primeira tentativa das duas migrações de pagamento foi bloqueada pela revisão automática por incompatibilidade com o site antigo. Resolvido publicando/conferindo primeiro a interface compatível, após confirmação do usuário. Só então as duas versões foram aplicadas. Não restaurar cancelamento sem motivo nem remover a exigência de pagamento.
 - Limpeza periódica automática de comprovantes foi adiada pelo usuário. Não ativá-la por inferência.
 - Evitar confirmações repetidas para trabalho reversível já autorizado. Preservar estoque, contas, histórico e visual ao implementar melhorias.
 - Não enviar mensagens de WhatsApp automaticamente. A abertura da conversa não comprova envio nem contato e nunca registra pagamento.
@@ -45,7 +45,7 @@ Modos legados explicitamente demonstrativos permanecem separados do fluxo real; 
 
 [Conferência comercial](supabase/evidencias/20261205_apresentacao_local.json): telas de visitante, acesso/cadastro/recuperação, conta/endereço, catálogo/produto, favoritos, sacola, fechamento, pedido, painel e diálogos; 390/1440 pixels. Segurança, dados e numeração anteriores preservados.
 
-## Pagamento, correções e cancelamento · somente local
+## Pagamento, correções e cancelamento · local e online
 
 Confirmação da loja reserva estoque e deixa pagamento pendente. Cliente combina pagamento pelo WhatsApp; administrador registra recebimento após conferir o banco. Preparação e novos avanços ficam bloqueados no frontend e no banco enquanto pendente.
 
@@ -54,7 +54,7 @@ Confirmação da loja reserva estoque e deixa pagamento pendente. Cliente combin
 - Recebimento possível em confirmado/preparando/enviado/entregue para regularizar legados; nunca inferir pagamento pelo status.
 - Desfazer somente confirmado e pago, antes de preparar, com motivo significativo de até 500 caracteres.
 - Motivo/data da última correção visíveis à cliente somente enquanto o pedido ativo estiver pendente, conforme escolha explícita do usuário. Novo recebimento ou cancelamento limpa o snapshot público e preserva auditoria privada.
-- Cancelamento exige motivo visível à cliente. Local usa cancelar_pedido(p_administrador_id,p_pedido_id,p_motivo); assinatura antiga removida só no Docker. Online mantém chamada antiga de dois argumentos até sua promoção.
+- Cancelamento exige motivo visível à cliente. Docker e online usam cancelar_pedido(p_administrador_id,p_pedido_id,p_motivo); assinatura antiga removida nos dois bancos.
 - Repetição não duplica recebimento/devolução; conflito não sobrescreve outra operação.
 - Cancelamento pago preserva recebimento e orienta atendimento de eventual devolução, sem devolver dinheiro automaticamente.
 - Comprovante de despacho permanece separado do pagamento. Sem integração financeira ou upload de comprovante de pagamento.
@@ -62,7 +62,7 @@ Confirmação da loja reserva estoque e deixa pagamento pendente. Cliente combin
 - Guarda local: flag true injetada por servidor.mjs --login-local com catálogo real. Online: origem/projeto/CAPTCHA exatos e conferência das seis colunas novas com limit(0), sob sessão, antes da ativação. Até migrar, mantém contrato anterior; rede/permissão não permitem fallback.
 - [Guia](supabase/PAGAMENTOS.md), [evidência de pagamento/motivos](supabase/evidencias/20261205_motivos_local.json).
 
-## Contato iniciado pela cliente · somente local
+## Contato iniciado pela cliente · local e online
 
 Após registro bem-sucedido, inclusive recuperação de envio, abre diálogo com WhatsApp como ação principal. Continuar no site, Escape e navegação permanecem disponíveis. A cliente escolheu botão principal e lembrete, sem exigir clique para navegar.
 
@@ -73,15 +73,15 @@ Pedido aguardando não é apresentado como confirmado. Pago/cancelado têm conta
 Dialogo abre uma vez após conclusão da navegação: não consumir a apresentação numa renderização Realtime que antecede o hashchange, pois o roteador fecharia o diálogo logo depois. Recarga/Realtime não reabrem; lembrete permanece no pedido pendente.
 [Evidência](supabase/evidencias/20261205_contato_pedido_local.json).
 
-## Online existente e promoção pendente
+## Online e promoção concluída
 
 Projeto de desenvolvimento emzmtlpibcripzhzgrgx, origem autorizada https://guizinj.github.io/lua-kids/. Acesso usa celular brasileiro e senha; código para cadastro/recuperação. Turnstile real e Twilio Verify ficam nos serviços; segredos não entram no frontend.
 
 Pelos últimos registros, catálogo/fotos, contas/pedidos, reserva/cancelamento/andamento, entregas, Realtime e comprovantes privados já estavam habilitados no desenvolvimento online. Usuário confirmou pedidos/andamento sem F5 e funcionamento dos comprovantes. Não equivale a novo teste automatizado de todos os cenários hospedados.
 
-As melhorias locais de pagamento, motivos públicos e diálogo destacado ainda não foram promovidas. Não copiar config.toml do Docker para a nuvem, nem executar migrações pendentes em bloco sem plano/revisão. As quatro migrações de coleta/extensões também são uma etapa separada e adiada.
+Pagamento, motivos públicos e diálogo destacado promovidos ao online após publicação pelo usuário e comparação dos 61 arquivos de interface. Aplicadas somente 20261205000000 e 20261205000100, totalizando 18 online/22 locais. Não copiar config.toml do Docker para a nuvem, nem executar migrações pendentes em bloco sem plano/revisão. As quatro migrações de coleta/extensões continuam separadas e adiadas.
 
-Migração preparada: `npm.cmd run pagamentos:online -- simular` seleciona somente duas versões, sem seed/roles/Auth. `npm.cmd run github:preparar` entrega os arquivos públicos para o usuário publicar o conteúdo de site/. Depois `pagamentos:online -- conferir-publicacao` e `-- aplicar`: verificação de hashes publicados obrigatória antes de qualquer aplicação. Backup comercial ignorado pelo Git; auditorias, teste transacional revertido e comparação de patrimônio depois. Evidência `supabase/evidencias/20261205_pagamentos_online.json`. Teste SQL local aprovado sem consumir LK-1. Não há teste positivo autenticado hospedado desta versão ainda.
+Operação: `npm.cmd run pagamentos:online -- simular` agora não deve selecionar migrações. `-- conferir-publicacao` verifica hashes; `-- aplicar` exige essa publicação antes de qualquer aplicação. `-- conferir` audita o banco e executa teste SQL com fixtures revertidas. Backup comercial ignorado pelo Git; patrimônio comparado e preservado. Evidência `supabase/evidencias/20261205_pagamentos_online.json`; duas contas, um administrador, zero pedidos e próximo LK-1 preservados no momento da conferência. CLI remota retorna JSON com rows vazio para DO, ao contrário do texto local; leitor aceita os dois formatos, erros SQL continuam recusados pelo exit code. Navegador visitante publicado passou sem exceções (`20261205_interface_publicada.json`). Não há teste positivo autenticado do navegador hospedado desta versão ainda.
 
 Comprovantes online: bucket privado comprovantes-despacho, função existente e origem https://guizinj.github.io. Interface limita 1 MB; limite HTTP hospedado acima disso teve timeout inconclusivo, enquanto Docker recusou. Não declarar essa limitação encerrada. [Estado online](supabase/ONLINE-DESENVOLVIMENTO.md), [comprovantes](supabase/COMPROVANTES.md).
 

@@ -1,0 +1,12 @@
+{
+  "data": "2026-12-05T16:35:13.140Z",
+  "resultado": "aprovado",
+  "escopo": "Navegador isolado, visitante, catálogo e tela de senha; sem login ou operações de pedido",
+  "ambiente": "online",
+  "produtos": 3,
+  "contaVazia": true,
+  "pagamentoConfigurado": true,
+  "semFaixaDeTeste": true,
+  "excecoes": 0,
+  "smsEnviados": 0
+}

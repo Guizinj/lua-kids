@@ -1,12 +1,22 @@
 # Pagamento manual e migração online
 
-Implementado e testado em 05/12/2026 no Docker. **Banco online ainda não migrado.** As notas locais abaixo registram a implementação; esta seção descreve a promoção atual.
+Implementado e testado em 05/12/2026 no Docker. **Promovido ao online em 05/12/2026**, após a publicação da interface compatível pelo usuário. Banco online com 18 migrações; quatro versões de coleta/extensões continuam adiadas.
+
+## Resultado da promoção
+
+Os 61 arquivos de index/JS/CSS publicados coincidiram com a versão testada. Aplicadas somente as duas migrações de pagamento/motivos, sem seed, roles ou configuração de Auth. Nove auditorias somaram 132 indicadores verdadeiros. Recusas anônimas e CAPTCHA ausente/inválido conferidos. Funções de pagamento, cancelamento e avanço coincidem com as testadas no Docker.
+
+Teste SQL transacional no banco hospedado aprovado: identidade, isolamento A/B, pendência, repetição, versão antiga, correção com motivo, cancelamento, estoque, sessão inexistente e administrador revogado. Fixtures integralmente revertidas; contas e sessões anteriores preservadas. Patrimônio comercial idêntico ao anterior: duas contas, um administrador, zero pedidos, estoque preservado e sequência em 1/is_called=false. Nenhum SMS, e-mail ou WhatsApp enviado. Backup comercial privado registrado na evidência, fora do Git.
+
+A primeira conferência parou apenas por esperar a saída textual `DO` usada pela CLI local; a remota retornou JSON com linhas vazias após executar o teste com sucesso. Corrigida a leitura desse resultado, sem alterar SQL ou permissões. A conferência completa seguinte passou.
+
+[Evidência da migração](evidencias/20261205_pagamentos_online.json). [Navegador publicado](evidencias/20261205_interface_publicada.json): visitante, catálogo real e tela de senha sem exceções, sem login nem escrita de pedidos. **Conferir agora com as contas de teste no site publicado:** pedido, convite WhatsApp, confirmação/reserva, pendência, recebimento/correção, preparação/entrega, cancelamento com motivo e Realtime. O teste SQL usa claims simuladas e não comprova esse percurso autenticado no navegador. Usar Ctrl+F5 nas abas já abertas.
 
 ## Promoção em duas etapas — 05/12/2026
 
 Comparação real confirmou 22 migrações locais e 16 online, duas contas/um administrador online, zero pedidos e dez grades por modelo. Somente `20261205000000` e `20261205000100` entram na promoção. As quatro migrações de coleta/extensões continuam adiadas. Nada do Auth/OTPs/CAPTCHA/Twilio local é copiado.
 
-A primeira aplicação foi recusada pela revisão automática: remover `cancelar_pedido(uuid,uuid)` antes de publicar a interface compatível poderia quebrar o cancelamento no site antigo. A ação não foi executada; não houve alteração remota nem afrouxamento de permissões.
+A primeira tentativa foi recusada pela revisão automática: remover `cancelar_pedido(uuid,uuid)` antes de publicar a interface compatível poderia quebrar o cancelamento no site antigo. Aquela tentativa não foi executada. O bloqueio foi resolvido pela publicação e conferência da interface antes da aplicação, sem afrouxar permissões.
 
 A interface de transição consulta as seis colunas novas com `limit(0)` sob a sessão atual. Até existirem, continua com o contrato anterior. Somente o erro de coluna ausente `42703` permite essa compatibilidade; falhas de rede/401/403 não liberam operações. Ao confirmar o novo contrato, não volta ao antigo naquela página. Uma ação administrativa aberta antes da troca é descartada e pede nova conferência; a releitura traz situação/motivo/versionamento novos. O banco continua sendo a autoridade, independentemente de flags editadas no navegador.
 
@@ -39,12 +49,12 @@ Esta mudança não adiciona tabela/RPC/campo ou permissão. Abrir o WhatsApp nã
 
 ## Melhoria de motivos e acompanhamento — 05/12/2026
 
-- **Estoque reservado** fica como informação discreta na identificação administrativa do pedido, fora dos botões de ação. O bloco Pagamento pendente mostra apenas a situação. O acompanhamento da cliente mostra **Confirmado · Aguardando pagamento** e registra o recebimento com data/hora.
+- **Estoque reservado** fica como informação discreta na identificação administrativa do pedido, fora dos botões de ação. A situação do pagamento permanece no cabeçalho e no acompanhamento; o bloco separado **Pagamento** foi removido da cliente e do administrador. O acompanhamento da cliente mostra **Confirmado · Aguardando pagamento** e registra o recebimento com data/hora.
 - A correção de recebimento continua exigindo motivo de até 500 caracteres. O diálogo avisa que o texto será mostrado à cliente. Apenas a última correção fica visível enquanto o pedido estiver ativo e o pagamento pendente. Registrar recebimento novamente limpa motivo/data públicos; cancelar o pedido também limpa essa indicação. A auditoria privada é preservada.
 - Cancelar pedido exige motivo significativo de até 500 caracteres, visível no acompanhamento da cliente e na prévia de WhatsApp do pedido cancelado. Não existe rota de cancelamento sem motivo no Docker. Cancelamentos repetidos recuperam o primeiro resultado; motivo diferente recebe conflito e nunca sobrescreve o original.
 - A cobrança demonstrativa no WhatsApp usa o subtotal histórico dos produtos. Caruaru informa entrega gratuita; outros destinos informam transporte cobrado à parte, com valor a combinar. Texto continua editável/restaurável; não há envio automático.
 - Migração adicional `20261205000100_motivos_visiveis_pedidos.sql`. Novos campos públicos, protegidos pelas permissões do pedido: `pagamento_correcao_motivo`, `pagamento_corrigido_em`, `cancelamento_motivo`. O cancelamento privado recebe uma cópia do motivo. Notas privadas antigas não são copiadas retroativamente.
-- No Docker, a RPC passa a ser `cancelar_pedido(p_administrador_id, p_pedido_id, p_motivo)`, com sessão durável válida, administrador ativo e transação/travas existentes. A assinatura antiga foi removida. A chamada do frontend online mantém os dois argumentos anteriores; os campos novos são consultados apenas com a funcionalidade local habilitada.
+- A RPC é `cancelar_pedido(p_administrador_id, p_pedido_id, p_motivo)`, com sessão durável válida, administrador ativo e transação/travas existentes. A assinatura antiga foi removida no Docker e no online. O frontend consulta os campos novos após conferir o contrato migrado.
 - Teste atualizado: `npm.cmd run testar:pagamento-local`. Evidência da melhoria: `supabase/evidencias/20261205_motivos_local.json`. Inclui isolamento A/B, escrita direta negada, motivos vazios/longos, conflito, repetição, texto escapado, recarga, realtime, edição/restauração de mensagens e telas em 390/1440 pixels.
 
 As descrições abaixo documentam a primeira etapa; esta atualização prevalece sobre a indicação anterior de motivo exclusivamente privado.
@@ -78,4 +88,4 @@ O registro não cobra, calcula frete, valida Pix ou consulta banco financeiro. N
 
 `npm.cmd run testar:pagamento-local` usa produtos e pedidos próprios, sessões de teste locais e navegadores isolados. Não envia SMS ou mensagens de WhatsApp. Confere permissões, versões, operações repetidas, correção, legados, cancelamento, telas, recarga, realtime, troca de conta/pedido e larguras 390/1440. Remove somente as fixtures da rodada e compara os dados anteriores. Se nenhum outro pedido consumir numeração durante a rodada, restaura a posição anterior da sequência com conferência e trava.
 
-Resultado automatizado: `supabase/evidencias/20261205_pagamento_local.json`. A aprovação visual/operacional pelo usuário permanece uma etapa separada. A publicação online exige autorização posterior para aplicar a migração, habilitar a configuração e testar naquele ambiente.
+Resultado automatizado inicial: `supabase/evidencias/20261205_pagamento_local.json`. Promoção online documentada acima, autorizada pelo usuário e concluída após sua publicação. A aprovação visual/operacional autenticada pelo usuário permanece uma etapa separada.
