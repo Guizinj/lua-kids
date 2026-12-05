@@ -47,7 +47,7 @@
           ><div
             ><p class="eyebrow">Nossa seleção</p
             ><h2 id="selection-title">Lua Kids Atacado.</h2
-            ><p>Conheça as grades e encontre os próximos favoritos da sua loja.</p></div
+            ><p>Confira os modelos, tamanhos e valores por grade.</p></div
           ><a class="text-link" href="#/catalogo">Ver tudo</a></div
         ><div class="category-tabs" aria-label="Categorias"
           >${categorias
@@ -60,11 +60,10 @@
       >
       <section class="split-banner"
         ><div
-          ><p class="eyebrow">Sua loja, cheia de possibilidades</p
-          ><h2>Escolha as grades.<br />O encanto vem junto.</h2
+          ><p class="eyebrow">Como comprar</p
+          ><h2>Moda infantil<br />em grades completas.</h2
           ><p
-            >Uma unidade de cada tamanho, cores conforme o modelo e um atendimento próximo para acompanhar a
-            sua compra.</p
+            >Escolha seus modelos, complete o mínimo de 10 peças e fale com a Lua Kids pelo WhatsApp para combinar o pagamento e a entrega.</p
           ><a class="text-link" href="#/como-comprar"
             >Entenda como comprar ${montarIcone('arrow')}</a
           ></div
@@ -72,7 +71,7 @@
           ><div><strong>10</strong><span>peças no pedido mínimo</span></div
           ><div><strong>100%</strong><span>grades completas</span></div></div
         ></section
-      >${LuaKids.depoimentos.montarDepoimentos()}</div
+      ></div
     >`;
   }
   LuaKids.inicio = { montarInicio };

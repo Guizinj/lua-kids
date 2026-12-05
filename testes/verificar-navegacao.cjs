@@ -762,14 +762,9 @@ const errors = [],
   );
   await screenshot('lua-kids-tabela-pedidos-mobile.png', false);
   await route('');
-  await evaluate(
-    'document.querySelector(".depoimentos").scrollIntoView({behavior:"instant",block:"start"})',
-  );
-  await tap('[data-action=depoimentos-rolar][data-step="1"]');
-  await delay(500);
   await check(
-    'document.querySelector(".lista-depoimentos").scrollLeft>0',
-    'depoimentos navegam por toque nas setas',
+    '!document.querySelector(".depoimentos")',
+    'loja não apresenta depoimentos fictícios',
   );
   await route('catalogo');
   await set('#search', 'Musseline', 'input');

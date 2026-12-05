@@ -5,10 +5,12 @@ const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { createHash, randomUUID } = require('node:crypto');
 const raiz = path.resolve(__dirname, '..');
-const pacote = path.join(raiz, '.cache/vercel', randomUUID(), 'Lua-Kids-vercel');
+const github = process.argv.includes('--github-pages');
+const nomePacote = github ? 'Lua-Kids-github-pages' : 'Lua-Kids-vercel';
+const pacote = path.join(raiz, '.cache/publicacao', randomUUID(), nomePacote);
 const pastaSaida = path.join(raiz, 'deploy');
-const temporario = path.join(pastaSaida, 'Lua-Kids-vercel-' + randomUUID() + '.zip');
-const destino = path.join(pastaSaida, 'Lua-Kids-vercel.zip');
+const temporario = path.join(pastaSaida, nomePacote + '-' + randomUUID() + '.zip');
+const destino = path.join(pastaSaida, nomePacote + '.zip');
 const arquivos = [];
 function copiar(relativo) {
   const origem = path.join(raiz, relativo), entrada = fs.lstatSync(origem);
@@ -29,11 +31,31 @@ function copiar(relativo) {
 function escrever(nome, texto) { fs.writeFileSync(path.join(pacote, nome), texto, 'utf8'); }
 try {
   for (const relativo of ['index.html', 'js', 'estilos', 'recursos']) copiar(relativo);
-  escrever('vercel.json', JSON.stringify({
+  if (!github) escrever('vercel.json', JSON.stringify({
     $schema: 'https://openapi.vercel.sh/vercel.json',
     framework: null, installCommand: '', buildCommand: '', outputDirectory: 'site',
   }, null, 2) + '\n');
-  escrever('COMECE-AQUI.txt', `LUA KIDS — PACOTE PARA VERCEL
+  escrever('COMECE-AQUI.txt', github ? `LUA KIDS — ATUALIZAÇÃO DO GITHUB PAGES
+
+1. Extraia o ZIP. Abra a pasta site/ dentro de Lua-Kids-github-pages/.
+2. Publique o CONTEÚDO de site/ na raiz usada pelo seu GitHub Pages.
+   index.html, js/, estilos/ e recursos/ precisam ficar juntos, preservando as pastas.
+3. Destino autorizado: https://guizinj.github.io/lua-kids/ .
+4. Aguarde a publicação terminar e abra a loja com Ctrl+F5.
+5. Avise que publicou para concluir a migração do banco com a conferência automática.
+
+Esta interface funciona antes e depois da migração de pagamento/motivos.
+Enquanto o banco usar o contrato anterior, mantém o fluxo anterior de pedidos.
+Após migrar, ativa pagamento manual, motivos visíveis e convite de WhatsApp.
+Uma confirmação aberta antes da troca é descartada e pede nova conferência.
+Falha de rede/permissão não é interpretada como contrato antigo.
+Não publique uma versão antiga por cima depois de concluir a migração.
+
+Somente site/ é público. COMECE-AQUI.txt e manifesto.json são instruções de entrega.
+Este ZIP não contém banco, Docker, senhas, chaves secretas, ferramentas ou dados locais.
+Não aplica migração, não publica sozinho e não envia SMS ou WhatsApp.
+Pagamento continua manual, após o administrador conferir o recebimento no banco da loja.
+` : `LUA KIDS — PACOTE PARA VERCEL
 
 1. Extraia o ZIP inteiro. A pasta Lua-Kids-vercel contém vercel.json e site/.
 2. Publique ESSA PASTA RAIZ, onde está vercel.json. Não publique o ZIP diretamente.
@@ -70,7 +92,9 @@ Quando tiver o endereço fixo da Vercel (ou domínio próprio):
 Não colocar Auth Token da Twilio, Secret key do Turnstile ou chave secreta
 do Supabase nos arquivos públicos. Não usar códigos/chaves de teste do Docker online.
 
-Esta versão é de avaliação. Realtime e comprovantes online continuam pendentes.
+Realtime e comprovantes estão habilitados no GitHub Pages autorizado.
+Pagamento/motivos exigem o novo contrato no banco; a interface verifica antes de ativar.
+O pacote para outro domínio continua exigindo a autorização exata descrita acima.
 Nenhuma publicação, conta, pedido ou SMS real foi feito ao gerar este ZIP.
 Rotas usam #; não é necessário redirecionar todos os arquivos para index.html.
 
@@ -79,7 +103,8 @@ https://vercel.com/docs/project-configuration/vercel-json
 https://vercel.com/docs/cli/deploy
 https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/
 `);
-  escrever('manifesto.json', JSON.stringify({ geradoEm: new Date().toISOString(), finalidade: 'Pacote estático Vercel, sem publicação', arquivos }, null, 2) + '\n');
+  escrever('manifesto.json', JSON.stringify({ geradoEm: new Date().toISOString(),
+    finalidade: github ? 'Pacote estático GitHub Pages, sem publicação' : 'Pacote estático Vercel, sem publicação', arquivos }, null, 2) + '\n');
   fs.mkdirSync(pastaSaida, { recursive: true });
   if (process.platform === 'win32') {
     execFileSync('powershell.exe', ['-NoProfile', '-Command',
@@ -88,12 +113,13 @@ https://developers.cloudflare.com/turnstile/additional-configuration/hostname-ma
       env: { ...process.env, LUA_KIDS_VERCEL_PASTA: pacote, LUA_KIDS_VERCEL_ZIP: temporario },
     });
   } else {
-    execFileSync('zip', ['-qr', temporario, 'Lua-Kids-vercel'], { cwd: path.dirname(pacote), stdio: 'pipe', timeout: 60000 });
+    execFileSync('zip', ['-qr', temporario, nomePacote], { cwd: path.dirname(pacote), stdio: 'pipe', timeout: 60000 });
   }
   fs.renameSync(temporario, destino);
-  console.log('Pacote pronto: deploy/Lua-Kids-vercel.zip');
-  console.log('Site estático com vercel.json e instruções. Login na Vercel exige autorizar seu futuro domínio.');
+  console.log('Pacote pronto: deploy/' + nomePacote + '.zip');
+  console.log(github ? 'Publique o conteúdo de site/ na raiz do GitHub Pages; depois confira antes de migrar o banco.'
+    : 'Site estático com vercel.json e instruções. Login na Vercel exige autorizar seu futuro domínio.');
 } catch (erro) {
-  console.error('Não foi possível preparar o ZIP Vercel:', erro.code || erro.message);
+  console.error('Não foi possível preparar o ZIP de publicação:', erro.code || erro.message);
   process.exitCode = 1;
 }

@@ -49,7 +49,7 @@
               >${montarIcone('heart')}</button
             ></div
           >${imagens.length > 1 ? `<div class="fotos-produto" role="group" aria-label="Fotos do produto">${imagens.map((foto, i) => `<button type="button" data-action="produto-foto" data-id="${id}" data-indice="${i}" aria-label="Ver foto ${i + 1} de ${escaparHTML(p.name)}" aria-pressed="${indice === i}"><img src="${caminhoImagem(foto.image)}" alt="${escaparHTML(foto.alt)}" width="70" height="80"></button>`).join('')}</div>` : ''}<p class="small-print"
-            >${p.real ? 'Fotos do produto fornecidas pela loja. ' + (p.corUnica ? 'Modelo de cor única.' : 'As cores são enviadas de forma sortida.') : 'Imagem gerada para demonstração. O catálogo real e as fotos serão fornecidos pela loja.'}</p
+            >${p.real ? (p.corUnica ? 'Modelo de cor única, conforme a foto.' : 'As cores são enviadas de forma sortida, conforme a disponibilidade.') : 'Imagem gerada para demonstração. O catálogo real e as fotos serão fornecidos pela loja.'}</p
           ></div
         ><div class="detail-copy"
           ><p class="eyebrow"
@@ -76,7 +76,7 @@
           >${LuaKids.cores.montarCores(p.colors, false, p.corUnica, p.id)}<p class="aviso-cores"
             >${LuaKids.cores.obterAvisoCores(p)}</p
           ><div class="notice rose"
-            ><strong>Um detalhe importante:</strong> ${p.corUnica ? 'este modelo tem cor única, conforme a foto.' : 'as cores são sortidas e não podem ser escolhidas.'}${p.real ? '' : ' A foto é ilustrativa.'}</div
+            ><strong>Cores:</strong> ${p.corUnica ? 'este modelo tem cor única, conforme a foto.' : 'as cores são sortidas e não podem ser escolhidas.'}${p.real ? '' : ' A foto é ilustrativa.'}</div
           ><div class="purchase-row"
             ><div class="quantity"
               ><button
@@ -102,7 +102,7 @@
             >${montarIcone('box')} ${stock} grades disponíveis${p.real ? '.' : ' no estoque demonstrativo.'}</p
           ><p class="detail-info"
             >${montarIcone('shield')} Pedido mínimo: 10 peças, combinando grades completas.</p
-          ><hr class="form-divider" /><h3>Detalhes que fazem a diferença</h3
+          ><hr class="form-divider" /><h3>Informações do produto</h3
           ><ul class="details-list"
             >${p.details.map((detail) => `<li>${escaparHTML(detail)}</li>`).join('')}</ul
           ><a class="text-link" href="#/como-comprar"
@@ -112,7 +112,7 @@
       >${relacionados.length ? `<section class="section" style="border-top:1px solid var(--line)"
         ><div class="section-heading"
           ><div
-            ><h2>Para completar a sua seleção.</h2><p>Mais delicadeza para a sua loja.</p></div
+            ><h2>Outros modelos</h2><p>Confira mais opções em grades completas.</p></div
           ></div
         ><div class="product-grid"
           >${relacionados.map(montarCartaoProduto).join('')}</div

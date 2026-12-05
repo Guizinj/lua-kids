@@ -78,6 +78,13 @@
   "alteracao": "Somente ORIGENS_LOJA na função existente; nenhuma migração, publicação de função ou alteração de Auth.",
   "frontendPublicadoPeloAgente": false,
   "smsEnviados": 0,
+  "conferenciaUsuario": {
+    "data": "2026-12-04",
+    "resposta": "funcionou ok",
+    "origem": "relato do usuário após roteiro de teste no site online",
+    "interfaceAceita": true,
+    "limite": "Conferência geral, sem detalhamento de ações, formatos ou aparelhos; coleta periódica e limite HTTP acima de 1 MB permanecem pendentes."
+  },
   "frontend": {
     "revisao": "20261204-5",
     "realtimeHabilitado": true,
@@ -86,10 +93,10 @@
   },
   "testes": {
     "local": "Bateria de comprovantes aprovada, API e interface em dois navegadores; seletor aberto por clique no apoio do teste.",
-    "online": "Teste autenticado com fixtures pr?prias aprovado, com limite HTTP acima de 1 MB inconclusivo por timeout.",
+    "online": "Teste autenticado com fixtures próprias aprovado, com limite HTTP acima de 1 MB inconclusivo por timeout.",
     "modulos": 51,
     "acesso": "SDK simulado aprovado",
-    "zip": "Manifestos e hashes iguais ?s fontes."
+    "zip": "Manifestos e hashes iguais às fontes."
   },
   "pacotes": [
     {

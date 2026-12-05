@@ -8,7 +8,7 @@
   const LuaKids = window.LuaKids;
   const { selecionar, escaparHTML, formatarDinheiro, somenteDigitos } = LuaKids.utilitarios;
   const { obterEstado } = LuaKids.armazenamento;
-  const { WHATSAPP_LOJA, ROTULOS_STATUS } = LuaKids.configuracao;
+  const { WHATSAPP_LOJA } = LuaKids.configuracao;
   const { montarIcone } = LuaKids.icones;
   let mensagemSugerida = '', destinatario = '';
 
@@ -24,6 +24,13 @@
       entregue: `Seu pedido ${numero} foi entregue! Obrigada por comprar na Lua Kids! 💕`,
       cancelado: `Seu pedido ${numero} foi cancelado. Para esclarecer os detalhes, fale com a gente.`,
     };
+    if (LuaKids.autenticacao.pagamentosHabilitados && pedido.payment) {
+      mensagens.confirmado = pedido.payment.status === 'pago'
+        ? `Confirmamos o recebimento do pagamento do seu pedido ${numero}! O próximo passo é a preparação. 💕`
+        : `Seu pedido ${numero} foi confirmado! O valor dos produtos é ${formatarDinheiro(pedido.total)}. ${pedido.delivery.type === 'local' ? 'A entrega em Caruaru é gratuita.' : 'Para entrega fora de Caruaru, o transporte é cobrado à parte; o valor será combinado por aqui.'} Vamos combinar o pagamento? 💕`;
+      if (pedido.cancellation?.reason) mensagens.cancelado = `Seu pedido ${numero} foi cancelado. Motivo: ${pedido.cancellation.reason}`;
+      if (pedido.payment.status === 'pago') mensagens.cancelado += ' Como há pagamento registrado, vamos combinar eventual devolução pelo atendimento.';
+    }
     if (pedido.status !== 'enviado') return introducao + (mensagens[pedido.status] || `Confira o andamento do seu pedido ${numero} com a loja.`);
     const envios = {
       local: `Seu pedido ${numero} saiu para entrega com nossa equipe. A entrega em Caruaru é gratuita.`,
@@ -61,24 +68,29 @@
   }
 
   /**
-   * Mostra um aviso de demonstração fora da mensagem administrativa, pronta para aprovação. O
-   * WhatsApp só é aberto se a pessoa clicar no link; o acompanhamento ainda é local.
+   * Prepara atendimento manual a partir do pedido da sessão atual. A demonstração
+   * mantém identificação própria; pedidos reais nunca recebem rótulo de teste.
    */
   function mostrarMensagemWhatsApp(id, kind) {
+    if (!['shipping', 'order'].includes(kind)) return;
     const order = kind === 'shipping' && LuaKids.administracao?.ativo ? LuaKids.administracao.obterPedido(id) : kind === 'order' && LuaKids.pedidosConta?.ativo
       ? LuaKids.pedidosConta.obterPedido(id) : obterEstado().orders.find(o => o.id === id);
     if (!order) return;
     const admin = kind === 'shipping';
+    if (order.real) {
+      const conta = LuaKids.autenticacao.obterConta();
+      if (!conta.id || (admin ? !LuaKids.administracao.obterSituacao().acesso
+        : order.customer.id !== LuaKids.autenticacao.chavePerfil(conta.id))) return;
+    }
     let text = admin
       ? montarAviso(order)
       : `DEMONSTRAÇÃO LUA KIDS — não é uma compra real\n\nOlá! Quero avaliar o pedido ${order.id}.\nCliente: ${order.customer.name}\n\n${order.items.map((item) => `${item.quantity} grade(s) de ${item.name} — ${LuaKids.utilitarios.formatarUnidadesModelo(item, item.quantity * item.sizes.length)} — ${formatarDinheiro(item.price * item.quantity)}\nTamanhos: ${item.sizes.join(' / ')} · 1 unidade por tamanho${item.tipoUnidade === 'conjunto' ? '\n' + item.pecasPorUnidade + ' peças por conjunto; cada conjunto conta como 1 peça no mínimo.' : ''}${item.fabric ? '\nTecido: ' + item.fabric + (item.premium ? ' · Premium' : '') : ''}${item.colors?.length ? '\nCores do modelo: ' + item.colors.map((cor) => cor.name).join(', ') + '\n' + LuaKids.cores.obterAvisoCores(item) : ''}`).join('\n')}\n\nTotal: ${order.pieces} peças\nSubtotal dos produtos: ${formatarDinheiro(order.total)}\nEntrega: ${order.delivery.fee === 0 ? 'grátis em Caruaru/PE' : 'a combinar, por conta do cliente'}\nDestino: ${order.customer.city}/${order.customer.uf}\n\nPagamento e disponibilidade a confirmar com a loja.`;
-    if (order.real) text = text.replace('DEMONSTRAÇÃO LUA KIDS', LuaKids.autenticacao.ambiente === 'online' ? 'TESTE ONLINE LUA KIDS' : 'TESTE LOCAL LUA KIDS')
-      .replace('Cliente: ', `Status: ${ROTULOS_STATUS[order.status]}\nCliente: `);
+    if (order.real && !admin) text = LuaKids.contatoPedido.montarMensagem(order);
     const telefone = String(order.customer.phone);
     destinatario = admin ? (telefone.trim().startsWith('+') ? '' : '55') + somenteDigitos(telefone) : WHATSAPP_LOJA;
     mensagemSugerida = text;
     selecionar('#message-dialog').innerHTML =
-      `<h2 id="message-title">Mensagem pronta, com você no controle.</h2><div class="notice">Esta é uma demonstração. Nenhuma mensagem é enviada automaticamente.${admin ? ' Os clientes de exemplo têm números fictícios. O texto abaixo simula o atendimento real para aprovação.' : ''}</div><label class="visually-hidden" for="message-text">Texto da mensagem</label><textarea id="message-text">${escaparHTML(text)}</textarea><button class="text-link restaurar-mensagem" type="button" data-action="message-restore">Restaurar texto sugerido</button><div class="dialog-actions"><button class="button secondary" data-action="message-close">Voltar</button><a id="message-whatsapp" class="button" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ${montarIcone('arrow')}</a></div><p class="small-print">Edite antes de abrir. O envio é manual no WhatsApp. Nesta prévia, os dados do pedido são consultados somente neste navegador.</p>`;
+      `<h2 id="message-title">${admin ? 'Preparar aviso à cliente' : 'Mensagem para a Lua Kids'}</h2>${order.real ? '' : '<div class="notice">Pedido de demonstração. Não envie a mensagem para números fictícios.</div>'}<label for="message-text">Confira e edite a mensagem</label><textarea id="message-text">${escaparHTML(text)}</textarea><button class="text-link restaurar-mensagem" type="button" data-action="message-restore">Restaurar texto sugerido</button><div class="dialog-actions"><button class="button secondary" data-action="message-close">Voltar</button><a id="message-whatsapp" class="button" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ${montarIcone('arrow')}</a></div><p class="small-print">O envio é feito por você no WhatsApp. Abrir a conversa não registra envio nem pagamento no pedido.</p>`;
     atualizarLink();
     selecionar('#message-dialog').showModal();
   }

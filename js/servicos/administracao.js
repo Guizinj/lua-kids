@@ -48,7 +48,7 @@
     try { canal = new BroadcastChannel('lua-kids:pedidos-' + LuaKids.autenticacao.ambiente + ':v1'); canal.onmessage = e => { if (['pedido-registrado', 'pedido-confirmado', 'pedido-cancelado', 'pedido-atualizado'].includes(e.data)) retomar(); }; } catch { /* Recarga/foco consulta o banco. */ }
     atualizarConta();
   }
-  async function alterar(codigo, administradorEsperado, status) {
+  async function alterar(codigo, administradorEsperado, status, motivo) {
     const cancelar = status === 'cancelado', avancar = ['preparando', 'enviado', 'entregue'].includes(status);
     const aviso = avancar ? 'pedido-atualizado' : cancelar ? 'pedido-cancelado' : 'pedido-confirmado';
     if (ocupado || LuaKids.comprovantesConta?.obterSituacao().ocupado) throw new Error('Aguarde a operação atual.');
@@ -56,7 +56,7 @@
     if (!pedido || !acesso || atual !== administradorEsperado) throw new Error('Confira a conta e o pedido no painel.');
     ocupado = true; avisar();
     try {
-      const resultado = await LuaKids.autenticacao[avancar ? 'avancarPedidoAdministrativo' : cancelar ? 'cancelarPedidoAdministrativo' : 'confirmarPedidoAdministrativo'](pedido.bancoId, atual, status);
+      const resultado = await LuaKids.autenticacao[avancar ? 'avancarPedidoAdministrativo' : cancelar ? 'cancelarPedidoAdministrativo' : 'confirmarPedidoAdministrativo'](pedido.bancoId, atual, cancelar ? motivo : status);
       if (id !== atual || g !== geracao) throw new Error('A conta mudou. Confira o resultado na conta administrativa.');
       ++versao; consulta = null; carregando = false;
       await carregar();
@@ -90,7 +90,7 @@
   }
   const confirmar = (codigo, administradorEsperado) => alterar(codigo, administradorEsperado, 'confirmado');
   const recarregar = () => { ++versao; consulta = null; carregando = false; return carregar(); };
-  const cancelar = (codigo, administradorEsperado) => alterar(codigo, administradorEsperado, 'cancelado');
+  const cancelar = (codigo, administradorEsperado, motivo) => alterar(codigo, administradorEsperado, 'cancelado', motivo);
   const avancar = (codigo, administradorEsperado, status) => {
     if (!['preparando', 'enviado', 'entregue'].includes(status)) throw new Error('Etapa de andamento inválida.');
     return alterar(codigo, administradorEsperado, status);
@@ -115,6 +115,27 @@
       }
     }
   }
+
+  async function registrarPagamento(codigo, administradorEsperado, acao, versaoBase, operacaoId, motivo) {
+    const pedido = obterPedido(codigo), atual = id, g = geracao;
+    if (ocupado || LuaKids.comprovantesConta?.obterSituacao().ocupado) throw new Error('Aguarde a operação atual.');
+    if (!LuaKids.autenticacao.pagamentosHabilitados || !pedido?.payment || !acesso || atual !== administradorEsperado)
+      throw new Error('Confira a conta e atualize o pedido no painel.');
+    ocupado = true; avisar();
+    try {
+      return await LuaKids.autenticacao.registrarPagamentoAdministrativo(pedido.bancoId, atual, acao, versaoBase, operacaoId, motivo);
+    } finally {
+      if (id === atual && g === geracao) {
+        ++versao; consulta = null; carregando = false;
+        await carregar();
+        if (id === atual && g === geracao) {
+          ocupado = false; avisar();
+          LuaKids.pedidosConta.carregar();
+          try { canal?.postMessage('pedido-atualizado'); } catch { /* A recarga consulta o banco. */ }
+        }
+      }
+    }
+  }
   function montarBloqueio(retorno = 'painel') {
     if (!LuaKids.autenticacao.obterConta().id) return LuaKids.acesso.montarConvite(retorno);
     if (pronto && acesso) return '';
@@ -123,5 +144,5 @@
       erro || (pronto ? 'Esta conta é de cliente. Seus pedidos estão em Meus pedidos.' : 'Aguarde a consulta ao banco.'),
       erro ? '<button class="button secondary" data-action="administracao-recarregar">Tentar novamente</button>' : pronto ? '<a class="button" href="#/pedidos">Meus pedidos</a>' : '')}</div>`;
   }
-  LuaKids.administracao = { ativo, acompanhar, inicializar, carregar, recarregar, obterSituacao, obterLista, obterPedido, confirmar, cancelar, avancar, salvarEntrega, montarBloqueio };
+  LuaKids.administracao = { ativo, acompanhar, inicializar, carregar, recarregar, obterSituacao, obterLista, obterPedido, confirmar, cancelar, avancar, salvarEntrega, registrarPagamento, montarBloqueio };
 })();

@@ -1,0 +1,68 @@
+{
+  "data": "2026-12-04T20:45:34.396Z",
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "autorizacao": "Usuário confirmou zerar pedidos de teste, devolver reservas e reiniciar em LK-1; preservar demais cadastros.",
+  "pedidosRemovidos": [
+    "LK-9"
+  ],
+  "quantidadeRemovida": 1,
+  "tabelasRelacionadasZeradas": [
+    "privado.alteracoes_entregas_pedidos",
+    "privado.andamentos_pedidos",
+    "privado.cancelamentos_pedidos",
+    "privado.operacoes_comprovantes",
+    "privado.reservas_pedidos",
+    "public.comprovantes_pedidos",
+    "public.entregas_pedidos",
+    "public.itens_pedidos_clientes",
+    "public.pedidos_clientes"
+  ],
+  "estoque": [
+    {
+      "produto": "conjunto-basico",
+      "antes": 9,
+      "devolvidas": 1,
+      "depois": 10
+    },
+    {
+      "produto": "conjunto-cereja",
+      "antes": 9,
+      "devolvidas": 1,
+      "depois": 10
+    },
+    {
+      "produto": "vestido-3-babados-laco",
+      "antes": 10,
+      "devolvidas": 0,
+      "depois": 10
+    }
+  ],
+  "arquivosPrivadosAntes": 0,
+  "arquivosPrivadosDepois": 0,
+  "contasPreservadas": 2,
+  "cadastrosProtegidosIguais": true,
+  "preservados": [
+    "auth.users",
+    "migracoes",
+    "privado.administradores",
+    "public.enderecos_clientes",
+    "public.favoritos_clientes",
+    "public.fotos_produtos",
+    "public.perfis_clientes",
+    "storage.buckets",
+    "storage.objects"
+  ],
+  "sequencia": {
+    "usada": false,
+    "valor": 1
+  },
+  "proximoPedido": "LK-1",
+  "verificacao": "Sem chamar nextval ou criar pedido de conferência; simulação com rollback aprovada antes da aplicação.",
+  "copiaPrivadaIgnoradaPeloGit": ".cache/reinicio-pedidos-20261204/backup-privado.json",
+  "realtime": "Sinais de atualização preservados e avançados pelos gatilhos, sem reiniciar sua sequência.",
+  "cronLimpezaAtivado": false,
+  "migracoesAlteradas": false,
+  "authAlterado": false,
+  "smsEnviados": 0,
+  "publicacaoFrontend": false
+}

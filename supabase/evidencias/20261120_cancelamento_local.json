@@ -1,5 +1,5 @@
 {
-  "data": "2026-11-20T18:42:14.675Z",
+  "data": "2026-12-05T13:48:17.967Z",
   "ambiente": "Docker local",
   "resultado": "aprovado",
   "comando": "node testes/verificar-cancelamento-local.cjs",
@@ -522,6 +522,13 @@
       "codigo": null
     },
     {
+      "rota": "/rest/v1/rpc/avancar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
       "rota": "/rest/v1/rpc/cancelar_pedido",
       "metodo": "POST",
       "perfil": "C",
@@ -537,6 +544,20 @@
     },
     {
       "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/avancar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/avancar_pedido",
       "metodo": "POST",
       "perfil": "C",
       "status": 200,
@@ -558,6 +579,27 @@
     },
     {
       "rota": "/rest/v1/rpc/confirmar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/avancar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/avancar_pedido",
+      "metodo": "POST",
+      "perfil": "C",
+      "status": 200,
+      "codigo": null
+    },
+    {
+      "rota": "/rest/v1/rpc/avancar_pedido",
       "metodo": "POST",
       "perfil": "C",
       "status": 200,
@@ -1035,55 +1077,9 @@
   "dadosAnterioresPreservados": true,
   "sessoesEncerradas": true,
   "limites": [
-    "Sem aplicação/teste online, SMS, CAPTCHA ou pagamento.",
+    "Sem aplicação/teste online, SMS real ou cobrança bancária. Pagamentos fictícios explícitos preparam as fixtures.",
     "Produto excluído/composição alterada e reserva inconsistente exigem conferência do operador; não há correção automática.",
-    "Demais status, anexos privados, MFA/recuperação administrativos e produção permanecem pendentes."
+    "Esta suíte cobre cancelamento, permissões, estoque e interface. Comprovantes e demais recursos possuem testes próprios."
   ],
-  "regressoes": [
-    {
-      "comando": "node testes/verificar-modulos.cjs",
-      "saida": 0,
-      "modulos": 44
-    },
-    {
-      "comando": "node testes/verificar-navegacao.cjs",
-      "saida": 0,
-      "registro": ".cache/navegacao-cancelamento.log"
-    },
-    {
-      "comando": "node testes/verificar-administracao-local.cjs",
-      "saida": 0,
-      "registro": ".cache/administracao-apos-cancelamento.log",
-      "motivo": "Confirmar e cancelar compartilham a conferência de identidade, leitura e atualização de estoque."
-    },
-    {
-      "comando": "git -c core.safecrlf=false diff --check",
-      "saida": 0
-    }
-  ],
-  "revisaoVisual": {
-    "data": "2026-11-20T18:47:08.806Z",
-    "larguras": [
-      390,
-      1440
-    ],
-    "telas": [
-      "Detalhe cancelado administrativo",
-      "Detalhe cancelado do cliente"
-    ],
-    "resultado": "Capturas inspecionadas: etiqueta Cancelado, itens, valores, endereço e histórico preservados; sem ações de confirmar/cancelar após cancelamento. Sem transbordamento no teste.",
-    "limite": "Emulação Chromium; conferir depois no aparelho físico."
-  },
-  "sha256Fontes": {
-    "js/servicos/autenticacao.js": "517326606659d9d3a6938460c4e9266b1c4582855add50c9aed7991d684acf64",
-    "js/servicos/administracao.js": "ec7e6b8b2f408724ac4dac05e0901a8dbcc6867afb3116d5fd331b0ef28db6b7",
-    "js/servicos/pedidos-conta.js": "81ee8c1e27ee774f67290640a4791ac5b4c7b653e88db5e241d42fe6153758ef",
-    "js/servicos/pedidos-dados.js": "4f5188d742bbc888cbc32515e98d0dfcb7959f0ef811902d66a0b5d0bed12663",
-    "js/paginas/pedidos.js": "bd1a40a88d5b6b576116e718585c505c3f04c0f9c8463d1fdb8f849c63887e64",
-    "js/eventos.js": "871cda1bf5ea947f472cf3174a8792566e8920925f960fcf68812b10799454b5",
-    "js/componentes/mensagem-whatsapp.js": "7bf00bd51ca5e573b44aceb3a23c66f927209005d2f41ac3f1fece2f8ea9a772",
-    "testes/verificar-cancelamento-local.cjs": "a75484292048c41c5772080c628edea45c74e2323f82ad747cff19b8679cdcc7",
-    "testes/apoio/cancelamento-interface.cjs": "9a747cd566d6f7a1b25e46b950bdaad721d86afc2e6bda02491dcbb4fbe579a6",
-    "supabase/verificacoes/cancelamento_pedidos.sql": "f30ef39b0f0aaf6e4261be1d94a9aae8fd115c5540e73972c7fedc84f5fe0f58"
-  }
+  "migracaoMotivos": "20261205000100"
 }

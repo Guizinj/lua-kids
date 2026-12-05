@@ -1,0 +1,102 @@
+{
+  "data": "2026-12-05T14:59:27.970Z",
+  "ambiente": "Docker local",
+  "resultado": "aprovado",
+  "escopo": "Apresentacao comercial das telas reais, pagamento manual e WhatsApp; sem publicacao.",
+  "conferencias": {
+    "contato": {
+      "arquivo": "20261205_contato_pedido_local.json",
+      "data": "2026-12-05T14:56:01.368Z",
+      "cenarios": [
+        "Telas de visitante, login/cadastro/recuperação, conta, endereço, catálogo/produto, pedidos, favoritos e sacola sem conteúdo de apresentação; cliente sem atalho administrativo.",
+        "Fechamento real abre diálogo uma vez, sem redirecionamento; mensagem histórica completa/escapada, destinatário fixo e nenhum dado privado. Continuar, navegação e recarga mantêm lembrete sem reabrir; clique não grava no banco. Telas 390/1440 sem transbordamento.",
+        "Caruaru/Recife, Escape, confirmado aguardando pagamento e atualizações realtime: pago/cancelado removem o lembrete e usam contato genérico.",
+        "Troca de conta fecha o diálogo e recusa ação antiga; RLS isola o pedido e nenhum WhatsApp é aberto pelo teste.",
+        "Fixtures removidas; pedidos, estoques, cadastros e permissões anteriores preservados."
+      ]
+    },
+    "pagamento": {
+      "arquivo": "20261205_motivos_local.json",
+      "data": "2026-12-05T14:58:50.748Z",
+      "cenarios": [
+        "Pedido nasce pendente; A/B isolados; visitante, cliente, identidade forjada e escrita direta negados; trilha privada não é exposta.",
+        "Banco bloqueia preparação pendente; seis repetições geram um registro; versão antiga e conteúdo divergente recusados; correção concorrente gera sucesso/conflito sem mexer no estoque.",
+        "Andamento exige pagamento, não permite desfazer após preparar; legados podem ser regularizados sem inferência. Cancelamento sem pagamento preserva pendência e devolve só a reserva.",
+        "Cancelamento exige motivo no banco e não tem rota antiga de desvio; duas abas preservam um motivo, seis repetições devolvem estoque uma vez; cliente B não lê o motivo de A.",
+        "Interface: reserva discreta fora dos botões, acompanhamento mostra confirmação pendente e WhatsApp inclui subtotal histórico com transporte correto para Caruaru/Recife.",
+        "Interface: Voltar/falha anterior não gravam; resposta perdida é relida, clique duplo não duplica e cliente/outra aba atualizam sem F5.",
+        "Interface: correção exige motivo e informa visibilidade; cliente recebe texto escapado por realtime/recarga. Troca de pedido/conta descarta confirmação. WhatsApp editável/restaurável.",
+        "Interface: preparação liberada após pagamento, correção removida depois de preparar, celular/desktop sem transbordamento e cancelamento pago mantém aviso de devolução manual.",
+        "Revogação do administrador e sessão encerrada recusam pagamento com o mesmo JWT.",
+        "Somente fixtures desta rodada removidas; produtos, estoque, pedidos e cadastros anteriores preservados."
+      ],
+      "auditoria": {
+        "dados_de_pagamento_fora_da_publicacao": true,
+        "estado_e_data_coerentes": true,
+        "migracao_local_unica": true,
+        "operacao_com_caminho_fixo": true,
+        "operador_api_sem_trilha_direta": true,
+        "pagamento_sem_update_direto": true,
+        "sessao_chama_operacao_validada": true,
+        "sessao_sem_trilha_direta": true,
+        "trilha_com_rls_forcado": true,
+        "visitante_sem_operacao": true,
+        "visitante_sem_trilha": true
+      },
+      "auditoriaMotivos": {
+        "cancelamento_com_caminho_fixo": true,
+        "cancelamento_privado_protegido": true,
+        "cancelamento_sem_motivo_removido": true,
+        "migracao_adicional_unica": true,
+        "motivos_fora_do_realtime_publicado": true,
+        "motivos_publicos_coerentes": true,
+        "motivos_sem_escrita_direta": true,
+        "pagamento_privado_protegido": true,
+        "sessao_chama_cancelamento_validado": true,
+        "visitante_sem_cancelamento": true
+      }
+    },
+    "estaticas": [
+      "51 modulos e referencias do index",
+      "Contrato de ambiente/SDK online simulado",
+      "git diff --check"
+    ]
+  },
+  "dadosAnterioresPreservados": true,
+  "sequenciaPreservada": true,
+  "sha256": {
+    "index.html": "9f39da7d0a4ac8b383babf8230d115cc139c69e34ce926ebf242174ccbc4b524",
+    "js/aplicacao.js": "4c01dec441245958df54accacc6e4659b3229735fa683e016959d322150a9535",
+    "js/componentes/estrutura.js": "3d410aa4a4a469e3ace92e0782250134536464462c9a0731a8b5098b038229f5",
+    "js/componentes/mensagem-whatsapp.js": "6045a4e2715dd695cfff816747e3179cab63900f7e601c842918ee4a7eedf54b",
+    "js/componentes/contato-pedido.js": "8ee99202bed6cb625542191fc4db2d92a606c0cd544e1b9d3c2030112cfe8f72",
+    "js/paginas/acesso.js": "720810a7d415b9f60068911c35275be475177d3d985e3fe6704a76579484444c",
+    "js/paginas/como-comprar.js": "dfb47e0a56b1ae739904b59e5fed04a4302ae5c9bd4783113b21d9710ed0652b",
+    "js/paginas/endereco.js": "841235ee9ddad9fd89085637e00f08345434d0717eda77af3ee5fcefe8281564",
+    "js/paginas/fechamento.js": "bbff82331498aaaed9716574547b8f184b9b7b62d0c4d0b723d5654962bc7cee",
+    "js/paginas/pedidos.js": "737f4a15426d1e28bdcbda16ef2f38ca13aada6f685a60258da747f931792d5d",
+    "js/paginas/painel.js": "9ce273fd2d235a6a767232e4b8cb6ceb87c8206992ea3f12f50316f48659b0d6",
+    "js/paginas/inicio.js": "ce7f69989dd231526130a61acacaaad6c36a3ee9a1f88f7a0d350da0ed8536f9",
+    "js/paginas/produto.js": "6c435b7f2242be76ed2871772e78d25f37d74c1441468fdd0baba160b1345eb4",
+    "js/paginas/sacola.js": "90421b7c8053bb4eaf1af4f53b3b7172795f4d53ccf24bb694fca769e031a9cf",
+    "js/paginas/favoritos.js": "2ee826557e6fd870e3c70522094812fc78692a621db75c950f4861ae8d07acd8",
+    "js/servicos/armazenamento.js": "99a7f8963c746bb6533238d1dbb4eef83f8e02b75a8977fba5cef66fc9a71c95",
+    "js/servicos/sacola.js": "6fedb1496e40f88799a885d5d32c0e0ea783fae2eef04ca5934f69f9301a2cd2",
+    "js/servicos/autenticacao.js": "d14b311f290648393ebd40e356b5b890fab1b24b346cfa79fca6a9d34c0755e8",
+    "js/servicos/administracao.js": "79171279026d53bf6a712e26b1108f511b429f9359c9378cf58ac259893ca2ad",
+    "js/servicos/catalogo-dados.js": "29c34a4112876c8a47718bf729d557acc1ccb020bf071616d12f51d84dd4ee9f",
+    "js/eventos.js": "1da26a08b536d04334b381e51b440fa42975292e78cecaf6b5b49c7c64f28f5d",
+    "estilos/estrutura.css": "f4325c0fc4dfadd63b1a66822bf2efa83352e6e17b4de24d106bfdf169b37c7e",
+    "estilos/responsivo.css": "2c6194664c37ebea48cdd984a68d6d82a3031333b0cacc6ea6877bd35da1c27c",
+    "estilos/contato-pedido.css": "98969700e4b1349d6a53c50158f9e19bc579431ecc334d09b92120235128f435",
+    "testes/apoio/conteudo-cliente.cjs": "fd163b1bca254c0cae1542e3f71bf47ce707569c2b92b920c25380ddc10c6509"
+  },
+  "limites": [
+    "Sem migracao ou escrita no Supabase online.",
+    "Sem publicacao, commit, push ou regeneracao de ZIPs.",
+    "Sem SMS, WhatsApp real ou movimentacao financeira.",
+    "Credenciais e codigos locais restritos ao Docker; instrucao operacional fora da interface.",
+    "Modos legados demonstrativos continuam explicitamente identificados e separados do fluxo real.",
+    "Promocao de pagamento/motivos/convite ao online exige etapa posterior; esta revisao nao habilita os recursos na nuvem."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "data": "2026-12-05T15:06:41.570Z",
+  "ambiente": "Docker Lua Kids http://127.0.0.1:54321",
+  "pedidosRemovidos": [
+    "LK-4",
+    "LK-2",
+    "LK-1",
+    "LK-3"
+  ],
+  "quantidadeRemovida": 4,
+  "tabelasZeradas": [
+    "privado.alteracoes_pagamentos_pedidos",
+    "privado.alteracoes_entregas_pedidos",
+    "privado.andamentos_pedidos",
+    "privado.cancelamentos_pedidos",
+    "privado.operacoes_comprovantes",
+    "privado.reservas_pedidos",
+    "public.comprovantes_pedidos",
+    "public.entregas_pedidos",
+    "public.itens_pedidos_clientes",
+    "public.pedidos_clientes"
+  ],
+  "estoque": [
+    {
+      "produto": "conjunto-basico",
+      "antes": 8,
+      "devolvidas": 2,
+      "depois": 10
+    },
+    {
+      "produto": "conjunto-cereja",
+      "antes": 8,
+      "devolvidas": 2,
+      "depois": 10
+    },
+    {
+      "produto": "vestido-3-babados-laco",
+      "antes": 10,
+      "devolvidas": 0,
+      "depois": 10
+    }
+  ],
+  "contasPreservadas": 3,
+  "cadastrosPreservados": [
+    "public.perfis_clientes",
+    "public.enderecos_clientes",
+    "public.favoritos_clientes",
+    "public.fotos_produtos",
+    "privado.administradores",
+    "privado.configuracao_coleta_comprovantes",
+    "storage.buckets",
+    "storage.objects"
+  ],
+  "configuracoesAgendamentoMigracoesPreservados": true,
+  "sequencia": {
+    "usada": false,
+    "valor": "1"
+  },
+  "proximoPedido": "LK-1",
+  "arquivosPrivados": 0,
+  "copiaPrivadaIgnoradaPeloGit": ".cache/reinicio-pedidos-local-2026-12-05T15-06-30-940Z",
+  "senhasOuTokensExportados": false,
+  "simulacaoRevertidaAprovada": true,
+  "onlineAcessado": false,
+  "observacao": "Sinais de Realtime preservados e avançados pela exclusão. Reservas de cancelados já devolvidas não somadas novamente. Nenhum pedido criado para conferir o contador."
+}

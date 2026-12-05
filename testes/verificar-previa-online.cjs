@@ -110,7 +110,7 @@ const instrumentacao = `(() => {
   await pronta();
   await conferir(p, `LuaKids.catalogoDados.ambiente==='online' && !LuaKids.autenticacao.ativa &&
     !LuaKids.pedidosConta.ativo && !LuaKids.administracao.ativo && LuaKids.catalogoDados.listar().length===3 &&
-    document.querySelector('.demo-bar').textContent.includes('Pedidos e painel são demonstrações')`, 'Catálogo real online com login e operações oficiais desativados');
+    !document.querySelector('.demo-bar')`, 'Catálogo real online sem faixa de avaliação; login e operações oficiais continuam desativados nesta origem');
   const guardado = JSON.stringify({ cart: { 'vestido-flor-de-lua': 2 }, marcador: 'Demonstração anterior' });
   const docker = JSON.stringify({ cart: { 'vestido-3-babados-laco': 3 }, marcador: 'Docker anterior' });
   await p.avaliar(`localStorage.setItem('lua-kids:prototype:v1',${JSON.stringify(guardado)});localStorage.setItem('lua-kids:prototype:v1:catalogo-local',${JSON.stringify(docker)})`);

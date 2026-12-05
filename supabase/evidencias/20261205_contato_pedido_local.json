@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-05T15:35:44.789Z",
+  "ambiente": "Docker local",
+  "resultado": "aprovado",
+  "cenarios": [
+    "Telas de visitante, login/cadastro/recuperação, conta, endereço, catálogo/produto, pedidos, favoritos e sacola sem conteúdo de apresentação; cliente sem atalho administrativo.",
+    "Fechamento real abre diálogo uma vez, sem redirecionamento; mensagem histórica completa/escapada, destinatário fixo e nenhum dado privado. Continuar, navegação e recarga mantêm lembrete sem reabrir; clique não grava no banco. Telas 390/1440 sem transbordamento.",
+    "Caruaru/Recife, Escape, confirmado aguardando pagamento e atualizações realtime: pago/cancelado removem o lembrete e usam contato genérico.",
+    "Troca de conta fecha o diálogo e recusa ação antiga; RLS isola o pedido e nenhum WhatsApp é aberto pelo teste.",
+    "Fixtures removidas; pedidos, estoques, cadastros e permissões anteriores preservados."
+  ],
+  "dadosAnterioresPreservados": true,
+  "sequenciaPreservada": true,
+  "limites": [
+    "Sem SMS real ou envio de WhatsApp.",
+    "Sem migração, alteração online ou pacote de publicação."
+  ]
+}

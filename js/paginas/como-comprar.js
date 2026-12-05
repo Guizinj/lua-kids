@@ -33,12 +33,11 @@
         ><article class="step-card"
           ><div class="step-number">03.</div><h2>Converse com a loja.</h2
           ><p
-            >Informe o endereço e registre o pedido. Disponibilidade, pagamento e transporte são
-            confirmados pelo WhatsApp. Acompanhe as atualizações na área de pedidos.</p
+            >Registre o pedido e abra o WhatsApp da Lua Kids com o resumo da sua seleção. A loja confere a disponibilidade e combina o pagamento e a entrega com você. Acompanhe o andamento em Meus pedidos.</p
           ></article
         ></div
       ><section class="faq"
-        ><h2>Alguns detalhes antes de escolher.</h2>${[
+        ><h2>Dúvidas sobre sua compra</h2>${[
           [
             'Posso escolher as cores ou mudar os tamanhos?',
             'Cada modelo informa se tem cor única ou cores sortidas, sem escolha individual de cor. A composição da grade é fechada. Consulte os tamanhos indicados antes de adicionar à sacola.',
@@ -53,25 +52,25 @@
           ],
           [
             'Como funciona a entrega?',
-            'Em Caruaru/PE, a entrega é gratuita para o cliente. Para outras cidades, o transporte é por conta do cliente e combinado no atendimento, por loteiro ou transportadora. Não há retirada na loja nesta versão.',
+            'A entrega em Caruaru/PE é gratuita. Para outras cidades, o transporte é cobrado à parte e combinado pelo WhatsApp, por Correios, transportadora ou loteiro. O subtotal dos produtos não inclui esse transporte. Não oferecemos retirada na loja.',
           ],
           [
             'O pedido já garante a reserva das peças?',
-            'O pedido é registrado aguardando confirmação. A reserva acontece quando o dono confirma no painel, após verificar disponibilidade e combinar o pagamento.',
+            LuaKids.autenticacao.pagamentosHabilitados
+              ? 'A loja confere a disponibilidade e confirma o pedido para reservar as peças. Depois, combina o valor final e o pagamento pelo WhatsApp. A preparação começa após a conferência do recebimento.'
+              : 'O pedido é registrado aguardando confirmação. A reserva acontece quando o dono confirma no painel, após verificar disponibilidade e combinar o pagamento.',
           ],
           [
             'Onde aparece o comprovante do envio?',
-            'A loja atualiza o andamento e pode anexar a foto do despacho ao pedido. O cliente consulta essa imagem nos detalhes da compra e recebe o aviso pelo atendimento.',
+            'O comprovante de despacho fica nos detalhes do pedido quando a loja anexar a imagem. Código e link de rastreamento também aparecem nessa página quando forem informados. Esse comprovante se refere ao envio, não ao pagamento.',
           ],
           [
             'Posso pagar por aqui?',
-            window.LuaKids.catalogoDados.ativo
-              ? 'O pagamento será tratado pelo WhatsApp. Nesta avaliação, o catálogo tem produtos reais, mas os pedidos continuam sendo testes, sem compras ou cobranças reais.'
-              : 'Nesta primeira versão, o pagamento é tratado pelo WhatsApp. Esta prévia usa produtos e pedidos fictícios e não processa compras ou cobranças reais.',
+            'O pagamento é combinado diretamente com a Lua Kids pelo WhatsApp. Após registrar o pedido, use o botão de contato para enviar o resumo à loja. Aguarde a confirmação da disponibilidade antes de pagar. O site não realiza cobranças automáticas.',
           ],
           [
             'Como ficam trocas e cancelamentos?',
-            'As condições reais serão fornecidas e aprovadas pela loja antes do lançamento. Na prévia, o painel permite cancelar pedidos antes do envio e libera o estoque que estava reservado.',
+            'Fale com a Lua Kids pelo WhatsApp e informe o número do pedido para solicitar uma troca ou cancelamento. A loja orientará seu atendimento. Quando um pedido é cancelado, a atualização aparece em Meus pedidos.',
           ],
         ]
           .map(
@@ -79,7 +78,7 @@
               `<details><summary>${escaparHTML(question)}</summary><p>${escaparHTML(answer)}</p></details>`,
           )
           .join('')}<a class="button" href="#/catalogo" style="margin-top:28px"
-          >Encontrar meus próximos favoritos ${montarIcone('arrow')}</a
+          >Ver catálogo ${montarIcone('arrow')}</a
         ></section
       ></div
     >`;

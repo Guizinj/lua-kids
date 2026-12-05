@@ -1,5 +1,17 @@
 # Preparação do banco online de desenvolvimento
 
+## Pagamento e motivos — promoção preparada em 05/12/2026
+
+Comparação real: 16 versões online, duas contas, um administrador, zero pedidos e dez grades por modelo. O dry-run isolado selecionou somente `20261205000000_registrar_pagamento_pedidos.sql` e `20261205000100_motivos_visiveis_pedidos.sql`, com os mesmos hashes aprovados no Docker. Sem seed, roles ou configuração de Auth. As quatro versões de coleta/extensões continuam adiadas.
+
+A revisão automática impediu a execução porque a mudança de assinatura do cancelamento exige primeiro atualizar a interface publicada. Nenhuma migração foi aplicada. Preparada uma interface compatível com os dois contratos, com verificação autenticada sem linhas e recusa segura de falhas de rede/permissão. `npm.cmd run github:preparar` gera o pacote. O próprio usuário publica o conteúdo de `site/`. `pagamentos:online -- conferir-publicacao` verifica os hashes de index/JS/CSS publicados; `-- aplicar` passa a exigir essa etapa antes da simulação/aplicação. Não contornar essa ordem nem liberar cancelamento sem motivo no banco novo.
+
+Após aplicar, comparar patrimônio e executar auditorias/teste transacional revertido, depois conferir o fluxo nas contas de teste do navegador hospedado. [Procedimento completo](PAGAMENTOS.md), [evidência operacional](evidencias/20261205_pagamentos_online.json). Registros seguintes são históricos.
+
+## Reinício dos pedidos de teste em 04/12/2026
+
+Após autorização explícita do usuário, removido somente LK-9 e seus registros relacionados, devolvendo as duas reservas ainda ativas (uma grade Básico e uma Cereja). Zero pedidos/itens/entregas/comprovantes/trilhas, nenhum arquivo privado presente; três produtos com 10 grades cada, duas contas e permissões/endereços/favoritos/fotos preservados. Backup comercial privado em `.cache`, sem exportar Auth/credenciais. Simulação com rollback aprovada antes da transação definitiva; sequência reiniciada transacionalmente em 1, is_called=false, sem consumir número na conferência. Próximo pedido será LK-1. [Evidência](evidencias/20261204_reinicio_pedidos_online.json). Não alterou migrações, Auth, serviço de arquivos ou frontend; não requer publicar novamente. Limpeza automática periódica continua adiada por preferência do usuário.
+
 ## Comprovantes habilitados em 04/12/2026
 
 Origem da função existente passa de marcador reservado para `https://guizinj.github.io`, sem wildcard ou localhost. Bucket continua privado; 16 migrações, nenhuma conta existente promovida, Auth/SMS/CAPTCHA inalterados. `npm.cmd run comprovantes:habilitar-online -- habilitar|conferir` restringe a alteração a ORIGENS_LOJA e audita estrutura/CORS. Flag no frontend ligada na revisão 20261204-5; publicação pelo usuário. Função hospedada exercitada com sessões de três contas temporárias por links administrativos gerados em memória (sem SMS/e-mail), pedidos históricos artificiais e arquivos de teste; não movimenta catálogo/estoque e não prova novo login celular/senha. [Ativação](evidencias/20261204_comprovantes_ativacao.json), [teste hospedado](evidencias/20261204_comprovantes_autenticados_online.json). Limite HTTP hospedado acima de 1 MB inconclusivo por timeout, inclusive sem sessão; interface/Docker recusam o excesso. Coleta periódica/extensões continuam nas quatro migrações pendentes. [Guia e roteiro final](COMPROVANTES.md). Registros abaixo são históricos.

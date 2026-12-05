@@ -7,9 +7,9 @@
   const autenticacao = LuaKids.autenticacao;
   let ocupada = false;
   let modo = 'entrar';
-  const campoCelular = () => montarCampo('celular', autenticacao.ambiente === 'online' ? 'Celular com DDD' : 'Celular com código do país', {
+  const campoCelular = () => montarCampo('celular', autenticacao.ambiente === 'online' ? 'Celular com DDD' : 'Celular', {
     attrs: 'type="tel" inputmode="tel" maxlength="22"', autocomplete: 'tel',
-    placeholder: autenticacao.ambiente === 'online' ? '(81) 99999-9999' : '+12025550101' });
+    placeholder: autenticacao.ambiente === 'online' ? '(81) 99999-9999' : 'Digite seu celular' });
   const campoSenha = (nome, titulo, nova = false) => montarCampo(nome, titulo, {
     attrs: `type="password" maxlength="64"${nova ? ' minlength="10"' : ''}`,
     autocomplete: nova ? 'new-password' : 'current-password',
@@ -81,11 +81,10 @@
           <button class="button" type="submit">Receber código</button></form>
           <div class="acesso-acoes"><button type="button" class="text-link" data-action="acesso-modo" data-modo="entrar">Voltar para entrar com senha</button></div>`}`;
     return `<div class="container bottom-space"><div class="page-heading">${montarCaminho([['Minha conta']])}
-      <h1>${conta.id ? 'Minha conta' : 'Que bom ter você por aqui.'}</h1>
-      <p>${pendente ? 'Escolha a senha que usará nos próximos acessos.' : conta.id ? 'Confira seu nome e o celular confirmado.' : 'Entre com seu celular e senha. Sem SMS a cada acesso.'}</p></div>
+      <h1>${conta.id ? 'Minha conta' : modo === 'cadastro' ? 'Criar conta' : modo === 'recuperacao' ? 'Recuperar acesso' : 'Entrar na sua conta'}</h1>
+      <p>${pendente ? 'Escolha a senha que usará nos próximos acessos.' : conta.id ? 'Confira seu nome e o celular confirmado.' : 'Acompanhe seus pedidos e gerencie seus dados.'}</p></div>
       <section class="panel-card painel-acesso" aria-label="Acesso à conta">
-        ${autenticacao.ambiente === 'online' ? '<p class="notice">Confirme seu celular com o código recebido por SMS para criar ou recuperar sua senha. Nos próximos acessos, use celular e senha.</p>' :
-          '<p class="notice">Teste local, sem envio de SMS. No primeiro acesso, clique em Criar conta e confirme com o código de teste para escolher sua senha. Clientes: +12025550101 / 246810 ou +12025550102 / 135790. Administração: +12025550103 / 112233. Use apenas dados fictícios.</p>'}
+        ${!conta.id && !pendente && (modo !== 'entrar' || desafio.telefone) ? '<p class="notice">Confirme seu celular com o código recebido por SMS para criar ou recuperar sua senha. Nos próximos acessos, use celular e senha.</p>' : ''}
         ${conta.somenteMemoria ? '<p class="notice">O navegador não permite salvar a sessão. Você precisará entrar novamente ao fechar esta página.</p>' : ''}
         <div id="acesso-mensagem" role="status" aria-live="polite"></div>${conteudo}
       </section></div>`;

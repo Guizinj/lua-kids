@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-05T15:46:26.932Z",
+  "resultado": "aprovado",
+  "ambiente": "SDK simulado, sem chamadas ao banco hospedado",
+  "contratoAntigo": true,
+  "contratoNovo": true,
+  "confirmacaoAntigaDescartada": true,
+  "falhasSemFallback": true,
+  "origemProjetoCaptchaExatos": true,
+  "smsEnviados": 0,
+  "sha256": {
+    "js/configuracao-autenticacao.js": "a0861f316f2ed8aecdc4c05c688ec5c2297cc94538715ca408cd15e01c256d79",
+    "js/servicos/autenticacao.js": "6be7251cf7e6909657c87732585e1717f4a589526b2536e61cf20fb7d2308998",
+    "js/servicos/pedidos-dados.js": "b9c9964db01888eb7e418a36a5c13baa0107d27fa75bcd87445866df5cf6d9cb",
+    "js/componentes/contato-pedido.js": "5d269aae41e9f3abdb3947f053cf5ca58b228bda0515dd716b539b74cb021aa5",
+    "testes/verificar-acesso-online.cjs": "820620c78c0adde2bb5dcb2c15cb119fa7799af80ff6d0d2ff8a34f0e7ef92ea"
+  }
+}

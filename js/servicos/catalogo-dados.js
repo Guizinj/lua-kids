@@ -92,9 +92,7 @@
         return true;
       } catch {
         pronto = false;
-        erro = ambiente === 'online'
-          ? 'Não foi possível carregar o catálogo. Confira sua conexão com a internet e tente novamente.'
-          : 'Não foi possível carregar o catálogo. Confira a conexão com o ambiente local e tente novamente.';
+        erro = 'Não foi possível carregar o catálogo. Confira sua conexão com a internet e tente novamente.';
         return false;
       } finally { carregando = false; consulta = null; }
     })();

@@ -1,5 +1,7 @@
 # Comprovantes de despacho no Docker
 
+**Conferência do usuário em 04/12/2026:** “funcionou ok” após o roteiro de teste dos comprovantes no site online. A interface está aceita por relato geral do usuário, sem detalhamento de cada etapa/formato/aparelho; isso encerra a pendência de conferência manual abaixo. Coleta periódica e resposta HTTP acima de 1 MB permanecem pendentes, sem ampliação da evidência automática nesta confirmação.
+
 ## Uso online habilitado em 04/12/2026
 
 Revisão **20261204-5**: comprovantes habilitados no frontend e origem exata `https://guizinj.github.io` liberada na função já existente (versão 2/ACTIVE). Bucket continua privado. Nenhuma nova migração (16 online), publicação de função ou alteração de Auth/Twilio/CAPTCHA/estoque. `npm.cmd run comprovantes:habilitar-online -- habilitar|conferir` altera somente ORIGENS_LOJA e confere 19 indicadores de auditoria, preflight e recusa de origens indevidas. Vercel exige revisar sua origem exata quando houver domínio definido; não substituir a lista de origens sem preservar os destinos em uso.

@@ -39,7 +39,7 @@ module.exports=async({sessoes,pedidos,modelo,cancelar,ler,aprovado})=>{
   registrar('visitante e contas A/B não recebem controles de cancelamento ou detalhe administrativo.');
   await entrar(sessoes[2]);
   const abrir=async i=>{await p.navegar('painel/pedido/'+pedidos[i].codigo);await p.esperar('!!document.querySelector("[data-action=administracao-cancelar]")','botão de cancelar');};
-  const acionar=async()=>{await p.clicar('[data-action=administracao-cancelar]');assert.ok(await p.avaliar('document.querySelector("#dialogo-aviso").textContent.includes("Se houver grades reservadas")'));await p.clicar('[data-action=dialogo-confirmar]');};
+  const acionar=async()=>{await p.clicar('[data-action=administracao-cancelar]');assert.ok(await p.avaliar('document.querySelector("#dialogo-aviso").textContent.includes("Se houver grades reservadas")'));await p.preencher('#dialogo-motivo','Cancelamento de teste local');await p.clicar('[data-action=dialogo-confirmar]');};
   const esperarCancelado=async i=>p.esperar(`!LuaKids.administracao.obterSituacao().ocupado && LuaKids.administracao.obterPedido(${JSON.stringify(pedidos[i].codigo)})?.status==='cancelado'`,'cancelamento no painel');
   const estoqueTela=()=>p.avaliar(`LuaKids.catalogoDados.listar().find(x=>x.id===${JSON.stringify(modelo)}).stock`);
   await abrir(0);const semReserva=await estoqueTela();

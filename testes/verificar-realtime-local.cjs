@@ -24,7 +24,7 @@ async function pedir(rota,{sessao,metodo='GET',corpo,tipo='application/json',tok
 async function registrar(sessao){const r=await pedir('/rest/v1/rpc/registrar_pedido',{sessao,metodo:'POST',corpo:{p_cliente_id:sessao.user.id,p_solicitacao_id:randomUUID(),
  p_itens:[{produto_id:modelo,quantidade_grades:2,preco_grade_centavos:12500,tamanhos:['2','4','6','8','10'],tipo_unidade:'peca',pecas_por_unidade:1}],
  p_entrega:{cep:'55000001',cidade:'Caruaru',uf:'PE',bairro:'Teste',logradouro:'Rua fictícia',numero:'S/N',observacoes:marcador}}});assert.equal(r.status,200,JSON.stringify(r.dados));return r.dados[0];}
-async function mudar(pedido,operacao,status){const c=sessoes[2];const r=await pedir('/rest/v1/rpc/'+operacao,{sessao:c,metodo:'POST',corpo:{p_administrador_id:c.user.id,p_pedido_id:pedido.pedido_id,...(status?{p_status:status}:{})}});assert.equal(r.status,200,JSON.stringify(r.dados));}
+async function mudar(pedido,operacao,status){const c=sessoes[2];const r=await pedir('/rest/v1/rpc/'+operacao,{sessao:c,metodo:'POST',corpo:{p_administrador_id:c.user.id,p_pedido_id:pedido.pedido_id,...(status?{p_status:status}:{}),...(operacao==='cancelar_pedido'?{p_motivo:'Cancelamento de teste local'}:{})}});assert.equal(r.status,200,JSON.stringify(r.dados));}
 async function assinar(sessao,rotulo,filtro){
  const cli=createClient(ambiente.url,ambiente.chave,{accessToken:async()=>sessao?.access_token||ambiente.chave,auth:{persistSession:false,autoRefreshToken:false}});clientes.push(cli);
  await cli.realtime.setAuth(sessao?.access_token||ambiente.chave);
@@ -119,7 +119,7 @@ async function comprovante(pedido,{base,remover=false}={}){
   assert.ok(await pa.avaliar('document.documentElement.scrollWidth<=innerWidth'));
   const png=await pa.enviar('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(raiz,'.cache/realtime-offline-'+largura+'.png'),Buffer.from(png.data,'base64'));
  }
- await mudar(p,'avancar_pedido','preparando');
+ await require('./apoio/pagamento-local.cjs')(c,p.pedido_id);await mudar(p,'avancar_pedido','preparando');
  await pausa(1000);assert.equal(await pa.avaliar(`LuaKids.pedidosConta.obterPedido(${JSON.stringify(p.codigo)})?.status`),'confirmado');
  await pa.enviar('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
  await pa.esperar(`LuaKids.atualizacoesConta.obterSituacao().conectado && LuaKids.pedidosConta.obterPedido(${JSON.stringify(p.codigo)})?.status==='preparando' && !document.querySelector('[data-aviso-atualizacoes]')`,'recuperação após offline',40000);

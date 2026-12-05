@@ -174,14 +174,36 @@
 
   /** Mapa entre as intenções do HTML e os serviços/telas responsáveis por executá-las. */
   const acoesDeClique = {
+    'administracao-pagamento': botao => {
+      const codigo = botao.dataset.id, acao = botao.dataset.operacao;
+      const conta = LuaKids.autenticacao.obterConta().id, pedido = LuaKids.administracao.obterPedido(codigo);
+      if (!LuaKids.autenticacao.pagamentosHabilitados || !pedido?.payment || !['receber', 'desfazer'].includes(acao)) return;
+      const versao = pedido.payment.version, operacao = crypto.randomUUID();
+      LuaKids.dialogos.abrir({ titulo: acao === 'receber' ? 'Confirmar pagamento recebido?' : 'Desfazer registro de pagamento?',
+        texto: acao === 'receber'
+          ? `Pedido ${codigo}: confira se o valor combinado realmente entrou no banco da loja. Uma imagem de comprovante, sozinha, não confirma o recebimento.`
+          : `Pedido ${codigo}: informe o motivo da correção. O pagamento voltará a ficar pendente e a preparação será bloqueada. Esta ação não devolve dinheiro.`,
+        confirmar: acao === 'receber' ? 'Confirmar recebimento' : 'Desfazer registro', perigo: acao === 'desfazer', pedirMotivo: acao === 'desfazer',
+        orientacaoMotivo: 'Obrigatório, até 500 caracteres. Este motivo será mostrado à cliente enquanto o pagamento estiver pendente.',
+        acao: async motivo => {
+          try {
+            await LuaKids.administracao.registrarPagamento(codigo, conta, acao, versao, operacao, motivo || '');
+            mostrarAviso(acao === 'receber' ? 'Recebimento do pagamento registrado.' : 'Registro corrigido. O pagamento está pendente.');
+          } catch (erro) { mostrarAviso(erro.message, true); }
+        } });
+    },
     'administracao-cancelar': botao => {
       const codigo = botao.dataset.id, conta = LuaKids.autenticacao.obterConta().id;
+      const pago = LuaKids.autenticacao.pagamentosHabilitados && LuaKids.administracao.obterPedido(codigo)?.payment?.status === 'pago';
       LuaKids.dialogos.abrir({ titulo: 'Cancelar este pedido?',
-        texto: 'O pedido será cancelado. Se houver grades reservadas, elas serão devolvidas ao estoque uma única vez.',
+        texto: 'O pedido será cancelado. Se houver grades reservadas, elas serão devolvidas ao estoque uma única vez.' +
+          (pago ? ' O pagamento registrado será preservado. Combine eventual devolução pelo atendimento; cancelar não devolve dinheiro automaticamente.' : ''),
         confirmar: 'Cancelar pedido', perigo: true,
-        acao: async () => {
+        pedirMotivo: LuaKids.autenticacao.pagamentosHabilitados, rotuloMotivo: 'Motivo do cancelamento',
+        orientacaoMotivo: 'Obrigatório, até 500 caracteres. Este motivo será mostrado à cliente.',
+        acao: async motivo => {
           try {
-            const resultado = await LuaKids.administracao.cancelar(codigo, conta);
+            const resultado = await LuaKids.administracao.cancelar(codigo, conta, motivo);
             mostrarAviso(resultado.devolveu_estoque ? 'Pedido cancelado. A reserva foi devolvida ao estoque.' : 'Pedido cancelado. Não havia reserva; o estoque foi mantido.');
           } catch (erro) { mostrarAviso(erro.message, true); }
         } });
@@ -207,7 +229,7 @@
         texto: 'As grades serão reservadas no estoque. Confira antes o combinado com o cliente. Esta ação não registra pagamento.',
         confirmar: 'Confirmar e reservar',
         acao: async () => {
-          try { await LuaKids.administracao.confirmar(codigo, conta); mostrarAviso('Pedido confirmado e estoque reservado no banco local.'); }
+          try { await LuaKids.administracao.confirmar(codigo, conta); mostrarAviso('Pedido confirmado e estoque reservado.'); }
           catch (erro) { mostrarAviso(erro.message, true); }
         } });
     },
@@ -218,6 +240,7 @@
       if (formulario) fechamento.salvarRascunho(formulario);
       const id = await LuaKids.pedidosConta.retomarEnvio();
       if (formulario) formulario.dataset.enviado = 'true';
+      LuaKids.contatoPedido.aposRegistro(id);
       navegar('pedido/' + id + '?novo=1');
       if (LuaKids.pedidosConta.obterSituacao().aviso) mostrarAviso(LuaKids.pedidosConta.obterSituacao().aviso, true);
     },
@@ -258,8 +281,6 @@
     'filtros-aplicar': () => LuaKids.painelFiltros.aplicarFiltros(),
     'filtros-limpar': () => LuaKids.painelFiltros.aplicarFiltros(true),
     'aviso-entrega': () => fechamento.mostrarAvisoEntrega(true),
-    'depoimentos-rolar': (botao) =>
-      LuaKids.depoimentos.rolarDepoimentos(Number(botao.dataset.step)),
     'cart-open': () => {
       LuaKids.dialogos.fecharTodos();
       telaSacola.renderizarSacola();
@@ -303,6 +324,8 @@
     message: (botao) => whatsapp.mostrarMensagemWhatsApp(botao.dataset.id, botao.dataset.kind),
     'message-restore': () => whatsapp.restaurarMensagem(),
     'message-close': () => selecionar('#message-dialog').close(),
+    'contato-pedido-abrir': botao => LuaKids.contatoPedido.abrirWhatsApp(botao.dataset.id),
+    'contato-pedido-fechar': () => LuaKids.contatoPedido.fechar(),
     'comprovante-ver': botao => LuaKids.comprovantesConta.carregar(botao.dataset.id, botao.dataset.admin === 'sim'),
     'comprovante-recolher': () => LuaKids.comprovantesConta.recolher(),
     'comprovante-remover': botao => {

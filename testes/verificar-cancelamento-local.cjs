@@ -8,7 +8,7 @@ const pausa=ms=>new Promise(r=>setTimeout(r,ms)),rodada=randomUUID(),marcador='T
 const modelos=['a','b'].map(s=>'teste-cancelar-'+rodada+'-'+s),foto=modelos[0]+'/original.jpg';
 const sessoes=[],chamadas=[],cenarios=[];
 const tabelas=['public.produtos','public.fotos_produtos','public.pedidos_clientes','public.itens_pedidos_clientes','public.perfis_clientes','public.enderecos_clientes','public.favoritos_clientes','privado.administradores','privado.reservas_pedidos','privado.cancelamentos_pedidos','privado.andamentos_pedidos'];
-let ambiente,operador,antes,resultadoInterface,auditorias,fotoEnviada=false;
+let ambiente,operador,antes,sequenciaAnterior,resultadoInterface,auditorias,fotoEnviada=false;
 const aprovado=t=>{cenarios.push(t);console.log('OK: '+t);};
 const consulta=texto=>JSON.parse(executarSqlLocal(texto,{somenteLeitura:true})).rows;
 const alterar=texto=>executarSqlLocal(`do $teste$ begin ${texto} end $teste$;`);
@@ -28,13 +28,14 @@ const modeloSql=(id,quantidade=100)=>`insert into public.produtos(id,nome,catego
 async function registrar(sessao,composicao=[[0,2]]){
  const r=await pedir('/rest/v1/rpc/registrar_pedido',{sessao,metodo:'POST',corpo:{p_cliente_id:sessao.user.id,p_solicitacao_id:randomUUID(),p_itens:composicao.map(([n,q])=>({produto_id:modelos[n],quantidade_grades:q,preco_grade_centavos:12500,tamanhos:['2','4','6','8','10'],tipo_unidade:'peca',pecas_por_unidade:1})),p_entrega:{cep:'55000001',cidade:'Caruaru',uf:'PE',bairro:'Bairro fictício',logradouro:'Rua fictícia',numero:'S/N',observacoes:marcador}}});assert.equal(r.status,200,JSON.stringify(r.dados));return r.dados[0];
 }
-const operar=(nome,sessao,pedido,administrador=sessao?.user.id)=>pedir('/rest/v1/rpc/'+nome,{sessao,metodo:'POST',corpo:{p_administrador_id:administrador||randomUUID(),p_pedido_id:pedido.pedido_id}});
+const operar=(nome,sessao,pedido,administrador=sessao?.user.id)=>pedir('/rest/v1/rpc/'+nome,{sessao,metodo:'POST',corpo:{p_administrador_id:administrador||randomUUID(),p_pedido_id:pedido.pedido_id,...(nome==='cancelar_pedido'?{p_motivo:'Cancelamento de teste local'}:{})}});
 const confirmar=(s,p)=>operar('confirmar_pedido',s,p);
 const cancelar=(s,p,id)=>operar('cancelar_pedido',s,p,id);
+const pagar=require('./apoio/pagamento-local.cjs');
 const avancar=(s,p,status)=>pedir('/rest/v1/rpc/avancar_pedido',{sessao:s,metodo:'POST',corpo:{p_administrador_id:s.user.id,p_pedido_id:p.pedido_id,p_status:status}});
-const historico=p=>{const {status,reservado,cancelado_em,...restante}=p;return restante;};
+const historico=p=>{const {status,reservado,cancelado_em,cancelamento_motivo,...restante}=p;return restante;};
 (async()=>{
- ambiente=obterAmbienteLocal({privilegiado:true});operador=createClient(ambiente.url,ambiente.chaveOperador,{auth:{persistSession:false,autoRefreshToken:false}});antes=capturar();
+ ambiente=obterAmbienteLocal({privilegiado:true});operador=createClient(ambiente.url,ambiente.chaveOperador,{auth:{persistSession:false,autoRefreshToken:false}});antes=capturar();sequenciaAnterior=consulta('select last_value::text valor,is_called usada from public.pedidos_clientes_numero_seq')[0];
  for(const [i,phone]of ['+12025550101','+12025550102','+12025550103'].entries()){
   let r=await pedir('/auth/v1/otp',{metodo:'POST',corpo:{phone,channel:'sms'}});
   if(r.status===429&&['over_sms_send_rate_limit'].includes(r.dados?.error_code||r.dados?.code)){console.log('Aguardando intervalo local de OTP, sem elevar limites.');for(let n=0;n<7;n++)await pausa(10000);r=await pedir('/auth/v1/otp',{metodo:'POST',corpo:{phone}});}
@@ -72,8 +73,8 @@ const historico=p=>{const {status,reservado,cancelado_em,...restante}=p;return r
  const devolvida=reservas(reservado.pedido_id)[0];assert.deepEqual({...devolvida,devolvido_por:null,devolvido_em:null},reservasAntes[0]);assert.equal(devolvida.devolvido_por,c.user.id);assert.equal(devolvida.devolvido_em,cancelamentos(reservado.pedido_id)[0].criado_em);assert.equal(cancelamentos(reservado.pedido_id).length,1);assert.equal((await confirmar(c,reservado)).status,400);
  aprovado('Seis cancelamentos de pedido reservado devolvem duas grades uma vez; preservam preço/itens/destino/confirmação e autoria original, com nova autoria/data da devolução. Reconfirmar é recusado.');
  const misto=await registrar(a,[[0,2],[1,1]]);assert.equal((await confirmar(c,misto)).status,200);antesEstoque=estoque();alterar(`update public.produtos set publicado=false where id=${sql(modelos[1])};`);assert.equal((await cancelar(c,misto)).status,200);assert.deepEqual(estoque(),[antesEstoque[0]+2,antesEstoque[1]+1]);assert.equal(reservas(misto.pedido_id).filter(r=>r.devolvido_em).length,2);alterar(`update public.produtos set publicado=true where id=${sql(modelos[1])};`);
- const preparando=await registrar(a);assert.equal((await confirmar(c,preparando)).status,200);assert.equal((await avancar(c,preparando,'preparando')).status,200);assert.equal((await cancelar(c,preparando)).status,200);
- for(const status of ['enviado','entregue']){const p=await registrar(a);assert.equal((await confirmar(c,p)).status,200);for(const etapa of ['preparando','enviado',...(status==='entregue'?['entregue']:[])])assert.equal((await avancar(c,p,etapa)).status,200);antesEstoque=estoque();assert.equal((await cancelar(c,p)).status,400);assert.deepEqual(estoque(),antesEstoque);assert.equal(cancelamentos(p.pedido_id).length,0);}
+ const preparando=await registrar(a);assert.equal((await confirmar(c,preparando)).status,200);await pagar(c,preparando.pedido_id);assert.equal((await avancar(c,preparando,'preparando')).status,200);assert.equal((await cancelar(c,preparando)).status,200);
+ for(const status of ['enviado','entregue']){const p=await registrar(a);assert.equal((await confirmar(c,p)).status,200);await pagar(c,p.pedido_id);for(const etapa of ['preparando','enviado',...(status==='entregue'?['entregue']:[])])assert.equal((await avancar(c,p,etapa)).status,200);antesEstoque=estoque();assert.equal((await cancelar(c,p)).status,400);assert.deepEqual(estoque(),antesEstoque);assert.equal(cancelamentos(p.pedido_id).length,0);}
  aprovado('Devolve todos os modelos, inclusive oculto; preparando pode cancelar. Enviado/entregue não cancelam nem devolvem estoque.');
  for(let i=0;i<4;i++){
   const p=await registrar(a);antesEstoque=estoque();const tarefas=[()=>confirmar(c,p),()=>cancelar(c,p)];if(i%2)tarefas.reverse();const r=await Promise.all(tarefas.map(t=>t()));assert.ok(r.every(x=>[200,400].includes(x.status)));const atual=(await ler(a,p.pedido_id))[0];assert.equal(atual.status,'cancelado');assert.equal(atual.reservado,false);assert.deepEqual(estoque(),antesEstoque);assert.equal(cancelamentos(p.pedido_id).length,1);assert.ok(reservas(p.pedido_id).every(x=>x.devolvido_em));
@@ -98,15 +99,19 @@ const historico=p=>{const {status,reservado,cancelado_em,...restante}=p;return r
  for(const p of interfacePedidos)assert.equal(cancelamentos(p.pedido_id).length,1);
 })().catch(e=>{console.error('Falha no cancelamento:',e.message);process.exitCode=1;}).finally(async()=>{
  try{if(antes){
+   const maiorFixture=consulta(`select max(numero)::text maior from public.pedidos_clientes where observacoes=${sql(marcador)}`)[0]?.maior;
   alterar(`delete from public.pedidos_clientes where observacoes=${sql(marcador)};delete from public.produtos where id in (${modelos.map(sql).join(',')});
    ${sessoes.slice(0,2).map(s=>`delete from public.perfis_clientes where id=${sql(s.user.id)}::uuid;`).join('')}
    ${antes['public.perfis_clientes'].filter(p=>sessoes.slice(0,2).some(s=>s.user.id===p.id)).map(p=>`insert into public.perfis_clientes select * from jsonb_populate_record(null::public.perfis_clientes,${sql(JSON.stringify(p))}::jsonb);`).join('')}
    ${antes['privado.administradores'].filter(p=>sessoes[2]?.user.id===p.usuario_id).map(p=>`update privado.administradores set ativo=${p.ativo} where usuario_id=${sql(p.usuario_id)}::uuid;`).join('')}`);
   if(fotoEnviada){const r=await operador.storage.from('fotos-produtos').remove([foto]);assert.ifError(r.error);}
-  assert.deepEqual(capturar(),antes,'Preservar todos os dados anteriores');
+  if(maiorFixture&&sequenciaAnterior)alterar(`lock table public.pedidos_clientes in access exclusive mode;
+ if(select last_value from public.pedidos_clientes_numero_seq)=${maiorFixture} then
+ perform setval('public.pedidos_clientes_numero_seq',${sql(sequenciaAnterior.valor)}::bigint,${sequenciaAnterior.usada});end if;`);
+   assert.deepEqual(capturar(),antes,'Preservar todos os dados anteriores');
   auditorias=Object.fromEntries(['cancelamento_pedidos','administracao_pedidos','pedidos_clientes','favoritos_clientes','catalogo','perfis_clientes','enderecos_clientes'].map(n=>{const r=consulta(fs.readFileSync(path.join(raiz,'supabase/verificacoes/'+n+'.sql'),'utf8'))[0];assert.ok(Object.values(r).every(v=>v===true),'Auditoria '+n);return[n,r];}));
   aprovado('Fixtures/foto removidas, dados anteriores preservados e sete auditorias aprovadas.');
  }}catch(e){console.error('Falha na restauração/auditoria:',e.message);process.exitCode=1;}
  for(const sessao of sessoes)try{const r=await pedir('/auth/v1/logout?scope=local',{sessao,metodo:'POST',corpo:{}});assert.ok([200,204].includes(r.status)||[401,403].includes(r.status)&&['session_not_found','session_expired'].includes(r.dados?.error_code||r.dados?.code));}catch{console.error('Falha ao encerrar sessão do teste.');process.exitCode=1;}
- if(!process.exitCode)fs.writeFileSync(path.join(raiz,'supabase/evidencias/20261120_cancelamento_local.json'),JSON.stringify({data:new Date().toISOString(),ambiente:'Docker local',resultado:'aprovado',comando:'node testes/verificar-cancelamento-local.cjs',migracao:'20261120000200',sha256Migracao:createHash('sha256').update(fs.readFileSync(path.join(raiz,'supabase/migrations/20261120000200_cancelar_pedidos_e_devolver_reservas.sql'))).digest('hex'),cenarios,chamadasDiretas:chamadas,auditorias,interface:resultadoInterface,dadosAnterioresPreservados:true,sessoesEncerradas:true,limites:['Sem aplicação/teste online, SMS, CAPTCHA ou pagamento.','Produto excluído/composição alterada e reserva inconsistente exigem conferência do operador; não há correção automática.','Demais status, anexos privados, MFA/recuperação administrativos e produção permanecem pendentes.']},null,2)+'\n');
+ if(!process.exitCode)fs.writeFileSync(path.join(raiz,'supabase/evidencias/20261120_cancelamento_local.json'),JSON.stringify({data:new Date().toISOString(),ambiente:'Docker local',resultado:'aprovado',comando:'node testes/verificar-cancelamento-local.cjs',migracao:'20261120000200',sha256Migracao:createHash('sha256').update(fs.readFileSync(path.join(raiz,'supabase/migrations/20261120000200_cancelar_pedidos_e_devolver_reservas.sql'))).digest('hex'),cenarios,chamadasDiretas:chamadas,auditorias,interface:resultadoInterface,dadosAnterioresPreservados:true,sessoesEncerradas:true,migracaoMotivos:'20261205000100',limites:["Sem aplicação/teste online, SMS real ou cobrança bancária. Pagamentos fictícios explícitos preparam as fixtures.","Produto excluído/composição alterada e reserva inconsistente exigem conferência do operador; não há correção automática.","Esta suíte cobre cancelamento, permissões, estoque e interface. Comprovantes e demais recursos possuem testes próprios."]},null,2)+'\n');
 });

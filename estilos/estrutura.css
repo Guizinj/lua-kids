@@ -162,28 +162,6 @@
   font-size: 11px;
   color: var(--muted);
 }
-.demo-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #f4f0e5;
-  color: #7c6b43;
-  padding: 9px 20px;
-  font-size: 10px;
-  line-height: 1.5;
-}
-.demo-dot {
-  width: 5px;
-  height: 5px;
-  background: #aa8d4c;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.demo-bar strong {
-  font-weight: 600;
-  white-space: nowrap;
-}
 main {
   min-height: 50vh;
 }

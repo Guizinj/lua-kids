@@ -83,7 +83,7 @@
       ${conta.nome ? `<input type="hidden" name="name" value="${escaparHTML(conta.nome)}">` :
         montarCampo('name', 'Como podemos chamar você?', { autocomplete: 'name', attrs: 'maxlength="120" minlength="1"' })}
       <a class="text-link" href="#/conta?voltar=finalizar">Editar meu nome</a>
-      <p class="small-print">Seu acesso é real no ambiente local. Este pedido continua sendo apenas um teste, sem envio à loja.</p></div>` :
+      </div>` :
       `<div class="notice" style="margin-bottom:23px">Esta é uma demonstração sem login. Use dados fictícios.</div>
       <div class="form-grid">${montarCampo('name', 'Nome completo', {
         value: value('name'), autocomplete: 'name', attrs: 'maxlength="100" minlength="3"', placeholder: 'Como podemos chamar você?',
@@ -122,10 +122,9 @@
     return /* HTML */ `<div class="container"
       ><div class="page-heading"
         >${montarCaminho([['Catálogo', '#/catalogo'], ['Fechar pedido']])}<h1
-          >Vamos cuidar do seu pedido.</h1
+          >Finalizar pedido</h1
         ><p
-          >Preencha os dados para experimentar o fechamento. O pagamento será combinado
-          diretamente com a loja pelo WhatsApp.</p
+          >Confira seu endereço e registre o pedido. Depois, fale com a Lua Kids pelo WhatsApp para combinar o pagamento e a entrega.</p
         ></div
       ><div id="envio-pedido-pendente">${LuaKids.pedidosConta?.ativo ? LuaKids.pedidosConta.montarAvisoPendente() : ''}</div><div class="form-layout"
         ><form id="checkout-form" ${envioPendente ? 'inert aria-busy="true"' : ''}
@@ -244,7 +243,7 @@ ${escaparHTML(draft.notes || '')}</textarea
           ><div class="summary-row total"
             ><span>Subtotal dos produtos</span><strong>${formatarDinheiro(total)}</strong></div
           ><button type="submit" form="checkout-form" class="button full" ${envioPendente ? 'disabled' : ''}
-            >${LuaKids.pedidosConta?.ativo ? 'Registrar pedido de teste' : 'Criar pedido de demonstração'} ${montarIcone('arrow')}</button
+            >${LuaKids.pedidosConta?.ativo ? 'Registrar pedido' : 'Criar pedido de demonstração'} ${montarIcone('arrow')}</button
           ><p class="small-print"
             >O pedido ficará aguardando confirmação. As grades só serão reservadas quando o dono
             confirmar no painel. Fora de Caruaru, o subtotal não inclui o transporte.</p
@@ -372,6 +371,7 @@ ${escaparHTML(draft.notes || '')}</textarea
       if (formularioAtual) formularioAtual.dataset.enviado = 'true';
       clearTimeout(temporizadorRascunho);
       renderizarCabecalho();
+      LuaKids.contatoPedido.aposRegistro(id);
       navegar('pedido/' + id + '?novo=1');
       if (LuaKids.pedidosConta?.ativo && LuaKids.pedidosConta.obterSituacao().aviso)
         mostrarAviso(LuaKids.pedidosConta.obterSituacao().aviso, true);

@@ -1,0 +1,29 @@
+{
+  "data": "2026-12-05T15:31:17.407Z",
+  "resultado": "aprovado",
+  "testeTransacionalConcluido": true,
+  "dadosPreservados": true,
+  "antes": [
+    {
+      "contas": 3,
+      "pedidos": 0,
+      "sequencia": {
+        "usada": false,
+        "valor": "1"
+      },
+      "sessoes": 4
+    }
+  ],
+  "depois": [
+    {
+      "contas": 3,
+      "pedidos": 0,
+      "sequencia": {
+        "usada": false,
+        "valor": "1"
+      },
+      "sessoes": 4
+    }
+  ],
+  "sha256": "5cd01d45b5aa8178b4fc266b7dc36d1115ceba46fccda64767b359e8e647e9bd"
+}

@@ -56,7 +56,7 @@ module.exports = async ({ sessoes, pedidos, modelo, avancar, ler, aprovado }) =>
     await p.clicar('[data-action=administracao-avancar]'); await p.clicar('[data-action=dialogo-voltar]');
     assert.equal((await ler(sessoes[0], pedidos[0]))[0].status, 'confirmado');
     await acionar(); await esperar(0, 'preparando');
-    assert.ok(await p.avaliar('document.querySelectorAll(".timeline li").length===3 && document.querySelector("[data-action=administracao-avancar]").dataset.status==="enviado" && !!document.querySelector("[data-action=administracao-cancelar]")'));
+    assert.ok(await p.avaliar('document.querySelectorAll(".timeline li").length===4 && document.querySelector("[data-action=administracao-avancar]").dataset.status==="enviado" && !!document.querySelector("[data-action=administracao-cancelar]")'));
     await p.enviar('Emulation.setDeviceMetricsOverride', { width: 390, height: 1000, deviceScaleFactor: 1, mobile: true });
     await p.avaliar('document.fonts.ready.then(()=>true)');
     assert.ok(await p.avaliar('document.documentElement.scrollWidth<=innerWidth'));
@@ -69,18 +69,18 @@ module.exports = async ({ sessoes, pedidos, modelo, avancar, ler, aprovado }) =>
     fs.writeFileSync(path.join(raiz, '.cache/enviar-dialogo-390.png'), Buffer.from(dialogo.data, 'base64'));
     capturas.push('.cache/enviar-dialogo-390.png');
     await p.clicar('[data-action=dialogo-confirmar]'); await esperar(0, 'enviado');
-    assert.ok(await p.avaliar('document.querySelectorAll(".timeline li").length===4 && !document.querySelector("[data-action=administracao-cancelar]") && document.querySelector("[data-action=administracao-avancar]").dataset.status==="entregue"'));
+    assert.ok(await p.avaliar('document.querySelectorAll(".timeline li").length===5 && !document.querySelector("[data-action=administracao-cancelar]") && document.querySelector("[data-action=administracao-avancar]").dataset.status==="entregue"'));
     await acionar(); await esperar(0, 'entregue'); assert.equal(await estoqueTela(), quantidade);
-    assert.ok(await p.avaliar('document.querySelectorAll(".timeline li").length===5 && !document.querySelector("[data-action=administracao-avancar]") && !document.querySelector("[data-action=administracao-cancelar]")'));
+    assert.ok(await p.avaliar('document.querySelectorAll(".timeline li").length===6 && !document.querySelector("[data-action=administracao-avancar]") && !document.querySelector("[data-action=administracao-cancelar]")'));
     await p.recarregar(); await p.esperar('LuaKids.administracao.obterSituacao().pronto && !!document.querySelector(".order-heading")', 'entregue após recarga');
-    assert.ok(await p.avaliar('document.querySelector(".order-heading").textContent.includes("Entregue") && document.querySelectorAll(".timeline li").length===5'));
+    assert.ok(await p.avaliar('document.querySelector(".order-heading").textContent.includes("Entregue") && document.querySelectorAll(".timeline li").length===6'));
     await q.navegar('pedido/' + pedidos[0].codigo); await q.avaliar('window.dispatchEvent(new Event("focus"));true');
     await q.esperar('LuaKids.pedidosConta.obterPedido(' + JSON.stringify(pedidos[0].codigo) + ')?.status==="entregue"', 'cliente retomar e ler entregue');
     await q.esperar('!!document.querySelector(".order-heading")', 'detalhe cliente atualizado');
-    assert.ok(await q.avaliar('document.querySelector(".order-heading").textContent.includes("Entregue") && document.querySelectorAll(".timeline li").length===5 && !document.querySelector("[data-action=administracao-avancar]")'));
+    assert.ok(await q.avaliar('document.querySelector(".order-heading").textContent.includes("Entregue") && document.querySelectorAll(".timeline li").length===6 && !document.querySelector("[data-action=administracao-avancar]")'));
     await q.clicar('[data-action=message][data-kind=order]');
     assert.ok(await q.avaliar('document.querySelector("#message-text").value.includes("Status: Entregue")')); await q.clicar('[data-action=message-close]');
-    registrar('Voltar não avança; sequência completa troca botões, preserva estoque, bloqueia cancelamento após envio e sobrevive à recarga. Cliente vê cinco eventos e status na mensagem manual.');
+    registrar('Voltar não avança; sequência completa troca botões, preserva estoque, bloqueia cancelamento após envio e sobrevive à recarga. Cliente vê seis eventos, incluindo o pagamento e status na mensagem manual.');
     await abrir(1); await p.avaliar('window.modoAvanco="antes"'); await acionar();
     await p.esperar('!LuaKids.administracao.obterSituacao().ocupado && document.querySelector("#toast").textContent.includes("resultado")', 'falha antes de gravar');
     assert.equal((await ler(sessoes[1], pedidos[1]))[0].status, 'confirmado');
@@ -122,13 +122,13 @@ module.exports = async ({ sessoes, pedidos, modelo, avancar, ler, aprovado }) =>
     await p.esperar('!!document.querySelector("[data-action=administracao-confirmar]")', 'pedido aguardando para confirmar');
     const antesConfirmar = await estoqueTela();
     await p.clicar('[data-action=administracao-confirmar]'); await p.clicar('[data-action=dialogo-confirmar]');
-    await esperar(4, 'confirmado'); assert.equal(await estoqueTela(), antesConfirmar - 2);
+    await esperar(4, 'confirmado'); await require('./pagamento-local.cjs')(sessoes[2], pedidos[4].pedido_id); await p.avaliar('LuaKids.administracao.recarregar()'); assert.equal(await estoqueTela(), antesConfirmar - 2);
     // Uma segunda aba da mesma sessão administrativa recebe aviso, sem recarga manual.
     const aba = await navegador.novaPagina(origem + '/#/painel/pedido/' + pedidos[4].codigo);
     await aba.esperar('window.LuaKids?.administracao?.obterSituacao().pronto && !!document.querySelector(".order-heading")', 'outra aba administrativa');
     await abrir(4); await acionar(); await esperar(4, 'preparando');
     await aba.esperar('LuaKids.administracao.obterPedido(' + JSON.stringify(pedidos[4].codigo) + ')?.status==="preparando"', 'aviso entre abas');
-    await p.clicar('[data-action=administracao-cancelar]'); await p.clicar('[data-action=dialogo-confirmar]');
+    await p.clicar('[data-action=administracao-cancelar]'); await p.preencher('#dialogo-motivo', 'Cancelamento de teste local'); await p.clicar('[data-action=dialogo-confirmar]');
     await esperar(4, 'cancelado'); assert.equal(await estoqueTela(), antesConfirmar);
     assert.ok(await p.avaliar('!document.querySelector("[data-action=administracao-confirmar]") && !document.querySelector("[data-action=administracao-avancar]") && !document.querySelector("[data-action=administracao-cancelar]")'));
     registrar('Regressão: confirmar reserva duas grades; cancelar em preparação devolve essas grades e remove os controles, sem desconto adicional no avanço.');

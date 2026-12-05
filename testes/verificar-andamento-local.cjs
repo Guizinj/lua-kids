@@ -7,6 +7,7 @@ const { raiz, obterAmbienteLocal, executarSqlLocal, literalSql: sql } = require(
 const rodada = randomUUID(), marcador = 'Teste andamento ' + rodada;
 const modelos = ['a', 'b'].map(letra => 'teste-andamento-' + rodada + '-' + letra), foto = modelos[0] + '/original.jpg';
 const sessoes = [], chamadas = [], cenarios = [], pausa = ms => new Promise(resolve => setTimeout(resolve, ms));
+const pagar = require('./apoio/pagamento-local.cjs');
 const etapas = ['preparando', 'enviado', 'entregue'];
 const tabelas = ['public.produtos', 'public.fotos_produtos', 'public.pedidos_clientes', 'public.itens_pedidos_clientes',
   'public.perfis_clientes', 'public.enderecos_clientes', 'public.favoritos_clientes', 'privado.administradores',
@@ -31,7 +32,7 @@ async function pedir(rota, { sessao, metodo = 'GET', corpo, headers = {}, token 
 const operar = (funcao, sessao, pedido, extras = {}, administrador = sessao?.user.id) => pedir('/rest/v1/rpc/' + funcao,
   { sessao, metodo: 'POST', corpo: { p_administrador_id: administrador || randomUUID(), p_pedido_id: pedido.pedido_id, ...extras } });
 const confirmar = (sessao, pedido) => operar('confirmar_pedido', sessao, pedido);
-const cancelar = (sessao, pedido) => operar('cancelar_pedido', sessao, pedido);
+const cancelar = (sessao, pedido) => operar('cancelar_pedido', sessao, pedido, { p_motivo: 'Cancelamento de teste local' });
 const avancar = (sessao, pedido, status, administrador) => operar('avancar_pedido', sessao, pedido, { p_status: status }, administrador);
 async function ler(sessao, pedido) {
   const resposta = await pedir('/rest/v1/pedidos_clientes?select=*&id=eq.' + pedido.pedido_id, { sessao });
@@ -54,7 +55,7 @@ async function registrar(sessao, composicao = [[0, 2]]) {
   assert.equal(resposta.status, 200, JSON.stringify(resposta.dados)); return resposta.dados[0];
 }
 async function confirmarNovo(sessao) {
-  const pedido = await registrar(sessao); assert.equal((await confirmar(sessoes[2], pedido)).status, 200); return pedido;
+  const pedido = await registrar(sessao); assert.equal((await confirmar(sessoes[2], pedido)).status, 200); await pagar(sessoes[2], pedido.pedido_id); return pedido;
 }
 (async () => {
   ambiente = obterAmbienteLocal({ privilegiado: true });
@@ -223,7 +224,9 @@ async function confirmarNovo(sessao) {
       ambiente: 'Docker local', resultado: 'aprovado', comando: 'node testes/verificar-andamento-local.cjs', migracao: '20261120000300',
       sha256: Object.fromEntries(arquivos.map(arquivo => [arquivo, createHash('sha256').update(fs.readFileSync(path.join(raiz, arquivo))).digest('hex')])),
       cenarios, chamadasDiretas: chamadas, auditorias, interface: resultadoInterface, dadosAnterioresPreservados: true, sessoesEncerradas: true,
-      limites: ['Sem aplicação/teste online, SMS, CAPTCHA ou pagamentos.', 'Anexos privados, correção de endereço, MFA/recuperação administrativos e produção pendentes.',
-        'Sem Realtime entre aparelhos: recarga/foco consulta o estado; avisos entre abas da mesma origem.'] }, null, 2) + '\n');
+      migracaoPagamentoFixtures: '20261205000000',
+      limites: ['Sem aplicação/teste online, SMS real ou cobrança bancária. Pagamentos fictícios explícitos preparam as fixtures.',
+        'Comprovantes e rastreamento possuem testes próprios e não são exercitados nesta suíte.',
+        'Esta suíte cobre andamento, recarga/foco e avisos entre abas. O teste de pagamento cobre também Realtime entre navegadores.'] }, null, 2) + '\n');
   }
 });

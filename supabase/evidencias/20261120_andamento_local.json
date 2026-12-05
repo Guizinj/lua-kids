@@ -1,21 +1,19 @@
 {
-  "data": "2026-11-20T20:24:04.214Z",
+  "data": "2026-12-05T13:14:35.183Z",
   "ambiente": "Docker local",
   "resultado": "aprovado",
   "comando": "node testes/verificar-andamento-local.cjs",
   "migracao": "20261120000300",
   "sha256": {
     "supabase/migrations/20261120000300_avancar_andamento_pedidos.sql": "4d9df2e9e6882712422aa2ee3af2c2521999167b2a4d8617e4c2e1363b097612",
-    "js/servicos/autenticacao.js": "e74e39f14b3e97df8d0b06ae1bf39e0073e5fabc408c169d2294a59388906e7f",
-    "js/servicos/administracao.js": "8b0c16f600698aa800633ecbdbc9a46d295a7e87428f32f0d931576f4bda1929",
-    "js/servicos/pedidos-dados.js": "182db4bad4fb38a0d163b6dafc163c1aa9a89b96395dd72ab9396a0334f1cd0e",
-    "js/servicos/pedidos-conta.js": "ac2a906e34c30984782f2c07acb1d0701338f3ed990b0cf925cdc7b5a777ac77",
-    "js/eventos.js": "ec941151de03ba08d3b73bd68b39fcb1c9405c4cbb3360512b710a7ad200c9bb",
-    "js/paginas/pedidos.js": "14a6fb8b82d90e70592dba6db2802dd3553f8816d9ae53b504e5458220984e9a",
-    "testes/verificar-andamento-local.cjs": "8322f9af8c4d029a1a8c1b8e2fa34646195c13991ae910614f150ced18c29773",
-    "testes/apoio/andamento-interface.cjs": "a36aedd5d986a24ee34817801677650d31801ffb0ef1513a9cf07b05ebc8c20a",
-    "index.html": "013113f6c3ff379cc5d5a50647937e80338341259c0e0c132c540437d5d5c32e",
-    "supabase/verificacoes/andamento_pedidos.sql": "f27ca12cccd392f0d875f9661562490ef5363ab9f1b4cff6aaf0ec200339091b"
+    "js/servicos/autenticacao.js": "2b5bf80db9072c7cebf144714d51b668c6a8da2941ee230fa48c08f971eff500",
+    "js/servicos/administracao.js": "22523189111e1cbfee549084cfd8231c939092a550899f36b92b950a81a96dd0",
+    "js/servicos/pedidos-dados.js": "2f27840adfdd1641eba4b528ea00ca55e017af7cc00af05c6ed33db9067835ac",
+    "js/servicos/pedidos-conta.js": "62a19c647ef5cb8c7ee6d755c2c69defe88a2e239516dbe1e5824018bbcd60e6",
+    "js/eventos.js": "b4b94b0e0d632ebf31bf3f3052984a859e5c7ce5ccfbd18c158fea3a81c73839",
+    "js/paginas/pedidos.js": "4ad76321bb66ae4c48edca6bac762bf745bd6b40eb198e1169dc0d402769dbd5",
+    "testes/verificar-andamento-local.cjs": "2af72b1446cb581a69eee6be903f374de88e6f9389f4cf83a845e5debe1f753e",
+    "testes/apoio/andamento-interface.cjs": "64ec0d16624cac44d2b6cb581c376a41185bf068d49f259283d4ca66d2818174"
   },
   "cenarios": [
     "Visitante/A/B, dono administrativo forjado e escrita direta negados; nem C edita status/datas/estoque ou trilha privada diretamente.",
@@ -800,14 +798,14 @@
       "codigo": null
     },
     {
-      "rota": "/rest/v1/rpc/avancar_pedido",
+      "rota": "/rest/v1/rpc/cancelar_pedido",
       "metodo": "POST",
       "perfil": "C",
       "status": 200,
       "codigo": null
     },
     {
-      "rota": "/rest/v1/rpc/cancelar_pedido",
+      "rota": "/rest/v1/rpc/avancar_pedido",
       "metodo": "POST",
       "perfil": "C",
       "status": 400,
@@ -842,14 +840,14 @@
       "codigo": null
     },
     {
-      "rota": "/rest/v1/rpc/cancelar_pedido",
+      "rota": "/rest/v1/rpc/avancar_pedido",
       "metodo": "POST",
       "perfil": "C",
       "status": 200,
       "codigo": null
     },
     {
-      "rota": "/rest/v1/rpc/avancar_pedido",
+      "rota": "/rest/v1/rpc/cancelar_pedido",
       "metodo": "POST",
       "perfil": "C",
       "status": 400,
@@ -1306,39 +1304,9 @@
   "dadosAnterioresPreservados": true,
   "sessoesEncerradas": true,
   "limites": [
-    "Sem aplicação/teste online, SMS, CAPTCHA ou pagamentos.",
-    "Anexos privados, correção de endereço, MFA/recuperação administrativos e produção pendentes.",
-    "Sem Realtime entre aparelhos: recarga/foco consulta o estado; avisos entre abas da mesma origem."
+    "Sem aplicação/teste online, SMS real ou cobrança bancária. Pagamentos fictícios explícitos preparam as fixtures.",
+    "Comprovantes e rastreamento possuem testes próprios e não são exercitados nesta suíte.",
+    "Esta suíte cobre andamento, recarga/foco e avisos entre abas. O teste de pagamento cobre também Realtime entre navegadores."
   ],
-  "codigoSaida": 0,
-  "regressoes": {
-    "modulos": {
-      "comando": "node testes/verificar-modulos.cjs",
-      "codigoSaida": 0,
-      "modulos": 44
-    },
-    "navegacaoDemonstrativa": {
-      "comando": "node testes/verificar-navegacao.cjs",
-      "codigoSaida": 0,
-      "log": ".cache/navegacao-andamento.log"
-    },
-    "confirmarCancelar": {
-      "resultado": "aprovado na mesma execução de andamento",
-      "escopo": "Interface confirma/reserva, avança preparação e cancela/devolve, sem movimento adicional. API exercita cancelamento, repetição e disputas com avanço."
-    }
-  },
-  "revisaoVisual": {
-    "resultado": "aprovado",
-    "larguras": [
-      390,
-      1440
-    ],
-    "observacao": "Preparação, diálogo de envio e detalhes de pedido entregue (administrador/cliente) revisados; identidade, estrutura e legibilidade preservadas. Emulação não substitui teste físico."
-  },
-  "conferenciaFinalAdicional": {
-    "resultado": "não executada",
-    "escopo": "Nova checagem da prévia 5173/configuração pública e contagens do Docker após a rodada final.",
-    "motivo": "A revisão automática de aprovação não pôde concluir por limite de uso da ferramenta; a ação não foi executada. Não foi uma avaliação de ação insegura.",
-    "limite": "Não amplia a evidência anterior: a prévia respondeu 200 com recursos 20261120-4 antes da rodada final; testes, limpeza e auditorias posteriores passaram em execução separada."
-  }
+  "migracaoPagamentoFixtures": "20261205000000"
 }

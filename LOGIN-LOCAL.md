@@ -1,5 +1,11 @@
 # Experimentar o login local
 
+**Apresentação comercial local em 05/12/2026:** as telas agora têm linguagem para clientes. Não mostram faixa de avaliação, contas/códigos fictícios, depoimentos de exemplo ou botão de reiniciar demonstração. Para conferir no Docker, use as contas A/B/C documentadas abaixo: entre com a senha que você já criou; cadastro/recuperação continuam aceitando somente os números locais autorizados e seus códigos fixos, sem SMS real. Essa restrição de segurança foi preservada. Não usar esses números/códigos online.
+
+O fechamento local usa **Registrar pedido**, abre o diálogo **Combinar pagamento no WhatsApp** com resumo e subtotal, e permite **Continuar no site**. O administrador acessa `http://127.0.0.1:5173/#/painel`; o atalho Administração no rodapé só aparece para a conta autorizada. Confirme/reserve, confira o recebimento no banco e registre o pagamento antes da preparação. Mensagens têm envio manual e não registram contato/envio/pagamento ao abrir o WhatsApp. Nenhum pagamento real deve ser realizado para testar o Docker.
+
+Essa revisão não publica o site nem aplica o pagamento manual no Supabase online. O histórico abaixo descreve etapas anteriores e pode mencionar avisos de demonstração já removidos da interface atual. [Fluxo e limites atuais](supabase/PAGAMENTOS.md).
+
 **Após “testeado”, em 04/12/2026:** preparada também a adaptação do acesso online; não publicada. O link local e os números fictícios abaixo continuam exclusivamente no Docker. Não usar esses números/códigos na nuvem. A futura avaliação online terá sessão própria, celular brasileiro e CAPTCHA real; por enquanto a prévia comum/ZIP continua demonstrativa. [Estado e limites online](INTEGRACAO-SUPABASE.md).
 
 

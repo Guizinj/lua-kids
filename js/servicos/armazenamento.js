@@ -110,7 +110,7 @@
         const aviso = document.createElement('div');
         aviso.className = 'storage-warning';
         aviso.textContent =
-          'O salvamento local está indisponível. Esta demonstração será mantida somente enquanto a página estiver aberta.';
+          'Não foi possível salvar a sacola e as preferências neste navegador. Elas podem ser perdidas ao fechar a página. Os pedidos já registrados na sua conta permanecem salvos.';
         document.body.append(aviso);
       }
     }
@@ -154,7 +154,7 @@
         localStorage.setItem(chaveArmazenamento, JSON.stringify(copia));
       } catch {
         throw new Error(
-          'Não foi possível salvar. O armazenamento pode estar cheio. Tente um anexo menor ou reinicie os dados de demonstração.',
+          'Não foi possível salvar as alterações neste navegador. Verifique o espaço disponível e tente novamente.',
         );
       }
     }

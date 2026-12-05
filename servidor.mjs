@@ -32,6 +32,7 @@ if (loginLocal) {
       captchaSitekey: '1x00000000000000000000AA',
       // O modo de regressão conserva o catálogo fictício, sem alterar o padrão da loja local.
       catalogoLocal: !catalogoDemo,
+      pagamentosHabilitados: !catalogoDemo,
     };
   } catch {
     console.error('Supabase local indisponível. Inicie com npm.cmd run banco:iniciar antes de abrir o login local.');

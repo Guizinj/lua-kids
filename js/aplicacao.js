@@ -106,17 +106,13 @@
     LuaKids.catalogo.aplicarRolagemSolicitada();
     LuaKids.acesso.atualizarReenvio();
     void LuaKids.captcha.sincronizar();
+    LuaKids.contatoPedido.sincronizar(rolar);
   }
   registrarRenderizador(renderizarPagina);
   // Não consulta a sacola antes da leitura: uma rede lenta não deve apagar seus IDs.
   if (LuaKids.catalogoDados.ativo) {
     selecionar('#conteudo').innerHTML = '<div class="container section"><p role="status">Carregando o catálogo…</p></div>';
     await LuaKids.catalogoDados.carregar();
-    selecionar('.demo-bar span:last-child').textContent =
-      LuaKids.catalogoDados.ambiente === 'online'
-        ? LuaKids.autenticacao.ativa ? 'Acesso online em avaliação. Não finalize compras reais nesta etapa.'
-          : 'Produtos reais do catálogo online. Pedidos e painel são demonstrações neste navegador.'
-        : 'Catálogo real em avaliação. Os pedidos continuam sendo testes, sem envio à loja.';
   }
   carregarEstado();
   LuaKids.favoritos.acompanhar(() => {
@@ -134,6 +130,7 @@
   });
   LuaKids.pedidosConta.inicializar();
   LuaKids.administracao.acompanhar(() => {
+    renderizarRodape();
     if (lerRota().parts[0] === 'painel') renderizarPagina(false);
   });
   LuaKids.administracao.inicializar();
@@ -145,7 +142,11 @@
     if (['pedido', 'pedidos', 'painel'].includes(lerRota().parts[0])) renderizarPagina(false);
   });
   LuaKids.atualizacoesConta.inicializar();
+  let contaDosDialogos = LuaKids.autenticacao.obterConta().id;
   LuaKids.autenticacao.acompanhar(() => {
+    const contaAtual = LuaKids.autenticacao.obterConta().id;
+    if (contaDosDialogos !== contaAtual) LuaKids.dialogos.fecharTodos();
+    contaDosDialogos = contaAtual;
     renderizarCabecalho();
     renderizarPagina(false);
   });

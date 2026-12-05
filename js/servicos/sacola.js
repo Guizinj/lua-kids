@@ -51,7 +51,7 @@
     const atual = obterEstado().cart[id] || 0;
     if (atual + quantidade > obterEstado().stock[id])
       throw new Error(
-        'A quantidade ultrapassa o estoque demonstrativo disponível para este modelo.',
+        'A quantidade ultrapassa o estoque disponível para este modelo.',
       );
     alterarEstado((copia) => {
       copia.cart[id] = atual + quantidade;
@@ -64,7 +64,7 @@
   function definirQuantidade(id, quantidade) {
     if (!Number.isInteger(quantidade)) throw new Error('Informe uma quantidade inteira de grades.');
     if (quantidade > obterEstado().stock[id])
-      throw new Error('Você atingiu o estoque disponível deste modelo na demonstração.');
+      throw new Error('Você atingiu o estoque disponível deste modelo.');
     alterarEstado((copia) => {
       if (quantidade <= 0) delete copia.cart[id];
       else copia.cart[id] = quantidade;

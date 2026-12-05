@@ -1,0 +1,307 @@
+{
+  "projeto": "emzmtlpibcripzhzgrgx",
+  "limites": [
+    "Migra estrutura e regras, sem copiar pedidos, contas, senhas ou configurações do Docker.",
+    "Não publica no GitHub Pages; a publicação do frontend é feita pelo usuário.",
+    "Não altera Twilio, CAPTCHA, Auth, armazenamento, coleta ou permissões administrativas.",
+    "Testes SQL usam claims simuladas e transações revertidas; não equivalem a teste autenticado no navegador hospedado."
+  ],
+  "migracoes": [
+    {
+      "nome": "20261119000000_criar_perfis_clientes.sql",
+      "sha256": "92c81541c323aeaab70613be48c5e511f2248ed26d8406227aacfcecb277f078"
+    },
+    {
+      "nome": "20261119000100_criar_enderecos_clientes.sql",
+      "sha256": "cb011f2886da3a520798d8fd29a6d232992212cf522394eedd106ba739e6622d"
+    },
+    {
+      "nome": "20261119000200_criar_catalogo_produtos.sql",
+      "sha256": "011501b186a344e8cfecba5ad5b7f9d2431d89f6cad13a479408c65c4072fda4"
+    },
+    {
+      "nome": "20261119000300_identificar_unidades_comerciais.sql",
+      "sha256": "e2624c65e061772c378ca562dacd3495d357a360f25db0c90d886cc3c2effa21"
+    },
+    {
+      "nome": "20261119000400_identificar_premium_e_cor_unica.sql",
+      "sha256": "1ee4d68a49995d09233d9c4a3488bcffb9d37525a03a75e6c03f9d35b5b7d340"
+    },
+    {
+      "nome": "20261119000500_criar_favoritos_clientes.sql",
+      "sha256": "afbda572dade8be91b6a8133439248b23636f6ad5004ce014e2a825bfc8822ff"
+    },
+    {
+      "nome": "20261120000000_criar_pedidos_clientes.sql",
+      "sha256": "6f807e64695dd9c3838572b6e244b95e48399846bd8dacdf8f1882cbeee63282"
+    },
+    {
+      "nome": "20261120000100_administracao_e_reserva_pedidos.sql",
+      "sha256": "99758d876f5883aede4a4ef4a808c48f416abd45fec5e1359eccc164f7f96727"
+    },
+    {
+      "nome": "20261120000200_cancelar_pedidos_e_devolver_reservas.sql",
+      "sha256": "0ea8305a3b79a50b6432f93dc95435b279a10397e5eeeb037ffcec1da63911f5"
+    },
+    {
+      "nome": "20261120000300_avancar_andamento_pedidos.sql",
+      "sha256": "4d9df2e9e6882712422aa2ee3af2c2521999167b2a4d8617e4c2e1363b097612"
+    },
+    {
+      "nome": "20261121000000_criar_comprovantes_privados.sql",
+      "sha256": "6d4f996a97ae9069f3f2e1076e3bccfb7e7fb7279588847c628bd1cbd1b274a0"
+    },
+    {
+      "nome": "20261121000100_serializar_limpeza_comprovantes.sql",
+      "sha256": "430ce34fa630445e2740adb4d35ad45ce2f201daa7fb733ac6998d866621b138"
+    },
+    {
+      "nome": "20261121000200_criar_atualizacoes_contas.sql",
+      "sha256": "9df83d345039eaf7a51e334cbe28521096dabcd924b1aa96776d69f3a100045a"
+    },
+    {
+      "nome": "20261123000000_criar_entregas_pedidos.sql",
+      "sha256": "c6751b595d6b530126295270f95d83d87f17d0e39d5d19325912de0a21def64c"
+    },
+    {
+      "nome": "20261123000100_conferir_porta_rastreamento.sql",
+      "sha256": "d8dea5d60ae15a3aa291fefee3f844a5404db72863935e484ff56e2fe5cc8970"
+    },
+    {
+      "nome": "20261123000200_sinalizar_conflito_entrega.sql",
+      "sha256": "7d2e5d2f98466a470f56c610069f7bee48e1356a75465e25a5f42c8ba6ba4102"
+    },
+    {
+      "nome": "20261205000000_registrar_pagamento_pedidos.sql",
+      "sha256": "cefce12bfa7c46a526b44f3dba4087de7ab52b491bc98cfbc1479cb5acb4fb0e"
+    },
+    {
+      "nome": "20261205000100_motivos_visiveis_pedidos.sql",
+      "sha256": "16c11900f00876f4b684739d57958b04a1553987d58770afeb27717474b924fb"
+    }
+  ],
+  "auditoriaLocal": true,
+  "dependenciasIguais": [
+    {
+      "assinatura": "confirmar_pedido(uuid,uuid)",
+      "definicao": "74bb56629330032dbc8f462d047ce9f1"
+    },
+    {
+      "assinatura": "consultar_acesso_administrativo()",
+      "definicao": "5ecc7e4c3ab03b570a1e3b25bbd50954"
+    },
+    {
+      "assinatura": "consultar_sessao_comprovante()",
+      "definicao": "326fee90dfe9b1c5e257ec7584244989"
+    },
+    {
+      "assinatura": "registrar_pedido(uuid,uuid,jsonb,jsonb)",
+      "definicao": "f03d25a78bc59f70eb92e46a8012ff8d"
+    }
+  ],
+  "estado": {
+    "administradores": 1,
+    "cancelamento_antigo": true,
+    "cancelamento_com_motivo": false,
+    "contas": 2,
+    "pagamento": false,
+    "pedidos": 0,
+    "publicadas": [
+      "public.atualizacoes_contas"
+    ],
+    "versoes": [
+      "20261119000000",
+      "20261119000100",
+      "20261119000200",
+      "20261119000300",
+      "20261119000400",
+      "20261119000500",
+      "20261120000000",
+      "20261120000100",
+      "20261120000200",
+      "20261120000300",
+      "20261121000000",
+      "20261121000100",
+      "20261121000200",
+      "20261123000000",
+      "20261123000100",
+      "20261123000200"
+    ]
+  },
+  "simulacao": {
+    "data": "2026-12-05T15:42:25.516Z",
+    "migracoes": [
+      "20261205000000_registrar_pagamento_pedidos.sql",
+      "20261205000100_motivos_visiveis_pedidos.sql"
+    ],
+    "seeds": [],
+    "roles": []
+  },
+  "patrimonioConferido": {
+    "tabelas": {
+      "privado.administradores": "b34704353413753a51ca1c273084cb28",
+      "privado.alteracoes_entregas_pedidos": "d751713988987e9331980363e24189ce",
+      "privado.andamentos_pedidos": "d751713988987e9331980363e24189ce",
+      "privado.cancelamentos_pedidos": "d751713988987e9331980363e24189ce",
+      "privado.operacoes_comprovantes": "d751713988987e9331980363e24189ce",
+      "privado.reservas_pedidos": "d751713988987e9331980363e24189ce",
+      "public.comprovantes_pedidos": "d751713988987e9331980363e24189ce",
+      "public.enderecos_clientes": "be7950c47d88d3b20d748244b585b6b5",
+      "public.entregas_pedidos": "d751713988987e9331980363e24189ce",
+      "public.favoritos_clientes": "d751713988987e9331980363e24189ce",
+      "public.fotos_produtos": "7889967bc2c66f70cd8b6014658c848e",
+      "public.itens_pedidos_clientes": "d751713988987e9331980363e24189ce",
+      "public.pedidos_clientes": "d751713988987e9331980363e24189ce",
+      "public.perfis_clientes": "7ae322736c9a3371b0c8bc82233daaae",
+      "public.produtos": "dec620fdee002cf1fe9aaecb0f881056",
+      "storage.objects": "fd38acb4e699ef8ea82a7b4c394af5c5",
+      "storage.buckets": "6123e486d405de776e82436144b09ca1"
+    },
+    "administradores": "b34704353413753a51ca1c273084cb28",
+    "contas": "e9b06e42d687b19b67b65cd6bdf84151",
+    "sequencia": {
+      "usada": false,
+      "valor": "1"
+    }
+  },
+  "atualizadoEm": "2026-12-05T15:47:02.820Z",
+  "publicacaoPendente": {
+    "data": "2026-12-05T15:45:06.252Z",
+    "arquivos": [
+      {
+        "arquivo": "estilos/contato-pedido.css",
+        "status": 404
+      },
+      {
+        "arquivo": "estilos/estrutura.css",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "estilos/responsivo.css",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "index.html",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/aplicacao.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/componentes/contato-pedido.js",
+        "status": 404
+      },
+      {
+        "arquivo": "js/componentes/dialogos.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/componentes/estrutura.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/componentes/mensagem-whatsapp.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/configuracao-autenticacao.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/eventos.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/paginas/acesso.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/paginas/como-comprar.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/paginas/endereco.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/paginas/favoritos.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/paginas/fechamento.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/paginas/inicio.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/paginas/painel.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/paginas/pedidos.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/paginas/produto.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/paginas/sacola.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/servicos/administracao.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/servicos/armazenamento.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/servicos/autenticacao.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/servicos/catalogo-dados.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/servicos/pedidos-dados.js",
+        "conteudo": "versão diferente"
+      },
+      {
+        "arquivo": "js/servicos/sacola.js",
+        "conteudo": "versão diferente"
+      }
+    ]
+  },
+  "resultado": "migração preparada; aplicação bloqueada até publicar e conferir a interface de transição",
+  "revisaoAutomatica": {
+    "acao": "npm.cmd run pagamentos:online -- aplicar",
+    "executada": false,
+    "motivo": "Remover a assinatura antiga de cancelamento antes de atualizar o site publicado pode quebrar cancelamentos.",
+    "alternativa": "Interface compatível com os dois contratos; publicação e conferência de hashes obrigatórias antes da aplicação."
+  },
+  "bancoOnlineAlterado": false,
+  "publicacaoFrontend": false,
+  "smsEnviados": 0,
+  "testesPreparacao": {
+    "pagamentoDocker": "aprovado",
+    "contatoDocker": "aprovado",
+    "sqlTransacionalDocker": "aprovado",
+    "contratosSdkSimulado": "aprovado",
+    "modulos": "aprovado",
+    "captchaSimulado": "aprovado"
+  },
+  "pacote": {
+    "arquivo": "deploy/Lua-Kids-github-pages.zip",
+    "arquivosPublicos": 70,
+    "bytes": 11613286,
+    "sha256": "821ef125d8cb95a5061770b6f27911aae39cdc1e40fd37b8be8990e20a39ad39",
+    "verificado": true,
+    "publicar": "conteúdo de site/ na raiz do GitHub Pages"
+  }
+}

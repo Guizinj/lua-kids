@@ -139,16 +139,7 @@
     width: 14px;
     height: 14px;
   }
-  .demo-bar {
-    padding: 8px 16px;
-    gap: 6px;
-    flex-wrap: wrap;
-    font-size: 9px;
-  }
-  .demo-bar > span:last-child {
-    width: 100%;
-    text-align: center;
-  } /* Banner de apresentação: texto e imagem em duas colunas no computador. */
+  /* Banner da loja: texto e imagem em duas colunas no computador. */
   .perks {
     grid-template-columns: 1fr 1fr;
     padding: 18px 0 22px;

@@ -1,0 +1,88 @@
+/* Convite de contato do fluxo local. Não altera os demais diálogos ou botões. */
+.contato-pedido-dialog {
+  width: min(520px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 24px 80px #352c3033;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.contato-pedido-dialog[open] { animation: contato-pedido-entrada 180ms ease-out; }
+.contato-pedido-selo {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #eaf5ee;
+  color: #256a45;
+}
+.contato-pedido-selo svg { width: 28px; height: 28px; }
+.contato-pedido-dialog h2 { margin: 9px 0 12px; font-size: 29px; line-height: 1.15; }
+.contato-pedido-dialog p { font-size: 15px; line-height: 1.6; }
+.contato-pedido-valor {
+  display: grid;
+  gap: 4px;
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  font-size: 14px;
+}
+.contato-pedido-valor strong { font-size: 26px; }
+.contato-pedido-valor small { color: var(--muted); }
+.button.contato-pedido-whatsapp {
+  min-height: 54px;
+  gap: 10px;
+  padding: 13px 16px;
+  white-space: normal;
+  background: #216d46;
+  border-color: #216d46;
+  color: white;
+  line-height: 1.4;
+}
+.button.contato-pedido-whatsapp:hover { background: #195538; border-color: #195538; }
+.contato-pedido-whatsapp svg { flex-shrink: 0; }
+.contato-pedido-dialog .contato-pedido-instrucao { font-size: 13px; color: var(--muted); margin: 10px 0 18px; }
+.contato-pedido-previa { text-align: left; font-size: 13px; }
+.contato-pedido-previa summary { cursor: pointer; padding: 9px 0; }
+.contato-pedido-previa pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 1.6;
+  padding: 14px;
+  background: var(--cream);
+  border-radius: 10px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+.contato-pedido-continuar { display: block; margin: 18px auto 12px; padding: 10px; }
+.contato-pedido-lembrete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  margin: 0 0 26px;
+  background: #f0f7f2;
+  border: 1px solid #cddfd2;
+  border-radius: 16px;
+}
+.contato-pedido-lembrete h2 { margin: 6px 0; font-size: 22px; }
+.contato-pedido-lembrete p { margin: 0; font-size: 14px; line-height: 1.6; }
+.contato-pedido-lembrete .button { flex: 0 0 300px; }
+@keyframes contato-pedido-entrada { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) {
+  .contato-pedido-dialog { padding: 24px 20px; }
+  .contato-pedido-dialog h2 { font-size: 26px; }
+  .contato-pedido-lembrete { flex-direction: column; align-items: stretch; padding: 20px; gap: 18px; }
+  .contato-pedido-lembrete .button { flex: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .contato-pedido-dialog[open] { animation: none; } }

@@ -45,7 +45,7 @@
       ><div class="page-heading"
         >${montarCaminho([[banco ? 'Administração' : 'Painel demonstrativo']])}
         <div class="notice"
-          >${banco ? 'Pedidos de teste do banco local. Confirmar reserva o estoque; pagamento é combinado pelo WhatsApp.' : 'Painel de demonstração aberto, sem autenticação. Use somente dados fictícios. Cadastro de produtos e edição manual do estoque ficam para uma etapa futura.'}</div
+          >${banco ? LuaKids.autenticacao.pagamentosHabilitados ? 'Confirme a disponibilidade para reservar o estoque. Combine o pagamento pelo WhatsApp e confira o recebimento no banco antes de liberar a preparação.' : 'Confira a disponibilidade antes de confirmar o pedido e reservar o estoque. Pagamento e transporte são combinados pelo atendimento.' : 'Painel de demonstração aberto, sem autenticação. Use somente dados fictícios. Cadastro de produtos e edição manual do estoque ficam para uma etapa futura.'}</div
         >${banco ? '<button class="button secondary small" data-action="administracao-recarregar">Atualizar pedidos</button>' : ''}<div class="stat-grid"
           >${[
             ['Pedidos no histórico', pedidos.length],
@@ -134,7 +134,7 @@
           ).includes(q)),
     );
     root.innerHTML = orders.length
-      ? `<table class="orders-table"><thead><tr><th scope="col">Pedido / data</th><th scope="col">Cliente</th><th scope="col">Status</th><th scope="col">Produtos</th><th scope="col"><span class="visually-hidden">Detalhes</span></th></tr></thead><tbody>${orders.map((o) => `<tr><td data-label="Pedido / data"><a href="#/painel/pedido/${escaparHTML(o.id)}">${escaparHTML(o.id)}</a><small>${formatarData(o.createdAt)}</small></td><td data-label="Cliente">${escaparHTML(o.customer.name)}<small>${escaparHTML(o.customer.city)}/${escaparHTML(o.customer.uf)}</small></td><td data-label="Status">${montarEtiquetaStatus(o.status)}</td><td data-label="Produtos">${formatarDinheiro(o.total)}<small>${o.pieces} peças</small></td><td data-label=""><a href="#/painel/pedido/${escaparHTML(o.id)}" aria-label="Abrir pedido ${escaparHTML(o.id)}">Abrir →</a></td></tr>`).join('')}</tbody></table>`
+      ? `<table class="orders-table"><thead><tr><th scope="col">Pedido / data</th><th scope="col">Cliente</th><th scope="col">Status</th><th scope="col">Produtos</th><th scope="col"><span class="visually-hidden">Detalhes</span></th></tr></thead><tbody>${orders.map((o) => `<tr><td data-label="Pedido / data"><a href="#/painel/pedido/${escaparHTML(o.id)}">${escaparHTML(o.id)}</a><small>${formatarData(o.createdAt)}</small></td><td data-label="Cliente">${escaparHTML(o.customer.name)}<small>${escaparHTML(o.customer.city)}/${escaparHTML(o.customer.uf)}</small></td><td data-label="Status">${montarEtiquetaStatus(o.status)}${LuaKids.telaPedidos.montarSituacaoPagamento(o)}</td><td data-label="Produtos">${formatarDinheiro(o.total)}<small>${o.pieces} peças</small></td><td data-label=""><a href="#/painel/pedido/${escaparHTML(o.id)}" aria-label="Abrir pedido ${escaparHTML(o.id)}">Abrir →</a></td></tr>`).join('')}</tbody></table>`
       : montarEstadoVazio(
           'search',
           'Nenhum pedido encontrado.',

@@ -40,7 +40,7 @@
           ? favorites.map(montarCartaoProduto).join('')
           : conectado && situacao.erro ? '' : montarEstadoVazio(
               'heart',
-              'Qual look vai ganhar seu coração?',
+              'Você ainda não tem favoritos',
               'Toque no coração dos produtos para montar sua seleção de favoritos.',
               '<a class="button" href="#/catalogo">Conhecer a seleção</a>',
             )}</div>`)}

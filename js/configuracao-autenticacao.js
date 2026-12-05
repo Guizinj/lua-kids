@@ -12,5 +12,7 @@
     captchaSitekey: '0x4AAAAAAGgB7b6gsuwvwMOL',
     // Sinais privados e comprovantes autenticados no endereço online autorizado.
     realtimeHabilitado: true, comprovantesHabilitados: true,
+    // A interface consulta o contrato do banco antes de ativar pagamento e motivos.
+    pagamentosHabilitados: true,
   });
 })();

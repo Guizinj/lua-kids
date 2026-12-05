@@ -61,12 +61,13 @@
   }
 
   /**
-   * Monta os links de navegação e atendimento e a ação de reiniciar somente a demonstração.
+   * Monta os links de navegação e atendimento. Administração só aparece para acesso autorizado.
    * Nenhuma mensagem é enviada automaticamente.
    */
   function renderizarRodape() {
+    const administracao = LuaKids.administracao?.ativo && LuaKids.administracao.obterSituacao().acesso;
     selecionar('#footer').innerHTML =
-      `<div class="container"><div class="footer-grid"><div>${montarMarca()}<p>Moda infantil com delicadeza em cada detalhe. Uma seleção para encantar os pequenos e completar a sua loja.</p></div><div><p class="footer-title">A sua próxima compra</p><div class="footer-links"><a href="#/catalogo">Explorar o catálogo</a><a href="#/como-comprar">Como funcionam as grades</a><a href="#/pedidos">Acompanhar meus pedidos</a><a href="#/favoritos">Meus favoritos</a></div></div><div><p class="footer-title">Vamos conversar?</p><div class="footer-links"><a href="https://wa.me/${WHATSAPP_LOJA}" target="_blank" rel="noopener noreferrer">WhatsApp · (81) 98116-4812</a><span>Caruaru · Pernambuco</span><span>Entrega grátis em Caruaru/PE</span><a href="#/painel">${LuaKids.administracao?.ativo ? 'Administração' : 'Painel de acompanhamento · demo'}</a></div></div></div><div class="footer-bottom"><span>Lua Kids © ${new Date().getFullYear()} · Prévia com conteúdo ilustrativo</span><span>${LuaKids.pedidosConta?.ativo ? 'Pedidos de teste salvos na conta local' : LuaKids.autenticacao?.ativa ? 'Pedidos de teste salvos neste navegador' : 'Dados salvos somente neste navegador'} · <button type="button" data-action="reset">Reiniciar demonstração</button></span></div></div>`;
+      `<div class="container"><div class="footer-grid"><div>${montarMarca()}<p>Moda infantil no atacado, em grades completas. Pedido mínimo de 10 peças.</p></div><div><p class="footer-title">Sua compra</p><div class="footer-links"><a href="#/catalogo">Explorar o catálogo</a><a href="#/como-comprar">Como comprar</a><a href="#/pedidos">Acompanhar meus pedidos</a><a href="#/favoritos">Meus favoritos</a></div></div><div><p class="footer-title">Atendimento</p><div class="footer-links"><a href="https://wa.me/${WHATSAPP_LOJA}" target="_blank" rel="noopener noreferrer">WhatsApp · (81) 98116-4812</a><span>Caruaru · Pernambuco</span><span>Entrega grátis em Caruaru/PE</span>${administracao ? '<a href="#/painel">Administração</a>' : ''}</div></div></div><div class="footer-bottom"><span>Lua Kids © ${new Date().getFullYear()}</span><span>Pagamento e entrega combinados pelo WhatsApp</span></div></div>`;
   }
   LuaKids.estrutura = { renderizarCabecalho, renderizarRodape, fecharMenuConta };
 })();

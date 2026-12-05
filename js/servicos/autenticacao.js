@@ -13,6 +13,8 @@
     configuracao.captchaSitekey === '0x4AAAAAAGgB7b6gsuwvwMOL');
   const ativa = local || online;
   const ambiente = online ? 'online' : local ? 'local' : '';
+  let pagamentosHabilitados = local && configuracao.pagamentosHabilitados === true;
+  let consultaContrato;
   const chavePerfil = id => 'auth-' + (online ? 'online' : 'local') + ':' + id;
   const telefonePermitido = telefone => local ? numerosDeTeste.includes(telefone) : online && /^\+55[1-9]\d9\d{8}$/.test(telefone);
   const numerosDeTeste = ['+12025550101', '+12025550102', '+12025550103', '+12025550104'];
@@ -32,6 +34,22 @@
   const obterDesafio = () => ({ ...desafio,
     reenviarEm: Math.max(0, Math.ceil((desafio.proximoEnvio - Date.now()) / 1000)) });
   const obterSenhaPendente = () => senhaPendente && conta.id === senhaPendente.id ? { ...senhaPendente } : null;
+  /** Transição online: consulta sem linhas, sob a sessão atual. Não infere contrato por falha de rede. */
+  async function conferirContratoPedidos() {
+    if (!online || configuracao.pagamentosHabilitados !== true || pagamentosHabilitados) return;
+    if (consultaContrato) return consultaContrato;
+    consultaContrato = (async () => {
+      const { data, error } = await cliente.from('pedidos_clientes')
+        .select('pagamento_status,pagamento_recebido_em,pagamento_versao,pagamento_correcao_motivo,pagamento_corrigido_em,cancelamento_motivo')
+        .limit(0).abortSignal(AbortSignal.timeout(10000));
+      // Somente coluna ausente caracteriza o banco anterior. 401/403/rede nunca liberam operações.
+      if (error?.code === '42703') return;
+      if (error || !Array.isArray(data) || data.length)
+        throw new Error('Não foi possível conferir a atualização dos pedidos. Confira a conexão e tente novamente.');
+      pagamentosHabilitados = true;
+    })();
+    try { await consultaContrato; } finally { consultaContrato = null; }
+  }
   function guardarSenhaPendente(valor) {
     senhaPendente = valor;
     // Apenas indicação de tela. Autorização continua sendo a sessão validada no Auth.
@@ -86,8 +104,7 @@
     if (erro?.code === 'captcha_failed') return new Error('Refaça a verificação de segurança e tente novamente.');
     if (erro?.code === 'weak_password') return new Error('Use uma senha com pelo menos 10 caracteres, incluindo letras e números.');
     if (erro?.code === 'same_password') return new Error('Escolha uma senha diferente da anterior.');
-    return new Error(local ? 'Não foi possível concluir. Confira se o ambiente local está ligado e tente novamente.' :
-      'Não foi possível concluir. Confira sua conexão e tente novamente.');
+    return new Error('Não foi possível concluir. Confira sua conexão e tente novamente.');
   }
 
   /** A identidade é consultada no Auth; a ficha vem do banco protegido por RLS. */
@@ -104,6 +121,7 @@
       if (error) throw error;
       if (!data.user?.phone_confirmed_at || !telefonePermitido('+' + data.user.phone))
         throw new Error('Celular da conta não confirmado ou incompatível com este ambiente.');
+      await conferirContratoPedidos();
       let ficha = await cliente.from('perfis_clientes').select('id,nome').eq('id', data.user.id).maybeSingle();
       if (ficha.error) throw ficha.error;
       if (!ficha.data) {
@@ -120,8 +138,7 @@
         nome: ficha.data.nome || '', telefone: '+' + data.user.phone, erro: '', endereco, erroEndereco });
     } catch {
       if (atual === versao) projetarConta({ carregando: false, id: '', nome: '', telefone: '',
-        erro: local ? 'Não foi possível recuperar sua conta. Confira o ambiente local e tente novamente.' :
-          'Não foi possível recuperar sua conta. Confira sua conexão e tente novamente.' });
+        erro: 'Não foi possível recuperar sua conta. Confira sua conexão e tente novamente.' });
     }
   }
 
@@ -176,7 +193,7 @@
     if (online && digitos.length === 11) digitos = '55' + digitos;
     const normalizado = '+' + digitos;
     if (!telefonePermitido(normalizado))
-      throw new Error(local ? 'Neste teste, use somente uma das contas fictícias informadas na tela.' :
+      throw new Error(local ? 'Confira o número de celular e tente novamente.' :
         'Informe um celular brasileiro com DDD e nove dígitos, por exemplo: (81) 99999-9999.');
     return normalizado;
   }
@@ -336,6 +353,7 @@
   async function consultarPedidos() {
     const id = conta.id, geracao = geracaoConta;
     if (!cliente || !id || conta.erro) throw new Error('Entre na sua conta para consultar os pedidos.');
+    await conferirContratoPedidos();
     const pedidos = await LuaKids.pedidosDados.consultar(cliente, id);
     if (conta.id !== id || geracao !== geracaoConta) throw new Error('A conta mudou. Confira o acesso antes de continuar.');
     return pedidos;
@@ -348,6 +366,8 @@
     const { data, error } = await cliente.auth.getUser();
     if (error || data.user?.id !== id || conta.id !== id || geracao !== geracaoConta)
       throw new Error('A conta mudou ou saiu. Sua sacola está guardada.');
+    await conferirContratoPedidos();
+    if (conta.id !== id || geracao !== geracaoConta) throw new Error('A conta mudou. Confira o acesso antes de registrar o pedido.');
     const codigo = await LuaKids.pedidosDados.registrar(cliente, parametros);
     if (conta.id !== id || geracao !== geracaoConta)
       throw new Error('A conta mudou durante o envio. Confira o envio anterior ao entrar novamente na conta.');
@@ -366,12 +386,13 @@
   async function consultarPedidosAdministrativos() {
     const id = conta.id, geracao = geracaoConta;
     if (!await consultarAcessoAdministrativo()) throw new Error('Acesso exclusivo de administrador.');
+    await conferirContratoPedidos();
     const pedidos = await LuaKids.pedidosDados.consultar(cliente, id, { administracao: true });
     if (conta.id !== id || geracao !== geracaoConta) throw new Error('A conta mudou. Confira o acesso.');
     return pedidos;
   }
 
-  async function alterarPedidoAdministrativo(pedidoId, administradorId, operacao, novoStatus) {
+  async function alterarPedidoAdministrativo(pedidoId, administradorId, operacao, novoStatus, motivo) {
     const cancelar = operacao === 'cancelar', avancar = operacao === 'avancar';
     if (avancar && !['preparando', 'enviado', 'entregue'].includes(novoStatus)) throw new Error('Etapa de andamento inválida.');
     const id = conta.id, geracao = geracaoConta;
@@ -379,11 +400,17 @@
     const { data: identidade, error: erroIdentidade } = await cliente.auth.getUser();
     if (erroIdentidade || identidade.user?.id !== id || conta.id !== id || geracao !== geracaoConta)
       throw new Error('A conta mudou. Confira o acesso antes de continuar.');
+    const contratoAnterior = pagamentosHabilitados;
+    await conferirContratoPedidos();
+    if (conta.id !== id || geracao !== geracaoConta) throw new Error('A conta mudou. Confira o acesso antes de continuar.');
+    if (contratoAnterior !== pagamentosHabilitados)
+      throw new Error('Os pedidos foram atualizados. Confira o pedido novamente antes de confirmar esta ação.');
     const { data, error } = await cliente.rpc(avancar ? 'avancar_pedido' : cancelar ? 'cancelar_pedido' : 'confirmar_pedido',
-      { p_administrador_id: id, p_pedido_id: pedidoId, ...(avancar ? { p_status: novoStatus } : {}) })
+      { p_administrador_id: id, p_pedido_id: pedidoId, ...(avancar ? { p_status: novoStatus } : {}),
+        ...(cancelar && pagamentosHabilitados ? { p_motivo: motivo || '' } : {}) })
       .abortSignal(AbortSignal.timeout(15000)).single();
     if (conta.id !== id || geracao !== geracaoConta) throw new Error('A conta mudou durante a operação. Confira o resultado no painel da conta administrativa.');
-    if (error) throw new Error(['22023','42501'].includes(error.code) ? error.message
+    if (error) throw new Error(['22023','42501','PT409'].includes(error.code) ? error.message
       : 'Não foi possível conferir o resultado. Atualize o painel antes de tentar novamente; repetir a operação não duplica movimentos de estoque.');
     if (data?.pedido_id !== pedidoId || data.status !== (avancar ? novoStatus : cancelar ? 'cancelado' : 'confirmado') ||
         cancelar && typeof data.devolveu_estoque !== 'boolean' || avancar && !Number.isFinite(Date.parse(data.alterado_em)))
@@ -391,7 +418,7 @@
     return data;
   }
   const confirmarPedidoAdministrativo = (pedidoId, administradorId) => alterarPedidoAdministrativo(pedidoId, administradorId, 'confirmar');
-  const cancelarPedidoAdministrativo = (pedidoId, administradorId) => alterarPedidoAdministrativo(pedidoId, administradorId, 'cancelar');
+  const cancelarPedidoAdministrativo = (pedidoId, administradorId, motivo) => alterarPedidoAdministrativo(pedidoId, administradorId, 'cancelar', undefined, motivo);
   const avancarPedidoAdministrativo = (pedidoId, administradorId, status) => alterarPedidoAdministrativo(pedidoId, administradorId, 'avancar', status);
 
   async function salvarEntregaAdministrativa(pedidoId, administradorId, dados, versaoBase) {
@@ -412,6 +439,27 @@
     }
     if (data?.pedido_id !== pedidoId || typeof data.versao !== 'string' || !Number.isFinite(Date.parse(data.alterado_em)))
       throw new Error('Atualize o pedido para conferir os dados de entrega.');
+    return data;
+  }
+
+  async function registrarPagamentoAdministrativo(pedidoId, administradorId, acao, versaoBase, operacaoId, motivo = '') {
+    const id = conta.id, geracao = geracaoConta;
+    if (!pagamentosHabilitados || !cliente || !id || conta.erro || id !== administradorId)
+      throw new Error('Confira o acesso administrativo e atualize o pedido antes de continuar.');
+    const identidade = await cliente.auth.getUser();
+    if (identidade.error || identidade.data.user?.id !== id || conta.id !== id || geracao !== geracaoConta)
+      throw new Error('A conta mudou. Confira o acesso antes de registrar o pagamento.');
+    const { data, error } = await cliente.rpc('registrar_pagamento_pedido', {
+      p_administrador_id: id, p_pedido_id: pedidoId, p_acao: acao,
+      p_versao_base: versaoBase, p_operacao_id: operacaoId, p_motivo: motivo,
+    }).abortSignal(AbortSignal.timeout(15000)).single();
+    if (conta.id !== id || geracao !== geracaoConta)
+      throw new Error('A conta mudou. Confira o resultado na conta administrativa.');
+    if (error) throw new Error(['22023', '42501', 'PT409', '40001'].includes(error.code) ? error.message :
+      'Não foi possível conferir o resultado. Atualize o pedido antes de tentar novamente.');
+    if (data?.pedido_id !== pedidoId || data.pagamento_status !== (acao === 'receber' ? 'pago' : 'pendente') ||
+        typeof data.pagamento_versao !== 'string' || acao === 'receber' && !Number.isFinite(Date.parse(data.pagamento_recebido_em)))
+      throw new Error('Atualize o pedido para conferir o pagamento.');
     return data;
   }
 
@@ -461,7 +509,7 @@
     };
   }
 
-  LuaKids.autenticacao = { ativa, ambiente, chavePerfil, inicializar, obterConta, obterDesafio, acompanhar, acompanharAtualizacoes,
+  LuaKids.autenticacao = { ativa, ambiente, get pagamentosHabilitados() { return pagamentosHabilitados; }, registrarPagamentoAdministrativo, chavePerfil, inicializar, obterConta, obterDesafio, acompanhar, acompanharAtualizacoes,
     solicitarCodigo, confirmarCodigo, entrarComSenha, definirSenha, obterSenhaPendente,
     salvarNome, salvarEndereco, sair, atualizarSessao, trocarNumero,
     restaurarProjecao, consultarFavoritos, salvarFavorito, consultarPedidos, registrarPedido,

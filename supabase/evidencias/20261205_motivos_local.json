@@ -1,0 +1,58 @@
+{
+  "data": "2026-12-05T15:34:47.033Z",
+  "ambiente": "Docker local",
+  "resultado": "aprovado",
+  "cenarios": [
+    "Pedido nasce pendente; A/B isolados; visitante, cliente, identidade forjada e escrita direta negados; trilha privada não é exposta.",
+    "Banco bloqueia preparação pendente; seis repetições geram um registro; versão antiga e conteúdo divergente recusados; correção concorrente gera sucesso/conflito sem mexer no estoque.",
+    "Andamento exige pagamento, não permite desfazer após preparar; legados podem ser regularizados sem inferência. Cancelamento sem pagamento preserva pendência e devolve só a reserva.",
+    "Cancelamento exige motivo no banco e não tem rota antiga de desvio; duas abas preservam um motivo, seis repetições devolvem estoque uma vez; cliente B não lê o motivo de A.",
+    "Interface: reserva discreta fora dos botões, acompanhamento mostra confirmação pendente e WhatsApp inclui subtotal histórico com transporte correto para Caruaru/Recife.",
+    "Interface: Voltar/falha anterior não gravam; resposta perdida é relida, clique duplo não duplica e cliente/outra aba atualizam sem F5.",
+    "Interface: correção exige motivo e informa visibilidade; cliente recebe texto escapado por realtime/recarga. Troca de pedido/conta descarta confirmação. WhatsApp editável/restaurável.",
+    "Interface: preparação liberada após pagamento, correção removida depois de preparar, celular/desktop sem transbordamento e cancelamento pago mantém aviso de devolução manual.",
+    "Revogação do administrador e sessão encerrada recusam pagamento com o mesmo JWT.",
+    "Somente fixtures desta rodada removidas; produtos, estoque, pedidos e cadastros anteriores preservados."
+  ],
+  "auditoria": {
+    "dados_de_pagamento_fora_da_publicacao": true,
+    "estado_e_data_coerentes": true,
+    "migracao_local_unica": true,
+    "operacao_com_caminho_fixo": true,
+    "operador_api_sem_trilha_direta": true,
+    "pagamento_sem_update_direto": true,
+    "sessao_chama_operacao_validada": true,
+    "sessao_sem_trilha_direta": true,
+    "trilha_com_rls_forcado": true,
+    "visitante_sem_operacao": true,
+    "visitante_sem_trilha": true
+  },
+  "auditoriaMotivos": {
+    "cancelamento_com_caminho_fixo": true,
+    "cancelamento_privado_protegido": true,
+    "cancelamento_sem_motivo_removido": true,
+    "migracao_adicional_unica": true,
+    "motivos_fora_do_realtime_publicado": true,
+    "motivos_publicos_coerentes": true,
+    "motivos_sem_escrita_direta": true,
+    "pagamento_privado_protegido": true,
+    "sessao_chama_cancelamento_validado": true,
+    "visitante_sem_cancelamento": true
+  },
+  "dadosAnterioresPreservados": true,
+  "sequenciaPreservada": true,
+  "sha256": {
+    "supabase/migrations/20261205000000_registrar_pagamento_pedidos.sql": "cefce12bfa7c46a526b44f3dba4087de7ab52b491bc98cfbc1479cb5acb4fb0e",
+    "supabase/migrations/20261205000100_motivos_visiveis_pedidos.sql": "16c11900f00876f4b684739d57958b04a1553987d58770afeb27717474b924fb",
+    "testes/verificar-pagamento-local.cjs": "b2d2faa0d2cf2ff6457133d75650f7f762f3bc28fc6fa150c261d68b59171f5a",
+    "js/servicos/autenticacao.js": "0346583a8fe384d69e089bbb9a2b3ebe38cc62bb380f2c6b2525c3d9a556a2b2",
+    "js/servicos/pedidos-dados.js": "b9c9964db01888eb7e418a36a5c13baa0107d27fa75bcd87445866df5cf6d9cb",
+    "js/servicos/administracao.js": "79171279026d53bf6a712e26b1108f511b429f9359c9378cf58ac259893ca2ad",
+    "js/paginas/pedidos.js": "737f4a15426d1e28bdcbda16ef2f38ca13aada6f685a60258da747f931792d5d",
+    "js/eventos.js": "1da26a08b536d04334b381e51b440fa42975292e78cecaf6b5b49c7c64f28f5d"
+  },
+  "limites": [
+    "Sem alteração no Supabase online, GitHub Pages ou pacotes de publicação.",
+    "Pagamento manual simulado; nenhum banco financeiro, SMS real ou envio de WhatsApp."
+  ]
+}
