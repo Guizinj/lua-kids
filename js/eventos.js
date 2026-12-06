@@ -481,6 +481,7 @@
    * O evento storage atualiza a outra aba da mesma origem; não sincroniza outros aparelhos.
    */
   function registrarEventos() {
+    LuaKids.produto.registrarGestos();
     document.addEventListener('click', tratarClique);
     document.addEventListener('cancel', evento => {
       if (evento.target.matches('#dispatch-file[data-real="sim"]')) LuaKids.comprovantesConta.fecharSeletor(evento.target);

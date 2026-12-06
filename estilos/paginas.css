@@ -170,6 +170,31 @@
   height: 100%;
   object-fit: cover;
 }
+.detail-photo[data-galeria-produto] {
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.detail-photo[data-galeria-produto]:active { cursor: grabbing; }
+.detail-photo > img { user-select: none; -webkit-user-drag: none; }
+.contador-fotos-detalhe {
+  position: absolute;
+  inset: auto 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.contador-fotos-detalhe > span {
+  border-radius: 20px;
+  padding: 6px 10px;
+  background: #fffdf8ed;
+  color: var(--ink);
+  font-size: 12px;
+}
+@media (hover: hover) {
+  .orientacao-gesto-fotos { visibility: hidden; }
+}
 .foto-produto-real img {
   object-fit: contain;
 }

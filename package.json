@@ -23,6 +23,7 @@
     "github:preparar": "node ferramentas/preparar-vercel.cjs --github-pages",
     "testar:previa-online": "node testes/verificar-previa-online.cjs",
     "testar:modulos": "node testes/verificar-modulos.cjs",
+    "testar:galeria": "node testes/verificar-galeria-produto.cjs",
     "testar:entrega-previa": "node testes/verificar-entrega-previa.cjs",
     "testar:entregas-local": "node testes/verificar-entregas-locais.cjs",
     "testar:autenticacao-local": "node testes/verificar-autenticacao-local.cjs",
