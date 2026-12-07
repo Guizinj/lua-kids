@@ -44,7 +44,9 @@ Envio do WhatsApp e confirmação de pagamento são manuais. Caruaru/PE tem entr
 | testes/ | Regressões de interface, isolamento e operações do banco |
 | package.json, package-lock.json, node_modules/ | Comandos e dependências do desenvolvimento |
 | .git/ | Histórico do projeto e recuperação de versões |
-| .cache/ | Saídas temporárias; apenas a última cópia privada de limpeza foi mantida nesta organização |
+| publicacao/ | Distribuição gerada: site mínimo, configuração Vercel e instruções do domínio; ignorada pelo Git |
+| deploy/ | ZIP atual da distribuição; ignorado pelo Git |
+| .cache/ | Cópias privadas de recuperação e logs da prévia ativa; temporários dos pacotes são removidos após a geração |
 
 As imagens ilustrativas ainda são referenciadas pelo modo demonstrativo e pelo tratamento de imagens ausentes. Fotos originais do catálogo, SDK, fonte, bibliotecas de imagem e respectivas licenças fazem parte das dependências. Não excluir migrações antigas ou evidências usadas pelas ferramentas.
 
@@ -93,13 +95,18 @@ Ordem usada na promoção e mantida para futuras atualizações de contrato:
 
 A simulação somente leitura continua disponível em `npm.cmd run pagamentos:online -- simular`. Detalhes em [Pagamento e WhatsApp](supabase/PAGAMENTOS.md).
 
-Os ZIPs antigos foram removidos porque estavam desatualizados. Gere uma distribuição nova somente no momento adequado:
+Para preparar a pasta separada e o ZIP atualizados, sem publicar ou alterar o banco:
 
 ```powershell
-npm.cmd run vercel:preparar
+npm.cmd run publicacao:preparar
+npm.cmd run testar:publicacao
 ```
 
-O comando cria deploy/Lua-Kids-vercel.zip sem publicar. Vercel requer autorizar o domínio exato no código, Turnstile e serviços privados. Não enviar a pasta completa do desenvolvimento como site.
+O comando atualiza **publicacao/** e **deploy/Lua-Kids-vercel.zip**. `vercel:preparar` continua como atalho para a mesma geração. Gere novamente após alterar arquivos públicos e antes de cada entrega; não edite a cópia gerada. `testar:publicacao` verifica hashes, arquivos permitidos, cabeçalhos e recusa de credenciais fictícias, sem rede/banco.
+
+Em publicacao/, somente **site/** é a saída pública. **CONFIGURACAO.md** explica domínio/DNS/HTTPS, as duas guardas de origem, Turnstile, Supabase Auth, CORS de comprovantes e os testes antes da liberação. Os identificadores e chaves publicáveis necessários ao navegador acompanham o frontend; segredos, backups, ferramentas, migrações e evidências não entram. A busca por padrões de segredos é uma proteção adicional e não detecta todo tipo de informação sensível.
+
+O domínio ainda não foi definido, e a regressão de processamento de comprovantes encontrou limite de CPU. Gerar esta pasta não homologa esse fluxo nem autoriza login em qualquer domínio. Use somente o pacote em repositório separado ou na CLI da Vercel; nunca publique a pasta inteira de desenvolvimento. O pacote fica ignorado neste repositório para evitar duplicatas acidentais.
 
 ## Referências
 

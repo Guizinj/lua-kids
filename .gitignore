@@ -3,6 +3,7 @@ node_modules/
 .cache/
 /previa/
 /deploy/
+/publicacao/
 
 # Segredos locais nunca devem entrar no repositório.
 .env

@@ -16,6 +16,10 @@ CSP preparada no `index.html` e no servidor local; pacote Vercel atualizado com 
 
 ## Ambiente e arquivos
 
+Organização de 07/12/2026: `npm.cmd run publicacao:preparar` gera a pasta separada `publicacao/` (somente `site/` como saída pública, `vercel.json`, guia e manifesto) e atualiza `deploy/Lua-Kids-vercel.zip`. O pacote é ignorado pelo Git, não recebe arquivos internos nem segredos e não publica/configura serviços. `npm.cmd run testar:publicacao` confere integridade, exclusões, detecção de credenciais e bloqueio de remoção fora da saída. Regenerar antes de cada entrega; alterações só na origem. Domínio próprio e processamento de comprovantes continuam pendentes conforme o guia. Preservar backups privados local/online e dependências/testes/migrações necessários à manutenção.
+
+Limpeza nessa organização: 263 arquivos/51,59 MB removidos (ZIP antigo do GitHub, estágios de publicação, cópia temporária de migrações, capturas/diagnósticos e recuperações de testes já encerrados). Dois backups privados foram preservados por hash, assim como os logs usados pelo servidor ativo. Código, imagens de origem, testes, ferramentas, dependências instaladas e histórico de migrações continuam necessários. Nenhum banco foi acessado/alterado pela limpeza. [Evidência](supabase/evidencias/20261207_limpeza_arquivos.json).
+
 Workspace Windows: C:\\Users\\djpri\\Documents\\Projetos Reais\\lua-kids. Servidor real local: http://127.0.0.1:5173/, comando npm.cmd run loja:local. Supabase Docker Lua Kids: API 127.0.0.1:54321 e banco 127.0.0.1:54322.
 
 Existe outro projeto Docker, projeto-nfc, com portas 55421/55422: não tocá-lo. Ferramentas de operação devem usar ferramentas/apoio/supabase-local.cjs para validar o destino e capturar saídas sensíveis em memória. Não imprimir status bruto da CLI, senhas, tokens ou chaves privilegiadas.

@@ -1,0 +1,16 @@
+{
+    "data":  "2026-12-07T19:30:30.4233176Z",
+    "resultado":  "aprovado",
+    "arquivosRemovidos":  263,
+    "bytesRemovidos":  54090859,
+    "backupsPrivadosPreservados":  2,
+    "hashesBackupsPreservados":  true,
+    "bancoAlterado":  false,
+    "categoriasRemovidas":  [
+                                "cópias temporárias de pacotes",
+                                "cópia de trabalho de migrações já aplicadas",
+                                "capturas/diagnósticos de interface",
+                                "recuperações de testes já encerrados",
+                                "ZIP antigo do GitHub Pages"
+                            ]
+}

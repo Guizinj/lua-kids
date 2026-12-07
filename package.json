@@ -20,6 +20,8 @@
     "loja:previa": "node servidor.mjs",
     "previa:preparar": "node ferramentas/preparar-previa.cjs",
     "vercel:preparar": "node ferramentas/preparar-vercel.cjs",
+    "publicacao:preparar": "node ferramentas/preparar-vercel.cjs",
+    "testar:publicacao": "node testes/verificar-publicacao.cjs",
     "github:preparar": "node ferramentas/preparar-vercel.cjs --github-pages",
     "testar:previa-online": "node testes/verificar-previa-online.cjs",
     "testar:modulos": "node testes/verificar-modulos.cjs",
