@@ -1,0 +1,21 @@
+/* Classes substituem atributos style para manter a CSP sem unsafe-inline. */
+.espaco-superior-18 { margin-top: 18px; }
+.espaco-superior-28 { margin-top: 28px; }
+.espaco-inferior-18 { margin-bottom: 18px; }
+.espaco-inferior-23 { margin-bottom: 23px; }
+.contato-pedido-texto { margin: 0 0 17px; }
+.sacola-vazia { padding-top: 28px; }
+.section.modelos-relacionados { border-top: 1px solid var(--line); }
+#delivery-notice { margin-top: 22px; }
+[data-motivo-cliente] { white-space: pre-wrap; overflow-wrap: anywhere; }
+.progress-fill.progresso-0 { width: 0%; }
+.progress-fill.progresso-10 { width: 10%; }
+.progress-fill.progresso-20 { width: 20%; }
+.progress-fill.progresso-30 { width: 30%; }
+.progress-fill.progresso-40 { width: 40%; }
+.progress-fill.progresso-50 { width: 50%; }
+.progress-fill.progresso-60 { width: 60%; }
+.progress-fill.progresso-70 { width: 70%; }
+.progress-fill.progresso-80 { width: 80%; }
+.progress-fill.progresso-90 { width: 90%; }
+.progress-fill.progresso-100 { width: 100%; }

@@ -90,17 +90,18 @@
     if (order.real) return LuaKids.comprovantesConta.montar(order, Boolean(LuaKids.navegacao.lerRota().parts[0] === 'painel'));
     if (
       !order.attachment ||
-      !/^data:image\/(png|jpeg|webp);base64,/.test(order.attachment.data)
+      typeof order.attachment.data !== 'string' ||
+      !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(order.attachment.data)
     )
       return '<p class="small-print">O comprovante de despacho aparecerá aqui quando a loja anexar a imagem.</p>';
     return /* HTML */ `<img
         class="attachment-preview"
-        src="${order.attachment.data}"
+        src="${escaparHTML(order.attachment.data)}"
         alt="Comprovante de despacho do pedido ${escaparHTML(order.id)}"
       /><p class="attachment-name">${escaparHTML(order.attachment.name)}</p
       ><a
         class="text-link"
-        href="${order.attachment.data}"
+        href="${escaparHTML(order.attachment.data)}"
         download="${escaparHTML(order.attachment.name)}"
         >Baixar comprovante ${montarIcone('arrow')}</a
       >`;
@@ -157,7 +158,7 @@
       titulo: 'Registro de pagamento corrigido · Aguardando pagamento', at: order.payment.correction.at, motivo: order.payment.correction.reason,
     });
     return eventos.sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).map(evento =>
-      `<li><strong>${escaparHTML(evento.titulo)}</strong><small>${formatarData(evento.at)} · ${new Date(evento.at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</small>${evento.motivo ? `<small data-motivo-cliente style="white-space:pre-wrap;overflow-wrap:anywhere">Motivo: ${escaparHTML(evento.motivo)}</small>` : ''}</li>`).join('');
+      `<li><strong>${escaparHTML(evento.titulo)}</strong><small>${formatarData(evento.at)} · ${new Date(evento.at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</small>${evento.motivo ? `<small data-motivo-cliente>Motivo: ${escaparHTML(evento.motivo)}</small>` : ''}</li>`).join('');
   }
 
   function montarDetalhesPedido(id, admin = false) {
@@ -228,7 +229,7 @@
                 ? 'Prazo e horário da entrega serão combinados com a loja.'
                 : 'O transporte é combinado no atendimento e não está incluído neste subtotal.'}</p
             >${order.status === 'aguardando'
-              ? '<div class="notice" style="margin-top:18px">A loja ainda vai confirmar a disponibilidade e combinar o pagamento. O estoque ainda não está reservado.</div>'
+              ? '<div class="notice espaco-superior-18">A loja ainda vai confirmar a disponibilidade e combinar o pagamento. O estoque ainda não está reservado.</div>'
               : ''}</section
           ><section class="panel-card"
             ><h2>Acompanhamento do pedido</h2
@@ -251,13 +252,12 @@
             ><h2>${admin ? 'Acompanhar este pedido' : 'Fale com a loja'}</h2>${adminBanco
               ? montarAcoesAdministrativas(order)
               : admin
-              ? `<div class="notice" style="margin-bottom:18px">Painel demonstrativo sem login. As ações alteram apenas os dados deste navegador.</div><div class="admin-actions">${nextStatus ? `<button class="button" data-action="status" data-id="${escaparHTML(order.id)}" data-status="${nextStatus[0]}">${escaparHTML(nextStatus[1])}</button>` : ''}<button class="button secondary" data-action="message" data-id="${escaparHTML(order.id)}" data-kind="shipping">${montarIcone('chat')} Preparar aviso pelo WhatsApp</button>${canCancel ? `<button class="button danger" data-action="status" data-id="${escaparHTML(order.id)}" data-status="cancelado">Cancelar pedido</button>` : ''}</div><p class="small-print">Ao confirmar, as grades são reservadas. Cancelar um pedido confirmado ou em preparação devolve a reserva ao estoque demonstrativo.</p>`
+              ? `<div class="notice espaco-inferior-18">Painel demonstrativo sem login. As ações alteram apenas os dados deste navegador.</div><div class="admin-actions">${nextStatus ? `<button class="button" data-action="status" data-id="${escaparHTML(order.id)}" data-status="${nextStatus[0]}">${escaparHTML(nextStatus[1])}</button>` : ''}<button class="button secondary" data-action="message" data-id="${escaparHTML(order.id)}" data-kind="shipping">${montarIcone('chat')} Preparar aviso pelo WhatsApp</button>${canCancel ? `<button class="button danger" data-action="status" data-id="${escaparHTML(order.id)}" data-status="cancelado">Cancelar pedido</button>` : ''}</div><p class="small-print">Ao confirmar, as grades são reservadas. Cancelar um pedido confirmado ou em preparação devolve a reserva ao estoque demonstrativo.</p>`
               : banco && LuaKids.contatoPedido.habilitado() ? LuaKids.contatoPedido.montarContato(order)
-              : `<p class="small-print" style="margin:0 0 17px">Fale com a Lua Kids sobre este pedido. Confira o resumo antes de enviar sua mensagem pelo WhatsApp.</p><button class="button full" data-action="message" data-id="${escaparHTML(order.id)}" data-kind="order">${montarIcone('chat')} Preparar mensagem para a loja</button>`}</section
+              : `<p class="small-print contato-pedido-texto">Fale com a Lua Kids sobre este pedido. Confira o resumo antes de enviar sua mensagem pelo WhatsApp.</p><button class="button full" data-action="message" data-id="${escaparHTML(order.id)}" data-kind="order">${montarIcone('chat')} Preparar mensagem para a loja</button>`}</section
           ><a
-            class="text-link"
+            class="text-link espaco-superior-18"
             href="${admin ? '#/painel' : '#/pedidos'}"
-            style="margin-top:18px"
             >${montarIcone('back')} Voltar para ${admin ? 'o painel' : 'meus pedidos'}</a
           ></aside
         ></div

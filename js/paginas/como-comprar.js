@@ -77,7 +77,7 @@
             ([question, answer]) =>
               `<details><summary>${escaparHTML(question)}</summary><p>${escaparHTML(answer)}</p></details>`,
           )
-          .join('')}<a class="button" href="#/catalogo" style="margin-top:28px"
+          .join('')}<a class="button espaco-superior-28" href="#/catalogo"
           >Ver catálogo ${montarIcone('arrow')}</a
         ></section
       ></div

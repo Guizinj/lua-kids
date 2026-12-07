@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-05T15:34:47.033Z",
+  "data": "2026-12-07T14:44:27.213Z",
   "ambiente": "Docker local",
   "resultado": "aprovado",
   "cenarios": [
@@ -10,7 +10,7 @@
     "Interface: reserva discreta fora dos botões, acompanhamento mostra confirmação pendente e WhatsApp inclui subtotal histórico com transporte correto para Caruaru/Recife.",
     "Interface: Voltar/falha anterior não gravam; resposta perdida é relida, clique duplo não duplica e cliente/outra aba atualizam sem F5.",
     "Interface: correção exige motivo e informa visibilidade; cliente recebe texto escapado por realtime/recarga. Troca de pedido/conta descarta confirmação. WhatsApp editável/restaurável.",
-    "Interface: preparação liberada após pagamento, correção removida depois de preparar, celular/desktop sem transbordamento e cancelamento pago mantém aviso de devolução manual.",
+    "Interface: preparação liberada após pagamento, correção removida depois de preparar, celular/desktop sem transbordamento e cancelamento pago mantém registro e aviso de devolução no diálogo.",
     "Revogação do administrador e sessão encerrada recusam pagamento com o mesmo JWT.",
     "Somente fixtures desta rodada removidas; produtos, estoque, pedidos e cadastros anteriores preservados."
   ],
@@ -44,12 +44,12 @@
   "sha256": {
     "supabase/migrations/20261205000000_registrar_pagamento_pedidos.sql": "cefce12bfa7c46a526b44f3dba4087de7ab52b491bc98cfbc1479cb5acb4fb0e",
     "supabase/migrations/20261205000100_motivos_visiveis_pedidos.sql": "16c11900f00876f4b684739d57958b04a1553987d58770afeb27717474b924fb",
-    "testes/verificar-pagamento-local.cjs": "b2d2faa0d2cf2ff6457133d75650f7f762f3bc28fc6fa150c261d68b59171f5a",
-    "js/servicos/autenticacao.js": "0346583a8fe384d69e089bbb9a2b3ebe38cc62bb380f2c6b2525c3d9a556a2b2",
+    "testes/verificar-pagamento-local.cjs": "fc6499599ccd9fac03126e1af81506b25d0e7808cbc7f4be78e58cb414dd92ca",
+    "js/servicos/autenticacao.js": "6be7251cf7e6909657c87732585e1717f4a589526b2536e61cf20fb7d2308998",
     "js/servicos/pedidos-dados.js": "b9c9964db01888eb7e418a36a5c13baa0107d27fa75bcd87445866df5cf6d9cb",
     "js/servicos/administracao.js": "79171279026d53bf6a712e26b1108f511b429f9359c9378cf58ac259893ca2ad",
-    "js/paginas/pedidos.js": "737f4a15426d1e28bdcbda16ef2f38ca13aada6f685a60258da747f931792d5d",
-    "js/eventos.js": "1da26a08b536d04334b381e51b440fa42975292e78cecaf6b5b49c7c64f28f5d"
+    "js/paginas/pedidos.js": "18a3aeca4cd8c6f0a01214759d7a5ed04747ff4ca7bc3f076e016373e14c46e0",
+    "js/eventos.js": "7b6650ae7c7d36f562e6729eca67d1e061465708aa908e06e27c1a2827959917"
   },
   "limites": [
     "Sem alteração no Supabase online, GitHub Pages ou pacotes de publicação.",

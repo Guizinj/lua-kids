@@ -1,0 +1,29 @@
+{
+  "data": "2026-12-07T14:50:33.360Z",
+  "ambiente": "Docker local",
+  "resultado": "regressão interrompida no processamento de imagem",
+  "resposta": {
+    "status": 546,
+    "code": "WORKER_LIMIT"
+  },
+  "indicios": {
+    "cpu": true,
+    "memoria": false
+  },
+  "protecaoMantida": true,
+  "limitesAlterados": false,
+  "dadosAnterioresPreservados": true,
+  "observacao": "Testes anônimos/A/B/admin e token inválido passaram antes da falha. A rotina removeu somente fixtures/arquivos próprios e preservou os dados anteriores. Não é uma violação de CSP; o limite de CPU do runtime de funções foi atingido.",
+  "conferenciaFinal": "2026-12-07T14:59:49.136Z",
+  "novaTentativa": {
+    "aprovacaoCompleta": false,
+    "logsComLimiteCpu": true
+  },
+  "preservacaoConferida": {
+    "tabelas": 13,
+    "registrosAnterioresPreservados": true,
+    "sessoesDasDuasRodadasEncerradas": true,
+    "sequenciaAnteriorPreservada": true,
+    "fixturesRestantes": false
+  }
+}

@@ -9,8 +9,8 @@ const rodada = randomUUID(), marcador = 'Teste comprovantes ' + rodada, modelo =
 const tabelas = ['public.produtos','public.fotos_produtos','public.pedidos_clientes','public.itens_pedidos_clientes',
   'public.perfis_clientes','public.enderecos_clientes','public.favoritos_clientes','public.comprovantes_pedidos',
   'privado.administradores','privado.reservas_pedidos','privado.cancelamentos_pedidos','privado.andamentos_pedidos','privado.operacoes_comprovantes'];
-const sessoes = [], chamadas = [], cenarios = [], operacoes = [], bucket = 'comprovantes-despacho';
-let ambiente, operador, antes, auditorias, interfaceResultado, cronColeta;
+const sessoes = [], chamadas = [], cenarios = [], operacoes = [], pedidosCriados = [], bucket = 'comprovantes-despacho';
+let ambiente, operador, antes, auditorias, interfaceResultado, cronColeta, sequencia, sequenciaPreservada = false;
 const recuperacao=path.join(raiz,'.cache','recuperacao-comprovantes-'+rodada+'.json');
 function guardarRecuperacao(){
   // Somente dados fictícios/estado anterior e IDs de sessão; nunca JWT, refresh token ou chave.
@@ -48,7 +48,7 @@ async function registrar(sessao) {
     p_solicitacao_id:randomUUID(),p_itens:[{produto_id:modelo,quantidade_grades:2,preco_grade_centavos:12500,
       tamanhos:['2','4','6','8','10'],tipo_unidade:'peca',pecas_por_unidade:1}],
     p_entrega:{cep:'55000001',cidade:'Caruaru',uf:'PE',bairro:'Fictício',logradouro:'Rua teste',numero:'S/N',observacoes:marcador}}});
-  assert.equal(r.status,200,JSON.stringify(r.dados));return r.dados[0];
+  assert.equal(r.status,200,JSON.stringify(r.dados));pedidosCriados.push(r.dados[0]);return r.dados[0];
 }
 async function confirmado(sessao) {
   const p=await registrar(sessao);const r=await pedir('/rest/v1/rpc/confirmar_pedido',{sessao:sessoes[2],metodo:'POST',corpo:{p_administrador_id:sessoes[2].user.id,p_pedido_id:p.pedido_id}});
@@ -58,6 +58,7 @@ async function confirmado(sessao) {
   ambiente=obterAmbienteLocal({privilegiado:true});operador=createClient(ambiente.url,ambiente.chaveOperador,{auth:{persistSession:false,autoRefreshToken:false}});
   if(aposLimpeza){cronColeta=consulta("select jobid,active from cron.job where jobname='lua-kids-limpar-comprovantes'")[0];alterar(`perform cron.alter_job(${cronColeta.jobid},active:=false);`);}
   antes=capturar();
+  sequencia=consulta('select last_value::text valor,is_called usada from public.pedidos_clientes_numero_seq')[0];
   guardarRecuperacao();
   for(const [i,phone] of ['+12025550101','+12025550102','+12025550103'].entries()) {
     assert.equal((await pedir('/auth/v1/otp',{metodo:'POST',corpo:{phone,channel:'sms'}})).status,200,'Limite local OTP; não elevar.');
@@ -168,7 +169,7 @@ async function confirmado(sessao) {
   assert.equal((await operador.rpc('operar_comprovante',{...expirado,p_acao:'concluir',p_tamanho:bytes.length,p_sha256:hash(bytes)})).error.code,'22023');
   assert.equal((await metadados(b,pb)).length,0);
   const cancelado=await iniciarInterno(pb);
-  assert.equal((await pedir('/rest/v1/rpc/cancelar_pedido',{sessao:c,metodo:'POST',corpo:{p_administrador_id:c.user.id,p_pedido_id:pb.pedido_id}})).status,200);
+  assert.equal((await pedir('/rest/v1/rpc/cancelar_pedido',{sessao:c,metodo:'POST',corpo:{p_administrador_id:c.user.id,p_pedido_id:pb.pedido_id,p_motivo:'Cancelamento da fixture de comprovante para testar publicação interrompida.'}})).status,200);
   assert.equal((await operador.rpc('operar_comprovante',{...cancelado,p_acao:'concluir',p_tamanho:bytes.length,p_sha256:hash(bytes)})).error.code,'22023');
   assert.ifError((await operador.rpc('operar_comprovante',{...cancelado,p_acao:'falhar'})).error);
   assert.equal((await metadados(b,pb)).length,0);
@@ -201,6 +202,16 @@ async function confirmado(sessao) {
       ${antes['public.perfis_clientes'].filter(p=>sessoes.slice(0,2).some(s=>s.user.id===p.id)).map(p=>`insert into public.perfis_clientes select * from jsonb_populate_record(null::public.perfis_clientes,${sql(JSON.stringify(p))}::jsonb);`).join('')}
       ${antes['privado.administradores'].filter(p=>sessoes[2]?.user.id===p.usuario_id).map(p=>`update privado.administradores set ativo=${p.ativo} where usuario_id=${sql(p.usuario_id)}::uuid;`).join('')}`);
     assert.deepEqual(capturar(),antes,'Preservar todos os registros anteriores.');
+    if (pedidosCriados.length) {
+      const maior=Math.max(...pedidosCriados.map(p=>Number(p.codigo.slice(3))));
+      if (Number(consulta('select last_value::text valor from public.pedidos_clientes_numero_seq')[0].valor)===maior) {
+        alterar(`lock table public.pedidos_clientes in access exclusive mode;
+          if (select last_value from public.pedidos_clientes_numero_seq)=${maior} then
+            perform setval('public.pedidos_clientes_numero_seq',${sql(sequencia.valor)}::bigint,${sequencia.usada});
+          else raise exception 'A numeração mudou; preserve o contador atual.'; end if;`);
+        sequenciaPreservada=true;
+      }
+    }
     auditorias=Object.fromEntries(['comprovantes_pedidos','andamento_pedidos','cancelamento_pedidos','administracao_pedidos','pedidos_clientes','favoritos_clientes','catalogo','perfis_clientes','enderecos_clientes'].map(nome=>{
       const r=consulta(fs.readFileSync(path.join(raiz,'supabase/verificacoes/'+nome+'.sql'),'utf8'))[0];assert.ok(Object.values(r).every(v=>v===true),'Auditoria '+nome);return[nome,r];}));
     aprovado('Arquivos/fixtures removidos, dados anteriores preservados e nove auditorias aprovadas.');
@@ -215,7 +226,7 @@ async function confirmado(sessao) {
     if(aposLimpeza)arquivos.push('supabase/migrations/20261121000300_agendar_limpeza_comprovantes.sql','supabase/migrations/20261121000400_restringir_extensoes_da_coleta.sql','supabase/migrations/20261121000500_permitir_disparo_privado_da_coleta.sql','supabase/migrations/20261121000600_permitir_trabalhador_http_da_coleta.sql','supabase/functions/limpeza-comprovantes/index.js');
     fs.writeFileSync(path.join(raiz,'supabase/evidencias/20261121_comprovantes_'+(aposLimpeza?'apos_limpeza':'locais')+'.json'),JSON.stringify({data:new Date().toISOString(),ambiente:'Docker local',resultado:'aprovado',codigoSaida:0,
       comando:'node testes/verificar-comprovantes-local.cjs'+(aposLimpeza?' --apos-limpeza':''),migracoes:['20261121000000','20261121000100',...(aposLimpeza?['20261121000300','20261121000400','20261121000500','20261121000600']:[])],sha256:Object.fromEntries(arquivos.map(f=>[f,hash(fs.readFileSync(path.join(raiz,f)))])),
-      cenarios,chamadasDiretas:chamadas,auditorias,interface:interfaceResultado,dadosAnterioresPreservados:true,sessoesEncerradas:true,
+      cenarios,chamadasDiretas:chamadas,auditorias,interface:interfaceResultado,dadosAnterioresPreservados:true,sessoesEncerradas:true,sequenciaPreservada,
       limites:['Sem aplicação/teste online, SMS, CAPTCHA ou pagamentos.',
         ...(aposLimpeza?['Regressão dos comprovantes após limpeza. Realtime e agendamento/falhas da coleta têm relatórios próprios; Cron pausado nesta bateria para isolar as fixtures.']
           :['Sem Realtime entre aparelhos; recarga/foco consulta o banco.','Coleta de órfãos executada após operações; agendamento e recuperação de falhas prolongadas pendentes antes de produção.']),

@@ -50,7 +50,20 @@ const types = {
   '.woff2': 'font/woff2',
   '.md': 'text/plain; charset=utf-8',
 };
+// Uma única política de origem: o HTML público. Loopback só aparece na resposta
+// do servidor --login-local; nunca é gravado no index ou no pacote de publicação.
+const htmlPublico = await readFile(path.join(root, 'index.html'), 'utf8');
+const metaCsp = htmlPublico.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"\s*\/>/);
+if (!metaCsp) throw new Error('Política de conteúdo ausente no index.html.');
+const politica = loginLocal ? metaCsp[1]
+  .replaceAll('https://emzmtlpibcripzhzgrgx.supabase.co', 'http://127.0.0.1:54321')
+  .replaceAll('wss://emzmtlpibcripzhzgrgx.supabase.co', 'ws://127.0.0.1:54321') : metaCsp[1];
 const server = http.createServer(async (request, response) => {
+  response.setHeader('Content-Security-Policy', politica + "; frame-ancestors 'none'");
+  response.setHeader('X-Frame-Options', 'DENY');
+  response.setHeader('X-Content-Type-Options', 'nosniff');
+  response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
   // A prévia só entrega arquivos. Não recebe pedidos, uploads ou alterações de dados.
   if (!['GET', 'HEAD'].includes(request.method)) {
     response.writeHead(405, { Allow: 'GET, HEAD' });
@@ -78,7 +91,9 @@ const server = http.createServer(async (request, response) => {
     // Extensões permitidas têm um tipo explícito, evitando interpretação indevida.
     const type = types[path.extname(filename).toLowerCase()];
     if (!type) throw new Error('Forbidden');
-    const data = await readFile(filename);
+    const data = loginLocal && filename === path.join(root, 'index.html')
+      ? Buffer.from(htmlPublico.replace(metaCsp[0], metaCsp[0].replace(metaCsp[1], politica)), 'utf8')
+      : await readFile(filename);
     response.writeHead(200, {
       'Content-Type': type,
       'Content-Length': data.length,

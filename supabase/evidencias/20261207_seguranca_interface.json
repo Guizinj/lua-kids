@@ -1,0 +1,37 @@
+{
+  "data": "2026-12-07T14:38:48.267Z",
+  "resultado": "aprovado",
+  "ambiente": "Chromium isolado; HTTP loopback; dados fictícios; sem Supabase/SMS/WhatsApp",
+  "cenarios": [
+    "CSP antes dos recursos; política pública sem loopback, wildcard, unsafe-inline ou unsafe-eval; cabeçalhos de proteção conferidos.",
+    "Navegação, produto, sacola/progresso, menu, cliente/painel demonstrativos e cores funcionam sem violações da CSP.",
+    "Entradas HTML/SVG, atributos e fechamento de textarea não executam mesmo sem CSP no navegador isolado; anexo adulterado e rastreios perigosos recusados; texto não muda destino do WhatsApp.",
+    "Navegador bloqueia scripts inline/externos, handlers, eval, estilos embutidos, base, imagem/iframe externo, formulário e conexão não autorizados."
+  ],
+  "diretivasBloqueadas": [
+    "script-src-elem",
+    "script-src-attr",
+    "style-src-elem",
+    "style-src-attr",
+    "base-uri",
+    "img-src",
+    "frame-src",
+    "form-action",
+    "script-src",
+    "connect-src"
+  ],
+  "limites": [
+    "Não é teste de intrusão exaustivo ou garantia de ausência de falhas.",
+    "CSP desativada apenas durante a prova de escape, no navegador isolado.",
+    "Turnstile, Auth, Realtime e comprovantes oficiais requerem regressões locais e conferência publicada separadas.",
+    "GitHub Pages recebe CSP por meta; frame-ancestors e demais cabeçalhos dependem da hospedagem."
+  ],
+  "sha256": {
+    "index.html": "5193b21e95ea31fffd2460fc4fb71970cb08b791b352ceaa7c0d1be3f4389e3a",
+    "servidor.mjs": "b7da7beb7853dd6ecbdfeff05108ee472b09f0a7bd01a7eb25bfe34c9f3a6f99",
+    "estilos/seguranca.css": "311f906e1d4094aba38009bc03ff6fdc9e63268589606cabfa38b7f368bfcfee",
+    "js/componentes/cores.js": "7ab273d357e758f22191f8b127ef6b1b74e5ac5f03f17b596e379c43d44df490",
+    "js/componentes/cartao-produto.js": "73002a5ef71fdcb6e7be263b1b54a707e12e0833a4a5b1a32013ce54fccf2f95",
+    "js/paginas/pedidos.js": "18a3aeca4cd8c6f0a01214759d7a5ed04747ff4ca7bc3f076e016373e14c46e0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "data": "2026-12-07T14:27:53.801Z",
+  "resultado": "aprovado",
+  "cenarios": [
+    "CSP antes dos recursos; política pública sem loopback, wildcard, unsafe-inline ou unsafe-eval; cabeçalhos de proteção conferidos.",
+    "CSP permite catálogo e todas as fotos públicas por HTTP; abertura por arquivo preservada. Nenhum Auth, escrita ou mensagem online."
+  ],
+  "modelos": 3,
+  "fotos": 6,
+  "escritasOnline": 0,
+  "sms": 0,
+  "violacoesCsp": 0,
+  "limites": [
+    "Prévia local com catálogo público; não valida login/CAPTCHA do domínio de produção."
+  ]
+}

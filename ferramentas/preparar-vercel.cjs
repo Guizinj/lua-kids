@@ -4,6 +4,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { createHash, randomUUID } = require('node:crypto');
+const { obterCabecalhos } = require('./apoio/cabecalhos-seguranca.cjs');
 const raiz = path.resolve(__dirname, '..');
 const github = process.argv.includes('--github-pages');
 const nomePacote = github ? 'Lua-Kids-github-pages' : 'Lua-Kids-vercel';
@@ -34,6 +35,7 @@ try {
   if (!github) escrever('vercel.json', JSON.stringify({
     $schema: 'https://openapi.vercel.sh/vercel.json',
     framework: null, installCommand: '', buildCommand: '', outputDirectory: 'site',
+    headers: [{ source: '/(.*)', headers: obterCabecalhos() }],
   }, null, 2) + '\n');
   escrever('COMECE-AQUI.txt', github ? `LUA KIDS — ATUALIZAÇÃO DO GITHUB PAGES
 

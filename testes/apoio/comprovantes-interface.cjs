@@ -9,6 +9,8 @@ module.exports=async({sessoes,pedido,modelo,foto,aprovado})=>{
     servidor=spawn(process.execPath,['servidor.mjs','--login-local'],{cwd:raiz,env:{...process.env,PORT:'5202'},windowsHide:true,stdio:'ignore'});
     let iniciado=false;for(let i=0;i<120;i++){try{iniciado=(await fetch(origem)).ok;}catch{}if(iniciado)break;await pausa(100);}assert.ok(iniciado);
     navegador=await abrirNavegador(9274);cliente=await abrirNavegador(9275);const p=navegador.pagina,q=cliente.pagina;
+    for (const pagina of [p,q]) await pagina.enviar('Page.addScriptToEvaluateOnNewDocument',{source:
+      'window.violacoesCsp=[];document.addEventListener("securitypolicyviolation",e=>window.violacoesCsp.push(e.effectiveDirective));'});
     await p.enviar('Page.addScriptToEvaluateOnNewDocument',{source:`(()=>{const original=fetch.bind(window);window.fetch=async(url,opcoes)=>{
       const anexo=String(url?.url||url).includes('/functions/v1/comprovantes'),escrita=anexo&&['POST','DELETE'].includes(opcoes?.method);
       if(escrita&&window.falhaComprovante==='antes')return new Response(JSON.stringify({erro:'Falha de rede simulada. Atualize o pedido.'}),{status:503});
@@ -53,7 +55,9 @@ module.exports=async({sessoes,pedido,modelo,foto,aprovado})=>{
     registrar('A/B sem controles administrativos; upload real por C e leitura privada por A; recarga recupera metadados sem guardar bytes no localStorage.');
     for(const largura of [390,1440]){
       for(const[pagina,perfil]of[[p,'administrador'],[q,'cliente']]){
-        if(pagina===p&&!await p.avaliar('!!document.querySelector(".attachment-preview")')){await p.clicar('[data-action=comprovante-ver]');await p.esperar('document.querySelector(".attachment-preview")?.naturalWidth>0','prévia admin',35000);}
+        await pagina.enviar('Page.bringToFront');
+        await pagina.enviar('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+        if(!await pagina.avaliar('!!document.querySelector(".attachment-preview")')){await pagina.clicar('[data-action=comprovante-ver]');await pagina.esperar('document.querySelector(".attachment-preview")?.naturalWidth>0','prévia privada',35000);}
         await pagina.enviar('Emulation.setDeviceMetricsOverride',{width:largura,height:1000,deviceScaleFactor:1,mobile:largura===390});
         await pagina.avaliar('document.fonts.ready.then(()=>true)');assert.ok(await pagina.avaliar('document.documentElement.scrollWidth<=innerWidth'));
         const captura=await pagina.enviar('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});const arquivo='.cache/comprovante-'+perfil+'-'+largura+'.png';
@@ -82,9 +86,13 @@ module.exports=async({sessoes,pedido,modelo,foto,aprovado})=>{
     await entrar(p,sessoes[0]);await abrir(p,false);await p.clicar('[data-action=comprovante-ver]');await p.esperar('document.querySelector(".attachment-preview")?.naturalWidth>0','imagem antes de sair',35000);
     const antigo=await p.avaliar('document.querySelector(".attachment-preview").src');await p.avaliar('LuaKids.autenticacao.sair().then(()=>true)');
     assert.ok(await p.avaliar('!document.querySelector(".attachment-preview")'));
-    assert.equal(await p.avaliar(`fetch(${JSON.stringify(antigo)}).then(()=>false,()=>true)`),true);
+    // img-src permite blob:, enquanto connect-src recusa fetch(blob:). Assim a
+    // prova abaixo verifica a revogação real, sem confundi-la com bloqueio da CSP.
+    assert.equal(await p.avaliar(`new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(false);img.onerror=()=>resolve(true);img.src=${JSON.stringify(antigo)}})`),true);
     registrar('Resposta atrasada C→B é descartada; B não abre o pedido de A. Saída remove imagem e revoga a URL em memória.');
     assert.equal(navegador.erros.length,0);assert.equal(cliente.erros.length,0);
+    assert.deepEqual(await p.avaliar('window.violacoesCsp'),[]);
+    assert.deepEqual(await q.avaliar('window.violacoesCsp'),[]);
     const respostas=[...navegador.respostas,...cliente.respostas];assert.ok(!respostas.some(r=>r.url.includes('emzmtlpibcripzhzgrgx')));
     assert.ok(!respostas.some(r=>r.url.startsWith(origem+'/')&&r.status===404));
     return{verificacoes,capturas,larguras:[390,1440],semExcecoes:true,semChamadasOnline:true};

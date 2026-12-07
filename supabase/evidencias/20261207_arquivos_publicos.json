@@ -1,0 +1,8 @@
+{
+  "data": "2026-12-07T14:42:42.913Z",
+  "arquivos": 65,
+  "padroesSensiveisEncontrados": 0,
+  "limites": [
+    "Busca limitada a padrões de chaves secretas Supabase, JWTs literais e chaves privadas nos arquivos públicos. Não certifica ausência de todo tipo de segredo."
+  ]
+}

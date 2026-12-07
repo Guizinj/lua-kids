@@ -84,7 +84,7 @@
         montarCampo('name', 'Como podemos chamar você?', { autocomplete: 'name', attrs: 'maxlength="120" minlength="1"' })}
       <a class="text-link" href="#/conta?voltar=finalizar">Editar meu nome</a>
       </div>` :
-      `<div class="notice" style="margin-bottom:23px">Esta é uma demonstração sem login. Use dados fictícios.</div>
+      `<div class="notice espaco-inferior-23">Esta é uma demonstração sem login. Use dados fictícios.</div>
       <div class="form-grid">${montarCampo('name', 'Nome completo', {
         value: value('name'), autocomplete: 'name', attrs: 'maxlength="100" minlength="3"', placeholder: 'Como podemos chamar você?',
       })}${montarCampo('phone', 'WhatsApp com DDD', { value: value('phone'),
@@ -203,7 +203,7 @@
                   />
                   ${loginLocal ? 'Salvar ou atualizar este endereço na minha conta.' : 'Salvar ou atualizar este endereço na minha conta demonstrativa.'}</label
                 ></div
-              ><div id="delivery-notice" style="margin-top:22px"></div></div></details
+              ><div id="delivery-notice"></div></div></details
           ><details class="panel-card etapa-fechamento" id="etapa-transporte"
             ><summary
               ><span class="etapa-textos"

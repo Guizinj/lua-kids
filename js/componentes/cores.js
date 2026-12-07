@@ -42,11 +42,14 @@
         const referencia = cor.hex || CORES_REFERENCIA[normalizarTexto(cor.name)];
         const hexadecimal = /^#[\da-f]{6}$/i.test(referencia) ? referencia : '';
         const metades = AMOSTRAS_POR_MODELO[idModelo]?.[normalizarTexto(cor.name)];
-        const estilo = corUnica && Array.isArray(metades) && metades.length === 2 &&
+        const dividida = corUnica && Array.isArray(metades) && metades.length === 2 &&
           metades.every(codigo => /^#[\da-f]{6}$/i.test(codigo))
-          ? `background-image:linear-gradient(90deg, ${metades[0]} 50%, ${metades[1]} 50%)`
-          : hexadecimal ? `background-color:${hexadecimal}` : '';
-        return `<li title="${escaparHTML(cor.name)}">${estilo ? `<span class="amostra-cor" style="${estilo}" aria-hidden="true"></span>` : ''}<span>${escaparHTML(cor.name)}</span></li>`;
+          ? metades : null;
+        // Atributos SVG recebem exclusivamente hexadecimais validados, nunca CSS/URLs.
+        const amostra = dividida
+          ? `<rect width="10" height="20" fill="${dividida[0]}"/><rect x="10" width="10" height="20" fill="${dividida[1]}"/>`
+          : hexadecimal ? `<rect width="20" height="20" fill="${hexadecimal}"/>` : '';
+        return `<li title="${escaparHTML(cor.name)}">${amostra ? `<svg class="amostra-cor" viewBox="0 0 20 20" aria-hidden="true" focusable="false">${amostra}</svg>` : ''}<span>${escaparHTML(cor.name)}</span></li>`;
       })
       .join('')}</ul></div>`;
   }

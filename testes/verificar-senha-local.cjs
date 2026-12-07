@@ -48,12 +48,16 @@ const comCaptcha = corpo => ({ ...corpo, gotrue_meta_security: { captcha_token: 
   for (let i = 0; i < 150; i++) { try { if ((await fetch(origem)).ok) break; } catch {} await pausa(100); }
   navegador = await abrirNavegador(9260);
   const p = navegador.pagina;
+  await p.enviar('Page.addScriptToEvaluateOnNewDocument', { source:
+    'window.violacoesCsp=[];document.addEventListener("securitypolicyviolation",e=>window.violacoesCsp.push(e.effectiveDirective));' });
   await p.enviar('Page.navigate', { url: origem + '/#/entrar?voltar=finalizar' });
   await p.esperar('!!document.querySelector("#formulario-login")', 'abrir entrada com senha');
   await p.avaliar('LuaKids.sacola.adicionarGrade("vestido-flor-de-lua",3)');
   const sacola = await p.avaliar('LuaKids.armazenamento.obterEstado().cart');
   await p.clicar('[data-modo="cadastro"]');
-  await p.esperar('document.querySelector("#captcha-situacao")?.textContent === "Verificação concluída."', 'Turnstile de teste real concluir', 30000);
+  // O recurso externo pode variar de tempo; a prova continua exigindo o token real de teste.
+  await p.esperar('document.querySelector("#captcha-situacao")?.textContent === "Verificação concluída."', 'Turnstile de teste real concluir', 60000);
+  assert.deepEqual(await p.avaliar('window.violacoesCsp'), [], 'Turnstile deve concluir sem violar CSP.');
   await p.preencher('[name="celular"]', telefone);
   const inicioOtp = Date.now();
   await p.enviarFormulario('formulario-celular');
@@ -132,6 +136,7 @@ const comCaptcha = corpo => ({ ...corpo, gotrue_meta_security: { captcha_token: 
   assert.equal(snapshot(), patrimonio);
   assert.ok(!navegador.requisicoes.some(r => /\.supabase\.co|api\.twilio\.com/.test(r.url)));
   assert.deepEqual(navegador.erros, []);
+  assert.deepEqual(await p.avaliar('window.violacoesCsp'), [], 'Login/recuperação não devem depender de recursos bloqueados.');
   ok('Senhas ausentes dos armazenamentos; catálogo/pedidos/entregas preservados; nenhum acesso ao Supabase online/Twilio.');
 })().catch(erro => { console.error('Falha na conferência de senha:', erro.message); process.exitCode = 1; })
   .finally(async () => {

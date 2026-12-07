@@ -1,0 +1,55 @@
+{
+  "data": "2026-12-07T14:59:49.139Z",
+  "resultado": "CSP e testes indicados aprovados; regressão de comprovantes pendente por CPU",
+  "publicadoPeloAgente": false,
+  "alteracoesOnlineDeDadosEstruturaAuth": false,
+  "mensagensReaisEnviadas": 0,
+  "aprovados": [
+    "CSP no Chromium e tentativas de injeção em dados fictícios",
+    "Catálogo e seis fotos públicas, sem autenticar ou escrever online",
+    "51 módulos e invariantes de dados demonstrativos",
+    "Gestos da galeria de produto",
+    "Ciclo do CAPTCHA simulado e contrato de acesso online simulado",
+    "Cadastro/senha/recuperação reais no Docker sob CSP",
+    "Pagamento completo no Docker, incluindo duas abas/Realtime e preservação da sequência",
+    "Prova SQL de sessões/pagamento com fixtures revertidas",
+    "13 auditorias e 187 indicadores em cada banco, somente leitura",
+    "Oito recusas anônimas em cada ambiente e JWT forjado recusado",
+    "Auditoria npm das dependências de produção e integridade do SDK distribuído",
+    "Prévia 5173 com CSP local e público sem loopback; pacote Vercel com cinco cabeçalhos"
+  ],
+  "pendentes": [
+    "Comprovantes: primeiro upload válido atingiu WORKER_LIMIT; logs de CPU também na nova tentativa. Nenhuma homologação completa atual desse fluxo.",
+    "Publicação e repetição dos percursos autenticados na hospedagem escolhida",
+    "Configuração exata de domínio próprio/Turnstile/Auth/CORS e cabeçalhos definitivos",
+    "Não é auditoria completa de contas, infraestrutura, carga, backups ou histórico Git"
+  ],
+  "evidencias": [
+    "supabase/evidencias/20261207_seguranca_interface.json",
+    "supabase/evidencias/20261207_csp_catalogo_publico.json",
+    "supabase/evidencias/20261207_permissoes_local.json",
+    "supabase/evidencias/20261207_permissoes_online.json",
+    "supabase/evidencias/20261204_senha_local.json",
+    "supabase/evidencias/20261205_contrato_transicao_online.json",
+    "supabase/evidencias/20261205_motivos_local.json",
+    "supabase/evidencias/20261207_dependencias.json",
+    "supabase/evidencias/20261207_arquivos_publicos.json",
+    "supabase/evidencias/20261207_comprovantes_recursos.json",
+    "supabase/evidencias/20261207_servidor_local.json"
+  ],
+  "sha256": {
+    "index.html": "5193b21e95ea31fffd2460fc4fb71970cb08b791b352ceaa7c0d1be3f4389e3a",
+    "servidor.mjs": "b7da7beb7853dd6ecbdfeff05108ee472b09f0a7bd01a7eb25bfe34c9f3a6f99",
+    "estilos/seguranca.css": "311f906e1d4094aba38009bc03ff6fdc9e63268589606cabfa38b7f368bfcfee",
+    "js/componentes/cores.js": "7ab273d357e758f22191f8b127ef6b1b74e5ac5f03f17b596e379c43d44df490",
+    "js/componentes/cartao-produto.js": "73002a5ef71fdcb6e7be263b1b54a707e12e0833a4a5b1a32013ce54fccf2f95",
+    "js/paginas/pedidos.js": "18a3aeca4cd8c6f0a01214759d7a5ed04747ff4ca7bc3f076e016373e14c46e0",
+    "js/paginas/produto.js": "c54789f1865fd7a8e65f652884f2d21f0001abe0d562f5d5aee9761df5d0ef41",
+    "js/paginas/sacola.js": "7d54ba325dfe8b7044bc93ab464a4833a3211845c11f499922cab4f147b5c8c8",
+    "js/paginas/fechamento.js": "2a3d22388f5e71aaf5881d6f0e8ab396c080a951bc764ce6b251a223b18a935b",
+    "js/paginas/como-comprar.js": "10a1ae589739736190e0a56e6fb42d4d444f4258a93956ed0780314be3751436",
+    "js/servicos/pedidos-conta.js": "daef04bf611c8f947d1b4f13bda909157b5b69c47c7e1e380fef4a26ac78b9c9",
+    "ferramentas/apoio/cabecalhos-seguranca.cjs": "f21d7aabc3326f126a39e8049a495b61bac0306f7f97c9a44d699c8246b753d7",
+    "ferramentas/preparar-vercel.cjs": "2a31cd838e3523aeda47640d4e82f6cff059bdca705077aed4fcda60a33daa87"
+  }
+}

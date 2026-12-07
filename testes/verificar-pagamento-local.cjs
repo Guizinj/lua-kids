@@ -83,8 +83,24 @@ async function interfacePagamento(pedido, outro, externo) {
   assert.ok(await p.avaliar('document.querySelector("#message-text").value.includes("250,00") && document.querySelector("#message-text").value.includes("transporte é cobrado à parte") && !document.querySelector("#message-text").value.includes("entrega em Caruaru é gratuita")'));
   await p.clicar('[data-action=message-close]'); await p.navegar('painel/pedido/' + pedido.codigo);
   ok('Interface: reserva discreta fora dos botões, acompanhamento mostra confirmação pendente e WhatsApp inclui subtotal histórico com transporte correto para Caruaru/Recife.');
-  const aba = await admin.novaPagina(origem + '/#/painel/pedido/' + pedido.codigo);
-  await aba.esperar('window.LuaKids?.administracao?.obterSituacao().pronto && !!document.querySelector("[data-action=administracao-pagamento]")', 'segunda aba');
+  const aba = await admin.novaPagina('about:blank');
+  await aba.enviar('Page.addScriptToEvaluateOnNewDocument', { source:
+    'window.violacoesCsp=[];document.addEventListener("securitypolicyviolation",e=>window.violacoesCsp.push({diretiva:e.effectiveDirective,destino:e.blockedURI}));' });
+  await aba.enviar('Page.navigate', { url: origem + '/#/painel/pedido/' + pedido.codigo });
+  try {
+    await aba.esperar('window.LuaKids?.administracao?.obterSituacao().pronto && !!document.querySelector("[data-action=administracao-pagamento]")', 'segunda aba', 30000);
+  } catch (erro) {
+    const diagnostico = await aba.avaliar(`({
+      catalogoPronto:!!window.LuaKids?.catalogoDados.obterSituacao().pronto,
+      contaConectada:!!window.LuaKids?.autenticacao.obterConta().id,
+      contaCarregando:!!window.LuaKids?.autenticacao.obterConta().carregando,
+      painelPronto:!!window.LuaKids?.administracao.obterSituacao().pronto,
+      acesso:!!window.LuaKids?.administracao.obterSituacao().acesso,
+      violacoes:window.violacoesCsp||[]})`);
+    fs.writeFileSync(path.join(raiz,'.cache/diagnostico-pagamento-csp.json'),JSON.stringify(diagnostico,null,2));
+    throw erro;
+  }
+  assert.deepEqual(await aba.avaliar('window.violacoesCsp'), []);
   const aguardar = (pagina, status) => pagina.esperar(`LuaKids.${pagina === q ? 'pedidosConta' : 'administracao'}.obterPedido(${JSON.stringify(pedido.codigo)})?.payment?.status===${JSON.stringify(status)} && !LuaKids.administracao.obterSituacao().ocupado`, 'pagamento ' + status);
   const abrir = async () => {
     await p.esperar('!!document.querySelector("[data-action=administracao-pagamento]:not([disabled])")', 'controle de pagamento disponível');
@@ -117,6 +133,8 @@ async function interfacePagamento(pedido, outro, externo) {
   assert.ok(await p.avaliar('document.querySelector("[data-action=administracao-avancar]").disabled'));
   await q.esperar('document.querySelector("[data-motivo-cliente]")?.textContent.includes("<b>texto da loja</b>")', 'motivo público por realtime');
   assert.ok(await q.avaliar('!document.querySelector("[data-motivo-cliente] b")'));
+  await q.enviar('Page.bringToFront');
+  await q.enviar('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await q.enviar('Emulation.setDeviceMetricsOverride', { width: 390, height: 1000, deviceScaleFactor: 1, mobile: true });
   assert.ok(await q.avaliar('document.documentElement.scrollWidth<=innerWidth'));
   const motivoImagem = await q.enviar('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
@@ -142,6 +160,9 @@ async function interfacePagamento(pedido, outro, externo) {
   await p.esperar(`LuaKids.administracao.obterPedido(${JSON.stringify(pedido.codigo)})?.status==='preparando' && !LuaKids.administracao.obterSituacao().ocupado`, 'preparação após pagamento');
   assert.ok(await p.avaliar('!document.querySelector("[data-action=administracao-pagamento]")'));
   for (const largura of [390, 1440]) {
+    // Capturar a aba em primeiro plano, sem animação, evita depender de pintura em segundo plano.
+    await p.enviar('Page.bringToFront');
+    await p.enviar('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await p.enviar('Emulation.setDeviceMetricsOverride', { width: largura, height: 1000, deviceScaleFactor: 1, mobile: largura < 500 });
     await p.avaliar('document.fonts.ready.then(()=>true)');
     assert.ok(await p.avaliar('document.documentElement.scrollWidth<=innerWidth'), 'Sem rolagem horizontal');

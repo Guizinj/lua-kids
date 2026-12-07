@@ -1,0 +1,22 @@
+{
+  "data": "2026-12-07T14:31:10.727Z",
+  "dependencias": "Dependências npm de produção",
+  "totais": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "avisos": [],
+  "limites": [
+    "Avisos conhecidos no registro npm na data da consulta; não é prova de ausência de falhas.",
+    "Não cobre auditoria interna do wasm nem das dependências de ferramentas. Nenhum pacote atualizado."
+  ],
+  "sdk": {
+    "versao": "2.119.2",
+    "sha256": "8816af04d9915dbba1882d6f84f0b402dc40268063a63d9c66d24f52f371c263",
+    "bundleIgualAoInstalado": true
+  }
+}

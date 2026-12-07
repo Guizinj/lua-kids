@@ -45,13 +45,13 @@
             /><button
               class="icon-button favorite-button ${favorite ? 'selected' : ''}"
               data-action="favorite"
-              data-id="${id}"
+              data-id="${escaparHTML(id)}"
               ${LuaKids.favoritos.atributosBotao()}
               aria-label="${favorite ? 'Remover dos' : 'Adicionar aos'} favoritos"
               aria-pressed="${favorite}"
               >${montarIcone('heart')}</button
             >${imagens.length > 1 ? `<span class="contador-fotos-detalhe" role="status" aria-live="polite" aria-atomic="true"><span class="orientacao-gesto-fotos" aria-hidden="true">Deslize para ver mais</span><span data-contador-fotos aria-label="Foto ${indice + 1} de ${imagens.length}">${indice + 1} / ${imagens.length}</span></span>` : ''}</div
-          >${imagens.length > 1 ? `<div class="fotos-produto" role="group" aria-label="Fotos do produto">${imagens.map((foto, i) => `<button type="button" data-action="produto-foto" data-id="${id}" data-indice="${i}" aria-label="Ver foto ${i + 1} de ${escaparHTML(p.name)}" aria-pressed="${indice === i}"><img src="${caminhoImagem(foto.image)}" alt="${escaparHTML(foto.alt)}" width="70" height="80"></button>`).join('')}</div>` : ''}<p class="small-print"
+          >${imagens.length > 1 ? `<div class="fotos-produto" role="group" aria-label="Fotos do produto">${imagens.map((foto, i) => `<button type="button" data-action="produto-foto" data-id="${escaparHTML(id)}" data-indice="${i}" aria-label="Ver foto ${i + 1} de ${escaparHTML(p.name)}" aria-pressed="${indice === i}"><img src="${caminhoImagem(foto.image)}" alt="${escaparHTML(foto.alt)}" width="70" height="80"></button>`).join('')}</div>` : ''}<p class="small-print"
             >${p.real ? (p.corUnica ? 'Modelo de cor única, conforme a foto.' : 'As cores são enviadas de forma sortida, conforme a disponibilidade.') : 'Imagem gerada para demonstração. O catálogo real e as fotos serão fornecidos pela loja.'}</p
           ></div
         ><div class="detail-copy"
@@ -97,7 +97,7 @@
             ><button
               class="button"
               data-action="add-detail"
-              data-id="${id}"
+              data-id="${escaparHTML(id)}"
               ${stock < 1 ? 'disabled' : ''}
               >${montarIcone('bag')} ${stock ? 'Adicionar à sacola' : 'Indisponível'}</button
             ></div
@@ -112,7 +112,7 @@
             >Saiba como funciona a compra ${montarIcone('arrow')}</a
           ></div
         ></section
-      >${relacionados.length ? `<section class="section" style="border-top:1px solid var(--line)"
+      >${relacionados.length ? `<section class="section modelos-relacionados"
         ><div class="section-heading"
           ><div
             ><h2>Outros modelos</h2><p>Confira mais opções em grades completas.</p></div

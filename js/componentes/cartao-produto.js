@@ -31,7 +31,7 @@
     const foto = fotos[indice];
     return /* HTML */ `<article class="product-card" data-produto="${escaparHTML(p.id)}"
       ><div class="product-photo ${p.real ? 'foto-produto-real' : ''}"
-        ><a href="#/produto/${p.id}"
+        ><a href="#/produto/${encodeURIComponent(p.id)}"
           ><img
             src="${caminhoImagem(foto.image)}"
             alt="${escaparHTML(foto.alt || p.name)}"
@@ -41,7 +41,7 @@
         >${p.tag ? `<span class="product-tag">${escaparHTML(p.tag)}</span>` : ''}<button
           class="icon-button favorite-button ${favorite ? 'selected' : ''}"
           data-action="favorite"
-          data-id="${p.id}"
+          data-id="${escaparHTML(p.id)}"
           ${LuaKids.favoritos.atributosBotao()}
           aria-label="${favorite ? 'Remover' : 'Adicionar'} ${escaparHTML(p.name)} ${favorite
             ? 'dos'
@@ -59,7 +59,7 @@
         >${escaparHTML(p.category)}${p.premium
           ? '<span class="premium-dot"></span> Premium'
           : ''}</p
-      ><h3 class="product-title"><a href="#/produto/${p.id}">${escaparHTML(p.name)}</a></h3
+      ><h3 class="product-title"><a href="#/produto/${encodeURIComponent(p.id)}">${escaparHTML(p.name)}</a></h3
       ><p class="product-meta"
         >Grade ${LuaKids.utilitarios.formatarUnidadesModelo(p)} · ${escaparHTML(p.sizes.join(' / '))}</p
       >${LuaKids.cores.montarCores(p.colors, true, p.corUnica, p.id)}<p class="aviso-cores"
@@ -69,7 +69,7 @@
         ><button
           class="add-button"
           data-action="add"
-          data-id="${p.id}"
+          data-id="${escaparHTML(p.id)}"
           aria-label="Adicionar uma grade de ${escaparHTML(p.name)} à sacola"
           ${stock < 1 ? 'disabled' : ''}
           >${montarIcone('plus')}</button

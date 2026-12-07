@@ -13,7 +13,8 @@ async function conectar(endereco, erros, respostas, requisicoes) {
   const ouvintes = new Map();
   const enviar = (metodo, parametros = {}) => new Promise((resolve, reject) => {
     const id = ++sequencia;
-    const temporizador = setTimeout(() => { pendentes.delete(id); reject(new Error('Tempo esgotado: ' + metodo)); }, 25000);
+    const limite = metodo === 'Page.captureScreenshot' ? 60000 : 25000;
+    const temporizador = setTimeout(() => { pendentes.delete(id); reject(new Error('Tempo esgotado: ' + metodo)); }, limite);
     pendentes.set(id, { resolve, reject, temporizador });
     socket.send(JSON.stringify({ id, method: metodo, params: parametros }));
   });

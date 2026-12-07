@@ -1,6 +1,8 @@
 # Lua Kids · estado atual e continuidade
 
-Atualizado em 05/12/2026 após a migração online de pagamento e motivos. Banco online com 18 migrações; interface publicada pelo usuário e conferida. Nove auditorias/132 indicadores e teste SQL transacional hospedado aprovados; patrimônio, contas e sequência preservados. Conferência autenticada nas contas do usuário ainda pendente.
+Atualizado em 07/12/2026 durante o reforço de CSP e testes de segurança. O usuário informou que GitHub Pages é somente para testes, que adquirirá domínio próprio e que as contas dos provedores já estão protegidas. Banco online permanece com 18 migrações; nenhuma alteração online de estrutura, Auth ou dados nesta etapa. O usuário já relatou pedido real e testes funcionais; isso não substitui auditoria completa.
+
+CSP preparada no `index.html` e no servidor local; pacote Vercel atualizado com cabeçalhos. Sem scripts/estilos inline, eval ou curingas. Loopback só é liberado na resposta do servidor `--login-local`. Treze auditorias/187 indicadores e oito recusas anônimas em cada ambiente, mais recusa de JWT forjado, passaram somente por leitura. Testes de injeção/CSP no Chromium, catálogo/fotos públicas, galeria, senha/cadastro/recuperação e regressão completa de pagamento passaram localmente. Comprovantes encontraram limite de CPU do runtime local; acompanhar a evidência específica e não tratar como teste aprovado por inferência. Detalhes e limites atuais: [guia de segurança](SEGURANCA.md).
 
 ## Escopo autorizado e preferências
 
@@ -10,6 +12,7 @@ Atualizado em 05/12/2026 após a migração online de pagamento e motivos. Banco
 - Limpeza periódica automática de comprovantes foi adiada pelo usuário. Não ativá-la por inferência.
 - Evitar confirmações repetidas para trabalho reversível já autorizado. Preservar estoque, contas, histórico e visual ao implementar melhorias.
 - Não enviar mensagens de WhatsApp automaticamente. A abertura da conversa não comprova envio nem contato e nunca registra pagamento.
+- Não afrouxar CSP, RLS, limites do runtime, cotas de envio ou validação de arquivos para fazer testes passarem. O domínio próprio ainda precisa ser informado e autorizado de forma exata.
 
 ## Ambiente e arquivos
 

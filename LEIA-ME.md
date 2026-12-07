@@ -14,6 +14,8 @@ npm.cmd run loja:local
 
 Abra http://127.0.0.1:5173/. Use Ctrl+F5 depois de atualizar os arquivos. Se o servidor já estiver aberto, não inicie outra instância na mesma porta.
 
+Após mudar a CSP ou o código do servidor, reinicie o servidor local. A política pública não contém permissão de loopback; `--login-local` fornece a política correspondente ao Docker na resposta HTTP.
+
 Contas e códigos exclusivos do Docker: [LOGIN-LOCAL.md](LOGIN-LOCAL.md). Não enviar esses dados à nuvem. A conta administrativa pode abrir http://127.0.0.1:5173/#/painel.
 
 ## Fluxo atual
@@ -64,6 +66,17 @@ npm.cmd run testar:pagamento-local
 Execute as baterias que gravam fixtures uma por vez. Elas verificam o destino local e removem seus próprios registros. Testes online são operações separadas; não executá-los como parte de uma limpeza de arquivos.
 
 ## Publicação futura
+
+Reforço de segurança de 07/12/2026: CSP no HTML e cabeçalhos no pacote Vercel, sem alterar o banco hospedado. Testes reproduzíveis:
+
+```powershell
+npm.cmd run testar:seguranca-interface
+npm.cmd run testar:seguranca-interface -- --catalogo-publico
+npm.cmd run testar:permissoes-leitura
+npm.cmd run testar:permissoes-leitura -- --online
+```
+
+O último comando consulta apenas metadados de permissões e recusas anônimas no projeto conhecido, sem criar contas ou modificar pedidos. Testes autenticados que gravam fixtures continuam exclusivos do Docker e devem rodar sequencialmente. Resultados, pendências e alcance: [guia de segurança](SEGURANCA.md).
 
 O usuário publica o GitHub Pages. O código público de acesso autoriza https://guizinj.github.io/lua-kids/. O banco online não recebe as configurações de teste do Docker.
 

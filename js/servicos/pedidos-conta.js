@@ -139,7 +139,7 @@
   function montarAvisoPendente() {
     if (!ativo || !obterPendente()) return '';
     if (ocupado) return '<p role="status">Confirmando o registro do seu pedido…</p>';
-    return '<div class="notice" style="margin-bottom:18px"><p>Um envio anterior ainda precisa de confirmação. Confira esse envio antes de registrar outro pedido.</p><button type="button" class="button secondary" data-action="pedido-retomar">Conferir envio anterior</button></div>';
+    return '<div class="notice espaco-inferior-18"><p>Um envio anterior ainda precisa de confirmação. Confira esse envio antes de registrar outro pedido.</p><button type="button" class="button secondary" data-action="pedido-retomar">Conferir envio anterior</button></div>';
   }
   LuaKids.pedidosConta = { ativo, inicializar, acompanhar, carregar, recarregar, obterLista, obterPedido,
     obterSituacao, obterPendente, registrar, retomarEnvio, montarAvisoPendente };

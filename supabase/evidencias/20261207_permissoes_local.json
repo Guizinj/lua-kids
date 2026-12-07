@@ -1,0 +1,265 @@
+{
+  "data": "2026-12-07T14:22:51.717Z",
+  "resultado": "aprovado",
+  "ambiente": "Docker local, somente leitura",
+  "auditorias": {
+    "catalogo": {
+      "bucket_fotos_publico_com_limites": true,
+      "clientes_sem_escrita_fotos": true,
+      "clientes_sem_escrita_produtos": true,
+      "fotos_rls_forcado": true,
+      "leitura_catalogo_concedida": true,
+      "leitura_fotos_concedida": true,
+      "migracao_catalogo_unica": true,
+      "preco_e_pecas_gerados": true,
+      "produtos_rls_forcado": true,
+      "sem_produtos_demonstrativos": true,
+      "somente_politica_leitura_fotos": true,
+      "somente_politica_leitura_produtos": true,
+      "storage_sem_politicas_para_clientes": true,
+      "validacao_interna_sem_acesso_cliente": true
+    },
+    "perfis_clientes": {
+      "cliente_pode_atualizar_nome": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_id": true,
+      "cliente_pode_inserir_nome": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "visitante_sem_concessoes": true
+    },
+    "enderecos_clientes": {
+      "campos_endereco_editaveis": true,
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "data_gerada_no_banco": true,
+      "data_imutavel": true,
+      "identidade_imutavel": true,
+      "publico_sem_concessoes": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    },
+    "favoritos_clientes": {
+      "cliente_pode_consultar": true,
+      "cliente_pode_inserir_identidade": true,
+      "cliente_pode_inserir_produto": true,
+      "cliente_pode_remover": true,
+      "cliente_sem_escrita_irrestrita": true,
+      "colunas_sem_atualizacao": true,
+      "data_gerada_no_banco": true,
+      "favorito_unico_por_conta": true,
+      "publico_sem_concessoes": true,
+      "referencias_com_exclusao_em_cascata": true,
+      "rls_forcado": true,
+      "rls_habilitado": true,
+      "tres_politicas": true,
+      "versao_registrada_uma_vez": true,
+      "visitante_sem_concessoes": true
+    },
+    "pedidos_clientes": {
+      "cliente_pode_chamar_operacao": true,
+      "cliente_pode_consultar": true,
+      "cliente_sem_escrita_direta": true,
+      "colunas_sem_escrita_direta": true,
+      "historico_independente_do_catalogo": true,
+      "migracao_registrada_uma_vez": true,
+      "modelo_unico_por_pedido": true,
+      "operacao_privilegiada_com_caminho_fixo": true,
+      "publico_sem_concessoes": true,
+      "publico_sem_operacao": true,
+      "repeticao_unica_por_cliente": true,
+      "rls_forcado_nas_duas_tabelas": true,
+      "sequencia_nao_exposta": true,
+      "somente_duas_politicas_leitura": true,
+      "totais_dos_itens_gerados": true,
+      "visitante_sem_concessoes": true,
+      "visitante_sem_operacao": true
+    },
+    "administracao_pedidos": {
+      "confirmacao_coerente": true,
+      "funcoes_com_caminho_fixo": true,
+      "funcoes_executaveis_com_sessao": true,
+      "funcoes_negadas_ao_visitante": true,
+      "funcoes_sem_public": true,
+      "migracao_unica": true,
+      "papeis_sem_acesso_a_concessoes": true,
+      "reserva_unica_por_item": true,
+      "reservas_sem_acesso_direto": true,
+      "schema_nao_concedido": true,
+      "sem_escrita_direta_estoque_pedidos": true,
+      "sem_politicas_de_escrita_privada": true,
+      "tabelas_privadas_com_rls_forcado": true,
+      "tabelas_sem_public": true
+    },
+    "cancelamento_pedidos": {
+      "cancelamento_unico_por_pedido": true,
+      "cancelamentos_com_rls_forcado": true,
+      "cliente_nao_escreve_devolucao": true,
+      "clientes_sem_acesso_direto_ao_registro": true,
+      "devolucao_data_autor_coerentes": true,
+      "funcao_com_caminho_fixo": true,
+      "funcao_sem_execute_publico": true,
+      "migracao_unica": true,
+      "registro_sem_concessao_publica": true,
+      "registro_sem_politicas_diretas": true,
+      "reserva_conserva_dados_da_devolucao": true,
+      "schema_privado_nao_exposto": true,
+      "sem_edicao_direta_status_estoque": true,
+      "sessao_pode_chamar_operacao_validada": true,
+      "status_data_reserva_coerentes": true,
+      "visitante_sem_operacao": true
+    },
+    "andamento_pedidos": {
+      "cliente_sem_trilha_direta": true,
+      "coerencia_das_datas_e_etapas": true,
+      "datas_historicas_disponiveis": true,
+      "escrita_direta_de_status_e_estoque_negada": true,
+      "evento_unico_por_etapa": true,
+      "migracao_unica": true,
+      "operacao_com_caminho_fixo": true,
+      "operacao_sem_execute_publico": true,
+      "operador_api_sem_edicao_direta_da_trilha": true,
+      "schema_privado_restrito": true,
+      "sessao_chama_operacao_validada": true,
+      "trilha_com_rls_forcado": true,
+      "trilha_sem_concessao_publica": true,
+      "trilha_sem_politica_direta": true,
+      "visitante_sem_operacao": true,
+      "visitante_sem_trilha_direta": true
+    },
+    "atualizacoes_contas": {
+      "cliente_sem_escrita": true,
+      "dono_e_sessao_na_politica": true,
+      "funcoes_restritas": true,
+      "leitura_autenticada": true,
+      "migracao_unica": true,
+      "operador_api_sem_escrita": true,
+      "publicacao_sem_delete": true,
+      "rls_forcado": true,
+      "somente_avisos_publicados": true,
+      "somente_tres_campos": true,
+      "tres_gatilhos": true,
+      "visitante_sem_leitura": true
+    },
+    "entregas_pedidos": {
+      "conta_pode_consultar": true,
+      "conta_sem_escrita_direta": true,
+      "entrega_com_rls_forcado": true,
+      "entrega_unica_por_pedido": true,
+      "leitura_exige_sessao_ativa": true,
+      "migracao_unica": true,
+      "operacao_com_caminho_fixo": true,
+      "operador_api_sem_escrita_direta": true,
+      "schema_privado_fechado": true,
+      "sem_execute_publico": true,
+      "sessao_chama_operacao_validada": true,
+      "somente_politica_leitura": true,
+      "trilha_com_rls_forcado": true,
+      "trilha_privada": true,
+      "trilha_sem_operador_api": true,
+      "visitante_sem_acesso": true,
+      "visitante_sem_operacao": true
+    },
+    "comprovantes_pedidos": {
+      "bucket_privado_e_limitado": true,
+      "cliente_admin_sem_operacao_privilegiada": true,
+      "cliente_consulta_sob_rls": true,
+      "cliente_sem_coleta": true,
+      "cliente_sem_escrita_direta": true,
+      "coleta_trava_envio": true,
+      "correcao_de_coleta_registrada": true,
+      "envio_pendente_unico": true,
+      "funcoes_com_caminho_fixo": true,
+      "metadados_com_rls_forcado": true,
+      "migracao_unica": true,
+      "servidor_usa_operacao_validada": true,
+      "sessao_duravel_conferida": true,
+      "somente_servidor_opera": true,
+      "trilha_com_rls_forcado": true,
+      "trilha_privada": true,
+      "trilha_somente_por_funcao": true,
+      "visitante_sem_metadados": true,
+      "visitante_sem_operacao": true
+    },
+    "pagamentos_pedidos": {
+      "dados_de_pagamento_fora_da_publicacao": true,
+      "estado_e_data_coerentes": true,
+      "migracao_local_unica": true,
+      "operacao_com_caminho_fixo": true,
+      "operador_api_sem_trilha_direta": true,
+      "pagamento_sem_update_direto": true,
+      "sessao_chama_operacao_validada": true,
+      "sessao_sem_trilha_direta": true,
+      "trilha_com_rls_forcado": true,
+      "visitante_sem_operacao": true,
+      "visitante_sem_trilha": true
+    },
+    "motivos_pedidos": {
+      "cancelamento_com_caminho_fixo": true,
+      "cancelamento_privado_protegido": true,
+      "cancelamento_sem_motivo_removido": true,
+      "migracao_adicional_unica": true,
+      "motivos_fora_do_realtime_publicado": true,
+      "motivos_publicos_coerentes": true,
+      "motivos_sem_escrita_direta": true,
+      "pagamento_privado_protegido": true,
+      "sessao_chama_cancelamento_validado": true,
+      "visitante_sem_cancelamento": true
+    }
+  },
+  "indicadores": 187,
+  "recusas": [
+    {
+      "tabela": "perfis_clientes",
+      "status": 401
+    },
+    {
+      "tabela": "enderecos_clientes",
+      "status": 401
+    },
+    {
+      "tabela": "favoritos_clientes",
+      "status": 401
+    },
+    {
+      "tabela": "pedidos_clientes",
+      "status": 401
+    },
+    {
+      "tabela": "itens_pedidos_clientes",
+      "status": 401
+    },
+    {
+      "tabela": "entregas_pedidos",
+      "status": 401
+    },
+    {
+      "tabela": "comprovantes_pedidos",
+      "status": 401
+    },
+    {
+      "tabela": "atualizacoes_contas",
+      "status": 401
+    }
+  ],
+  "escritas": 0,
+  "mensagensEnviadas": 0,
+  "limites": [
+    "Metadados e recusa anônima não substituem tentativas autenticadas A/B/administrador.",
+    "Não verifica invasão das contas dos provedores, carga, SMS ou restauração de backup."
+  ],
+  "jwtForjadoRecusado": {
+    "data": "2026-12-07T14:41:17.951Z",
+    "status": 401
+  }
+}

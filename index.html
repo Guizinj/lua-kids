@@ -2,6 +2,11 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <!-- Antes dos recursos: sem scripts/estilos embutidos, eval ou origens genéricas.
+         O servidor local adapta SOMENTE os destinos de API/fotos para o Docker.
+         frame-ancestors exige cabeçalho HTTP; incluído no servidor e no pacote Vercel. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob: https://emzmtlpibcripzhzgrgx.supabase.co/storage/v1/object/public/fotos-produtos/; font-src 'self'; connect-src 'self' https://emzmtlpibcripzhzgrgx.supabase.co wss://emzmtlpibcripzhzgrgx.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#943e5a" />
     <meta
@@ -23,6 +28,7 @@
     <link rel="stylesheet" href="estilos/contato-pedido.css?v=20261205-4" />
     <link rel="stylesheet" href="estilos/acesso.css?v=20261204-1" />
     <link rel="stylesheet" href="estilos/universo-kids.css?v=20261205-3" />
+    <link rel="stylesheet" href="estilos/seguranca.css?v=20261207-1" />
     <!-- defer mantém a ordem: configuração → serviços/componentes → telas → eventos → aplicação. -->
     <!-- Scripts tradicionais permitem continuar abrindo este arquivo diretamente no navegador. -->
     <script defer src="js/configuracao.js?v=20261123-1"></script>
@@ -41,19 +47,19 @@
     <script defer src="js/servicos/captcha.js?v=20261204-1"></script>
     <script defer src="js/componentes/icones.js?v=20261119-9"></script>
     <script defer src="js/componentes/avisos.js?v=20261123-5"></script>
-    <script defer src="js/componentes/cores.js?v=20261119-12"></script>
+    <script defer src="js/componentes/cores.js?v=20261207-1"></script>
     <script defer src="js/componentes/comuns.js?v=20261119-5"></script>
     <script defer src="js/componentes/dialogos.js?v=20261205-2"></script>
     <script defer src="js/componentes/menu.js?v=20261123-3"></script>
     <script defer src="js/servicos/sacola.js?v=20261205-4"></script>
     <script defer src="js/componentes/estrutura.js?v=20261205-4"></script>
-    <script defer src="js/componentes/cartao-produto.js?v=20261119-12"></script>
+    <script defer src="js/componentes/cartao-produto.js?v=20261207-1"></script>
     <script defer src="js/componentes/mais-vendidos.js?v=20261119-6"></script>
     <script defer src="js/paginas/inicio.js?v=20261205-8"></script>
     <script defer src="js/paginas/catalogo.js?v=20261119-6"></script>
     <script defer src="js/componentes/painel-filtros.js?v=20261028-5"></script>
-    <script defer src="js/paginas/produto.js?v=20261206-1"></script>
-    <script defer src="js/paginas/sacola.js?v=20261205-4"></script>
+    <script defer src="js/paginas/produto.js?v=20261207-1"></script>
+    <script defer src="js/paginas/sacola.js?v=20261207-1"></script>
     <script defer src="js/servicos/favoritos.js?v=20261204-2"></script>
     <script defer src="js/componentes/area-cliente.js?v=20261123-3"></script>
     <script defer src="js/paginas/favoritos.js?v=20261205-4"></script>
@@ -61,18 +67,18 @@
     <script defer src="js/servicos/despachos.js?v=20261123-6"></script>
     <script defer src="js/componentes/entrega-pedido.js?v=20261123-6"></script>
     <script defer src="js/servicos/pedidos.js?v=20261204-2"></script>
-    <script defer src="js/servicos/pedidos-conta.js?v=20261204-2"></script>
+    <script defer src="js/servicos/pedidos-conta.js?v=20261207-1"></script>
     <script defer src="js/servicos/administracao.js?v=20261205-4"></script>
-    <script defer src="js/paginas/fechamento.js?v=20261205-4"></script>
+    <script defer src="js/paginas/fechamento.js?v=20261207-1"></script>
     <script defer src="js/servicos/anexos.js?v=20261028-5"></script>
     <script defer src="js/servicos/comprovantes-conta.js?v=20261204-2"></script>
     <script defer src="js/servicos/atualizacoes-conta.js?v=20261204-2"></script>
-    <script defer src="js/paginas/pedidos.js?v=20261205-6"></script>
+    <script defer src="js/paginas/pedidos.js?v=20261207-1"></script>
     <script defer src="js/paginas/endereco.js?v=20261205-4"></script>
     <script defer src="js/paginas/painel.js?v=20261205-4"></script>
     <script defer src="js/componentes/mensagem-whatsapp.js?v=20261205-4"></script>
     <script defer src="js/componentes/contato-pedido.js?v=20261205-5"></script>
-    <script defer src="js/paginas/como-comprar.js?v=20261205-4"></script>
+    <script defer src="js/paginas/como-comprar.js?v=20261207-1"></script>
     <script defer src="js/paginas/acesso.js?v=20261205-4"></script>
     <script defer src="js/paginas/conta.js?v=20261123-3"></script>
     <script defer src="js/eventos.js?v=20261206-1"></script>
