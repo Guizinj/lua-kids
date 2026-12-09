@@ -1,0 +1,51 @@
+{
+  "data": "2026-12-09T17:28:53.472Z",
+  "resultado": "dois reforços ativos no banco online; terceiro preparado para publicação Vercel",
+  "pontos": [
+    {
+      "id": "SEG-01",
+      "estado": "aplicado online",
+      "descricao": "Sessão durável e conta ativa exigidas nos acessos privados da loja; recusa após saída comprovada com JWTs reais no Docker."
+    },
+    {
+      "id": "SEG-02",
+      "estado": "aplicado online",
+      "descricao": "Até 5 novos pedidos/10 minutos, 20/24 horas e 10 aguardando por conta; concorrência e idempotência verificadas."
+    },
+    {
+      "id": "SEG-03",
+      "estado": "implementado e testado; publicação pendente",
+      "descricao": "Página oculta quando embutida, mesmo sem scripts/guarda; Vercel preparada com os dois cabeçalhos HTTP."
+    }
+  ],
+  "dadosOnlinePreservados": true,
+  "migracoesOnline": 19,
+  "auditoriasOnline": 14,
+  "indicadoresOnline": 198,
+  "recusasAnonimas": 8,
+  "jwtForjadoRecusado": {
+    "status": 401
+  },
+  "publicacao": {
+    "pasta": "publicacao/",
+    "arquivo": "deploy/Lua-Kids-vercel.zip",
+    "publicada": false,
+    "sha256": "9749e00163251e6eb63eef472c3aaa8e188e5cf9c16c5d8e361afb815da5935b",
+    "pendente": "Publicar na conta Vercel e autorizar o endereço HTTPS exato nas guardas, Turnstile, Auth e CORS antes de ativar login nesse endereço."
+  },
+  "testes": [
+    "JWTs reais e quotas concorrentes no Docker",
+    "Sacola e recuperação de envio com serviços reais e transporte simulado",
+    "Pagamento/correção/cancelamento em transação local revertida",
+    "Iframe normal, sem scripts e guarda bloqueada no Chromium",
+    "CSP e entradas hostis no Chromium",
+    "Módulos e contratos simulados de acesso/CAPTCHA",
+    "Hashes e exclusões do pacote de publicação",
+    "14 auditorias e recusas anônimas online"
+  ],
+  "limites": [
+    "Sem teste autenticado A/B/admin no endereço hospedado nesta etapa.",
+    "Sem teste de carga distribuída, envio de SMS ou restauração de backup.",
+    "Comprovantes continuam com a pendência anterior de processamento; não foram alterados nesta etapa."
+  ]
+}

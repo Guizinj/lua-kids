@@ -1,0 +1,45 @@
+{
+  "data": "2026-12-09T18:22:47.476Z",
+  "resultado": "aprovado",
+  "endpoint": "https://emzmtlpibcripzhzgrgx.supabase.co/functions/v1/comprovantes",
+  "resultados": [
+    {
+      "origem": "https://lua-kids.vercel.app",
+      "metodo": "OPTIONS",
+      "status": 204,
+      "origemPermitida": "https://lua-kids.vercel.app",
+      "corresponde": true
+    },
+    {
+      "origem": "https://guizinj.github.io",
+      "metodo": "OPTIONS",
+      "status": 204,
+      "origemPermitida": "https://guizinj.github.io",
+      "corresponde": true
+    },
+    {
+      "origem": "https://lua-kids.vercel.app.evil.example",
+      "metodo": "OPTIONS",
+      "status": 403,
+      "origemPermitida": null,
+      "corresponde": true
+    },
+    {
+      "origem": "https://outro.vercel.app",
+      "metodo": "OPTIONS",
+      "status": 403,
+      "origemPermitida": null,
+      "corresponde": true
+    },
+    {
+      "origem": "https://lua-kids.vercel.app",
+      "metodo": "GET",
+      "semToken": true,
+      "status": 401
+    }
+  ],
+  "limites": [
+    "Somente OPTIONS e GET sem autenticação; nenhum envio ou alteração de arquivo, login, SMS ou dado privado.",
+    "Não verifica login/CAPTCHA nem envio ou leitura autenticada de comprovantes no navegador."
+  ]
+}

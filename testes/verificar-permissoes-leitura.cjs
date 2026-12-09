@@ -6,7 +6,7 @@ const raiz = path.resolve(__dirname, '..'), online = process.argv.includes('--on
 const projeto = 'emzmtlpibcripzhzgrgx';
 const nomes = ['catalogo','perfis_clientes','enderecos_clientes','favoritos_clientes','pedidos_clientes',
   'administracao_pedidos','cancelamento_pedidos','andamento_pedidos','atualizacoes_contas','entregas_pedidos',
-  'comprovantes_pedidos','pagamentos_pedidos','motivos_pedidos'];
+  'comprovantes_pedidos','pagamentos_pedidos','motivos_pedidos','reforco_seguranca'];
 function consultar(sql) {
   if (!online) return JSON.parse(executarSqlLocal(sql, { somenteLeitura: true })).rows;
   try {
@@ -45,6 +45,6 @@ function consultar(sql) {
   const evidencia={data:new Date().toISOString(),resultado:'aprovado',ambiente:online?'Supabase online conhecido, somente leitura':'Docker local, somente leitura',
     auditorias,indicadores,recusas,jwtForjadoRecusado:{status:tentativa.status},escritas:0,mensagensEnviadas:0,
     limites:['Metadados e recusa anônima não substituem tentativas autenticadas A/B/administrador.','Não verifica invasão das contas dos provedores, carga, SMS ou restauração de backup.']};
-  fs.writeFileSync(path.join(raiz,'supabase/evidencias/20261207_permissoes_'+(online?'online':'local')+'.json'),JSON.stringify(evidencia,null,2)+'\n');
+  fs.writeFileSync(path.join(raiz,'supabase/evidencias/20261209_permissoes_'+(online?'online':'local')+'.json'),JSON.stringify(evidencia,null,2)+'\n');
   console.log('OK: '+nomes.length+' auditorias, '+indicadores+' indicadores e '+recusas.length+' recusas anônimas; nenhuma escrita.');
 })().catch(e=>{console.error(e.message);process.exitCode=1;});

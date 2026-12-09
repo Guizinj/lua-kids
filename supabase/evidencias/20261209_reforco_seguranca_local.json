@@ -1,0 +1,20 @@
+{
+  "data": "2026-12-09T17:20:20.978Z",
+  "resultado": "aprovado",
+  "ambiente": "Docker local com JWTs reais de contas fictícias",
+  "cenarios": [
+    "Sessões válidas criam pedidos, endereço e favorito; cliente A não lê B e administrador confirma/reserva.",
+    "Token real copiado antes da saída não mantém leitura administrativa nem confirmação, pagamento, avanço, cancelamento ou edição de entrega.",
+    "Sessão durável expirada e conta bloqueada recusam o mesmo JWT ainda assinado.",
+    "Quatro pedidos simultâneos disputam as duas vagas restantes: dois aceitos e dois barrados; repetir pedido aceito funciona na quota cheia.",
+    "Limites de 24 horas e de 10 pedidos aguardando funcionam isoladamente; janela vencida libera novo envio e recusas não consomem numeração.",
+    "Token real do cliente após saída perde oito leituras privadas, atualização do perfil, favorito e criação/repetição de pedido.",
+    "Fixtures removidas; contas, dados comerciais, sinais anteriores e sequência preservados."
+  ],
+  "dadosAnterioresPreservados": true,
+  "escritasOnline": 0,
+  "smsEnviados": 0,
+  "sha256": {
+    "supabase/migrations/20261209000000_reforcar_sessoes_e_limitar_pedidos.sql": "89444887b7dfe34d3ace000349e25cd0f66abbfb9200a471c2a6ba2bb82334b9"
+  }
+}

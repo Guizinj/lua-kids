@@ -7,7 +7,8 @@
     location.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(location.hostname) &&
     configuracao.url === 'http://127.0.0.1:54321');
   const online = Boolean(configuracao?.habilitada && configuracao.ambiente === 'online' &&
-    location.origin === 'https://guizinj.github.io' && /^\/lua-kids\/(?:index\.html)?$/.test(location.pathname) &&
+    ((location.origin === 'https://guizinj.github.io' && /^\/lua-kids\/(?:index\.html)?$/.test(location.pathname)) ||
+    (location.origin === 'https://lua-kids.vercel.app' && /^\/(?:index\.html)?$/.test(location.pathname))) &&
     configuracao.url === 'https://emzmtlpibcripzhzgrgx.supabase.co' &&
     configuracao.chavePublicavel === LuaKids.configuracao.SUPABASE.CHAVE_PUBLICAVEL &&
     configuracao.captchaSitekey === '0x4AAAAAAGgB7b6gsuwvwMOL');

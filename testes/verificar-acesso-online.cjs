@@ -56,6 +56,17 @@ function criar(endereco, configuracaoLocal = null, contratoBanco = 'novo') {
     ['https://guizinj.github.io/lua-kids/', true],
     ['https://guizinj.github.io/lua-kids/index.html', true],
     ['https://guizinj.github.io/lua-kids/?origem=compartilhamento', true],
+    ['https://lua-kids.vercel.app/', true],
+    ['https://lua-kids.vercel.app/index.html', true],
+    ['https://lua-kids.vercel.app/?origem=compartilhamento#/acesso', true],
+    ['http://lua-kids.vercel.app/', false],
+    ['https://lua-kids.vercel.app:444/', false],
+    ['https://lua-kids.vercel.app/outro/', false],
+    ['https://lua-kids.vercel.app/lua-kids/', false],
+    ['https://lua-kids.vercel.app/site/index.html', false],
+    ['https://lua-kids.vercel.app.evil.example/', false],
+    ['https://lua-kids-previa.vercel.app/', false],
+    ['https://outro.vercel.app/', false],
     ['https://outro.example/lua-kids/?acesso=online', false],
     ['http://guizinj.github.io/lua-kids/?acesso=online', false],
     ['https://guizinj.github.io/outro/?acesso=online', false],
@@ -63,14 +74,30 @@ function criar(endereco, configuracaoLocal = null, contratoBanco = 'novo') {
     ['file:///C:/previa/index.html?acesso=online', false],
   ]) {
     const { L } = criar(url, { pagamentosHabilitados: true });
+    assert.equal(L.configuracaoAutenticacao.habilitada, esperado, 'Primeira guarda: ' + url);
     assert.equal(L.autenticacao.ativa, esperado, url);
     assert.equal(L.autenticacao.pagamentosHabilitados, false, 'Online só habilita após confirmar o contrato autenticado: ' + url);
     assert.equal(L.catalogoDados.ambiente, 'online');
+    if (!esperado) {
+      const forcado = criar(url, { habilitada: true });
+      assert.equal(forcado.L.autenticacao.ativa, false, 'Segunda guarda independente: ' + url);
+    }
   }
-  for (const alteracao of [{ url: 'https://outro.supabase.co' }, { captchaSitekey: '1x00000000000000000000AA' },
-    { chavePublicavel: 'chave-de-outro-projeto' }, { ambiente: 'local' }, { habilitada: false }]) {
-    const { L } = criar('https://guizinj.github.io/lua-kids/', { pagamentosHabilitados: true, ...alteracao });
-    assert.equal(L.autenticacao.ativa, false); assert.equal(L.autenticacao.pagamentosHabilitados, false);
+  for (const url of ['https://guizinj.github.io/lua-kids/', 'https://lua-kids.vercel.app/']) {
+    for (const alteracao of [{ url: 'https://outro.supabase.co' }, { captchaSitekey: '1x00000000000000000000AA' },
+      { chavePublicavel: 'chave-de-outro-projeto' }, { ambiente: 'local' }, { habilitada: false }]) {
+      const { L } = criar(url, { pagamentosHabilitados: true, ...alteracao });
+      assert.equal(L.autenticacao.ativa, false); assert.equal(L.autenticacao.pagamentosHabilitados, false);
+    }
+    const { L, chamadas } = criar(url);
+    await L.autenticacao.inicializar();
+    await L.autenticacao.entrarComSenha('+5581999999999', 'SenhaSimulada123', 'captcha-simulado');
+    assert.equal(L.autenticacao.ambiente, 'online');
+    assert.equal(L.autenticacao.obterConta().id, 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
+    assert.equal(chamadas.find(x => x.tipo === 'login').options.captchaToken, 'captcha-simulado');
+    assert.equal(L.opcoesSdk.url, 'https://emzmtlpibcripzhzgrgx.supabase.co');
+    await L.autenticacao.sair();
+    assert.equal(L.autenticacao.obterConta().id, '');
   }
   const desligado = criar('https://guizinj.github.io/lua-kids/', { pagamentosHabilitados: false });
   assert.equal(desligado.L.autenticacao.pagamentosHabilitados, false);
@@ -96,7 +123,7 @@ function criar(endereco, configuracaoLocal = null, contratoBanco = 'novo') {
     assert.ok(!falha.chamadas.some(x => x.tipo === 'rpc'));
   }
   console.log('OK: banco antigo compatível; migração ativa novo contrato; confirmação anterior descartada; rede/permissão não causam fallback.');
-  console.log('OK: endereço normal habilita acesso online; origem, pasta e HTTPS exigidos; arquivo/localhost conservados.');
+  console.log('OK: GitHub Pages e Vercel exatos habilitados; HTTP, porta, pasta, domínio falso e prévias recusados nas duas guardas.');
   const { L, c, chamadas, gravacoes, consultas } = criar('https://guizinj.github.io/lua-kids/', { pagamentosHabilitados: true });
   assert.ok(consultas.includes('lua-kids:prototype:v1:conta-online'));
   assert.ok(!consultas.includes('lua-kids:prototype:v1:catalogo-online'));
@@ -173,10 +200,13 @@ function criar(endereco, configuracaoLocal = null, contratoBanco = 'novo') {
   console.log('OK: contrato online de pagamento/cancelamento, convite WhatsApp, origem/projeto/CAPTCHA e separação local protegidos.');
   const arquivos = ['js/configuracao-autenticacao.js','js/servicos/autenticacao.js','js/servicos/pedidos-dados.js',
     'js/componentes/contato-pedido.js','testes/verificar-acesso-online.cjs'];
-  fs.writeFileSync(path.join(raiz,'supabase/evidencias/20261205_contrato_transicao_online.json'), JSON.stringify({
+  fs.writeFileSync(path.join(raiz,'supabase/evidencias/20261209_enderecos_acesso_online.json'), JSON.stringify({
     data: new Date().toISOString(), resultado: 'aprovado', ambiente: 'SDK simulado, sem chamadas ao banco hospedado',
     contratoAntigo: true, contratoNovo: true, confirmacaoAntigaDescartada: true, falhasSemFallback: true,
     origemProjetoCaptchaExatos: true, smsEnviados: 0,
+    origensAutorizadas: ['https://guizinj.github.io/lua-kids/', 'https://lua-kids.vercel.app/'],
+    duasGuardasIndependentes: true, loginSaidaSimuladosNasDuasOrigens: true,
+    dominiosSemelhantesPreviasPortasCaminhosEHttpRecusados: true,
     sha256: Object.fromEntries(arquivos.map(f=>[f,require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(raiz,f))).digest('hex')])),
   },null,2)+'\n');
 })().catch(e => { console.error(e.message); process.exitCode = 1; });

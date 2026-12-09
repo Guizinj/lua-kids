@@ -55,7 +55,7 @@ try {
     data: new Date().toISOString(), resultado: 'aprovado', arquivosPublicos: manifesto.arquivos.length,
     arquivosCorrespondemAsFontes: true, cabecalhos: 5, fixturesPrivadasExcluidas: true,
     credenciaisFicticiasBloqueadas: true, remocaoForaDaSaidaBloqueada: true, redeBancoMensagens: false,
-    limites: ['Busca por padrões conhecidos, sem garantia de detectar todo dado sensível.', 'Domínio definitivo e regressão dos comprovantes continuam pendentes.'],
+    limites: ['Busca por padrões conhecidos, sem garantia de detectar todo dado sensível.', 'Fluxos autenticados no endereço novo exigem configuração e conferência manual; regressão dos comprovantes permanece pendente.'],
   }, null, 2) + '\n');
 } finally {
   removerGerado(raiz, temporario, 'temporario');

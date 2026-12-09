@@ -4,6 +4,8 @@
  */
 (async () => {
   'use strict';
+  // Impede login, catálogo e ações da loja quando embutida por outra página.
+  if (window.self !== window.top) return;
   const LuaKids = window.LuaKids;
   const { selecionar, selecionarTodos, encontrarProduto } = LuaKids.utilitarios;
   const { lerRota, registrarRenderizador } = LuaKids.navegacao;

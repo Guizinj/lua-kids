@@ -1,0 +1,78 @@
+{
+  "data": "2026-12-09T17:55:43.019Z",
+  "resultado": "aprovado",
+  "origem": "https://lua-kids.vercel.app",
+  "arquivos": [
+    {
+      "arquivo": "index.html",
+      "status": 200,
+      "sha256": "ce26e579009bf44093186298c14ae7c42ff9e592b34539dfe690fee7725f0a7f",
+      "cabecalhos": {
+        "Content-Security-Policy": "default-src 'none'; script-src 'self' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob: https://emzmtlpibcripzhzgrgx.supabase.co/storage/v1/object/public/fotos-produtos/; font-src 'self'; connect-src 'self' https://emzmtlpibcripzhzgrgx.supabase.co wss://emzmtlpibcripzhzgrgx.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; frame-ancestors 'none'",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+      }
+    },
+    {
+      "arquivo": "js/configuracao-autenticacao.js",
+      "status": 200,
+      "sha256": "a0861f316f2ed8aecdc4c05c688ec5c2297cc94538715ca408cd15e01c256d79",
+      "cabecalhos": {
+        "Content-Security-Policy": "default-src 'none'; script-src 'self' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob: https://emzmtlpibcripzhzgrgx.supabase.co/storage/v1/object/public/fotos-produtos/; font-src 'self'; connect-src 'self' https://emzmtlpibcripzhzgrgx.supabase.co wss://emzmtlpibcripzhzgrgx.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; frame-ancestors 'none'",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+      }
+    },
+    {
+      "arquivo": "js/servicos/autenticacao.js",
+      "status": 200,
+      "sha256": "6be7251cf7e6909657c87732585e1717f4a589526b2536e61cf20fb7d2308998",
+      "cabecalhos": {
+        "Content-Security-Policy": "default-src 'none'; script-src 'self' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob: https://emzmtlpibcripzhzgrgx.supabase.co/storage/v1/object/public/fotos-produtos/; font-src 'self'; connect-src 'self' https://emzmtlpibcripzhzgrgx.supabase.co wss://emzmtlpibcripzhzgrgx.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; frame-ancestors 'none'",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+      }
+    },
+    {
+      "arquivo": "js/proteger-enquadramento.js",
+      "status": 200,
+      "sha256": "83245153ca2334ac61d4a03252c2b9e93d133a646dfd789815b3e320a567a8f6",
+      "cabecalhos": {
+        "Content-Security-Policy": "default-src 'none'; script-src 'self' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob: https://emzmtlpibcripzhzgrgx.supabase.co/storage/v1/object/public/fotos-produtos/; font-src 'self'; connect-src 'self' https://emzmtlpibcripzhzgrgx.supabase.co wss://emzmtlpibcripzhzgrgx.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; frame-ancestors 'none'",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+      }
+    }
+  ],
+  "internos": [
+    {
+      "caminho": "/CONFIGURACAO.md",
+      "status": 404
+    },
+    {
+      "caminho": "/manifesto.json",
+      "status": 404
+    },
+    {
+      "caminho": "/vercel.json",
+      "status": 404
+    },
+    {
+      "caminho": "/site/index.html",
+      "status": 404
+    }
+  ],
+  "login": "Versão inicial publicada ainda autoriza somente GitHub Pages; preparar e republicar autorização exata da Vercel.",
+  "limites": [
+    "Somente consultas públicas; sem login, SMS ou dados privados.",
+    "Cabeçalhos conferidos por HTTP; fluxo autenticado depende de configuração manual e republicação."
+  ]
+}

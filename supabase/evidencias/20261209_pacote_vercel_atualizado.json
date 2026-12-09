@@ -1,0 +1,35 @@
+{
+  "data": "2026-12-09T18:21:09.653Z",
+  "resultado": "aprovado",
+  "arquivosPublicos": 75,
+  "arquivosCorrespondemAsFontes": true,
+  "cabecalhos": 5,
+  "fixturesPrivadasExcluidas": true,
+  "credenciaisFicticiasBloqueadas": true,
+  "remocaoForaDaSaidaBloqueada": true,
+  "redeBancoMensagens": false,
+  "limites": [
+    "Busca por padrões conhecidos, sem garantia de detectar todo dado sensível.",
+    "Fluxos autenticados no endereço novo exigem configuração e conferência manual; regressão dos comprovantes permanece pendente."
+  ],
+  "origemPreparada": "https://lua-kids.vercel.app",
+  "zip": {
+    "arquivo": "deploy/Lua-Kids-vercel.zip",
+    "bytes": 11623841,
+    "sha256": "a475d3d235b4fd0e415334c52c4035aa908ea2e4fe268685eadd778a6efffd89"
+  },
+  "autenticacao": "20261209_enderecos_acesso_online.json",
+  "publicacaoAtual": "20261209_publicacao_vercel.json",
+  "cors": "20261209_cors_vercel.json",
+  "configuracoesRelatadasPeloUsuario": [
+    "Hostname no Turnstile.",
+    "Site URL e Redirect URL no Supabase.",
+    "ORIGENS_LOJA nos Secrets."
+  ],
+  "pendencias": [
+    "Publicação manual pelo usuário da pasta atualizada no mesmo endereço, pelo fluxo que ele já utiliza.",
+    "Conferência do login/CAPTCHA no endereço Vercel.",
+    "GitHub antigo foi recusado no preflight dos comprovantes; preservação dele no serviço não confirmada.",
+    "Regressão de processamento dos comprovantes continua separada."
+  ]
+}

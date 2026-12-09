@@ -34,7 +34,7 @@ Mantenha index.html, js/, estilos/ e recursos/ juntos. Aguarde a publicação
 e recarregue com Ctrl+F5. Este pacote não aplica migrações nem publica sozinho.
 Não substituir uma versão atualizada por ZIP antigo.
 Só site/ é público; instruções e manifesto são arquivos de entrega.
-` : `LUA KIDS — DISTRIBUIÇÃO PARA O DOMÍNIO PRÓPRIO
+` : `LUA KIDS — DISTRIBUIÇÃO PARA A VERCEL
 
 site/              Arquivos públicos da loja.
 vercel.json        Configuração de saída e cabeçalhos para a Vercel.
@@ -44,13 +44,14 @@ manifesto.json    Relação e hashes dos arquivos gerados.
 Publique esta pasta como projeto estático na Vercel, com saída site/.
 Não envie a pasta completa de desenvolvimento. Não precisa de npm install.
 Para outra hospedagem, envie somente site/ e configure os cabeçalhos no servidor.
-O domínio próprio ainda exige autorização exata e testes: leia CONFIGURACAO.md.
+Endereço de teste: https://lua-kids.vercel.app/
+Login exige configuração dos serviços e republicação deste pacote: leia CONFIGURACAO.md.
 Não há publicação automática, alteração de banco ou envio de mensagens ao gerar.
 Esta pasta é gerada novamente a cada execução; mantenha as alterações no código de origem.
 `);
   escrever('manifesto.json', JSON.stringify({
     gerador: 'lua-kids-pacote-publico', geradoEm: new Date().toISOString(),
-    finalidade: github ? 'Teste no GitHub Pages' : 'Distribuição estática; domínio próprio ainda não configurado', arquivos,
+    finalidade: github ? 'Teste no GitHub Pages' : 'Distribuição estática para Vercel; conferir CONFIGURACAO.md', arquivos,
   }, null, 2) + '\n');
   fs.mkdirSync(saida, { recursive: true });
   if (process.platform === 'win32') {

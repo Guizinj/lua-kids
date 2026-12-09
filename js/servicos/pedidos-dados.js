@@ -103,8 +103,10 @@
     const { data, error } = await cliente.rpc('registrar_pedido', parametros)
       .abortSignal(AbortSignal.timeout(15000)).single();
     if (error) {
-      const definitivo = ['22023', '23514', '23502', '22P02', '23503'].includes(error.code);
-      const mensagem = error.code === '22023' ? error.message : definitivo
+      const definitivo = ['22023', '23514', '23502', '22P02', '23503', 'PT429'].includes(error.code);
+      const mensagem = error.code === 'PT429'
+        ? 'Você já enviou vários pedidos. Aguarde um pouco ou fale com a loja. Sua sacola está guardada.'
+        : error.code === '22023' ? error.message : definitivo
         ? 'Confira o endereço e os dados obrigatórios do pedido.'
         : 'Não foi possível confirmar o envio. Sua sacola está guardada. Confira o envio anterior antes de tentar outro pedido.';
       const falha = new Error(mensagem); falha.definitivo = definitivo;

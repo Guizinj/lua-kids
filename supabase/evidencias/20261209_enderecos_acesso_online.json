@@ -1,0 +1,25 @@
+{
+  "data": "2026-12-09T17:58:00.376Z",
+  "resultado": "aprovado",
+  "ambiente": "SDK simulado, sem chamadas ao banco hospedado",
+  "contratoAntigo": true,
+  "contratoNovo": true,
+  "confirmacaoAntigaDescartada": true,
+  "falhasSemFallback": true,
+  "origemProjetoCaptchaExatos": true,
+  "smsEnviados": 0,
+  "origensAutorizadas": [
+    "https://guizinj.github.io/lua-kids/",
+    "https://lua-kids.vercel.app/"
+  ],
+  "duasGuardasIndependentes": true,
+  "loginSaidaSimuladosNasDuasOrigens": true,
+  "dominiosSemelhantesPreviasPortasCaminhosEHttpRecusados": true,
+  "sha256": {
+    "js/configuracao-autenticacao.js": "ce38ca376f7d8505497ef3efaeccc93fd5a7b9409ffc13fa129c32f3afc3c739",
+    "js/servicos/autenticacao.js": "1a15932e3ecdb6dafe4a6e3368e3fe7f4f6732bddda1772d1fcfb60ac987d70b",
+    "js/servicos/pedidos-dados.js": "8c5fa0e2be6f56be7a46927f3af06f63966574773fdcb55945cd4589d09591cb",
+    "js/componentes/contato-pedido.js": "5d269aae41e9f3abdb3947f053cf5ca58b228bda0515dd716b539b74cb021aa5",
+    "testes/verificar-acesso-online.cjs": "fe561a0ecc738f5746010fe7dff3242f0e0693348d1116ac3238e0c0df0c2be3"
+  }
+}

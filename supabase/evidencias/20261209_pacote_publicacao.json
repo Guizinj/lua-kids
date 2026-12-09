@@ -1,0 +1,15 @@
+{
+  "data": "2026-12-09T17:26:47.346Z",
+  "resultado": "aprovado",
+  "arquivosPublicos": 75,
+  "arquivosCorrespondemAsFontes": true,
+  "cabecalhos": 5,
+  "fixturesPrivadasExcluidas": true,
+  "credenciaisFicticiasBloqueadas": true,
+  "remocaoForaDaSaidaBloqueada": true,
+  "redeBancoMensagens": false,
+  "limites": [
+    "Busca por padrões conhecidos, sem garantia de detectar todo dado sensível.",
+    "Domínio definitivo e regressão dos comprovantes continuam pendentes."
+  ]
+}

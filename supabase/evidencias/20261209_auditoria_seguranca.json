@@ -1,0 +1,156 @@
+{
+  "data": "2026-12-09",
+  "projeto": "Lua Kids",
+  "conclusao": "Boa base de controles, com três lacunas a reforçar. Sem evidência de acesso anônimo a dados privados nos cenários executados. Não é garantia de ausência de falhas.",
+  "alteracoesNaAplicacaoOuBanco": false,
+  "achados": [
+    {
+      "id": "SEG-01",
+      "prioridade": "alta, condicionada ao roubo prévio de um token válido",
+      "titulo": "Revogação de sessão não cobre todos os acessos sensíveis",
+      "explicacaoSimples": "Se alguém já copiou o passe de entrada de uma conta, clicar em sair não impede imediatamente todos os usos desse passe.",
+      "confirmado": "O código e os metadados atuais do banco online não exigem sessão durável existente na confirmação/reserva de pedidos, na criação de pedidos nem nas políticas examinadas de perfil e leitura de pedidos. O acesso administrativo é conferido no banco, mas consultar_acesso_administrativo não confere sessão durável.",
+      "impacto": "Um token de administrador roubado, enquanto ainda válido e com administrador ativo, pode manter leitura dos pedidos e capacidade de confirmação/reserva após sair. Tokens de clientes mantêm somente o alcance de suas próprias permissões.",
+      "limite": "Conclusão da revisão de código, metadados online e comportamento documentado dos JWTs. Não foi usada sessão real roubada nem executada ação administrativa online. Não é falha que permita a um visitante inventar um token válido.",
+      "correcaoSugerida": "Exigir verificação de sessão durável nas ações administrativas e nas políticas/rotas sensíveis, com migração nova e regressão de sessão encerrada/revogada. Já existe consultar_sessao_comprovante como base; revisar também seus critérios de validade.",
+      "referencias": [
+        {
+          "arquivo": "supabase/migrations/20261120000100_administracao_e_reserva_pedidos.sql",
+          "linha": 11
+        },
+        {
+          "arquivo": "supabase/migrations/20261120000100_administracao_e_reserva_pedidos.sql",
+          "linha": 44
+        },
+        {
+          "arquivo": "supabase/migrations/20261119000000_criar_perfis_clientes.sql",
+          "linha": 31
+        },
+        {
+          "arquivo": "js/servicos/autenticacao.js",
+          "linha": 299
+        },
+        {
+          "evidencia": ".cache/auditoria-seguranca-20261209/contratos-online.json"
+        },
+        {
+          "documentacao": "https://supabase.com/docs/guides/auth/signout"
+        },
+        {
+          "documentacao": "https://supabase.com/docs/guides/auth/sessions"
+        }
+      ]
+    },
+    {
+      "id": "SEG-02",
+      "prioridade": "média",
+      "titulo": "Criação de pedidos sem limite de frequência por conta no código revisado",
+      "explicacaoSimples": "Uma pessoa com uma conta válida pode tentar criar vários pedidos diferentes automaticamente e causar bagunça e consumo de recursos.",
+      "confirmado": "registrar_pedido valida identidade, composição, preço, tamanho e repetição do mesmo identificador. Não contém quota por conta/tempo ou teto de pedidos pendentes. A chave de repetição é fornecida pelo cliente; identificadores diferentes representam novas solicitações.",
+      "impacto": "Risco de poluição de pedidos, trabalho operacional e consumo de banco. A criação por si só não reserva estoque; a reserva depende da confirmação administrativa.",
+      "limite": "Lacuna verificada no código; não foi realizado disparo em massa nem teste de carga online. Limites adicionais de infraestrutura não foram auditados.",
+      "correcaoSugerida": "Aplicar limites no servidor/banco por conta e intervalo, incluindo quantidade de pedidos pendentes. Preservar a recuperação idempotente de uma solicitação já aceita e serializar a contagem para evitar burla por concorrência.",
+      "referencias": [
+        {
+          "arquivo": "supabase/migrations/20261120000000_criar_pedidos_clientes.sql",
+          "linha": 85
+        },
+        {
+          "arquivo": "supabase/migrations/20261120000000_criar_pedidos_clientes.sql",
+          "linha": 129
+        },
+        {
+          "arquivo": "supabase/migrations/20261120000000_criar_pedidos_clientes.sql",
+          "linha": 192
+        }
+      ]
+    },
+    {
+      "id": "SEG-03",
+      "prioridade": "média",
+      "titulo": "Publicação atual sem bloqueio de enquadramento por outros sites",
+      "explicacaoSimples": "Outro site consegue colocar a loja dentro da própria página. Isso pode ajudar a esconder controles e enganar cliques de quem visita.",
+      "confirmado": "GET HTTPS dos três arquivos conferidos retornou ausência de CSP em cabeçalho e de X-Frame-Options. O HTML contém CSP por meta, que não fornece frame-ancestors. Chromium isolado identificou a loja publicada como iframe de outra origem, com scripts do iframe desativados durante a conferência.",
+      "impacto": "Possibilidade de enquadramento; exploração de ações autenticadas depende de interação da vítima e do comportamento de sessão/armazenamento do navegador.",
+      "limite": "Não foi feita ação autenticada, coleta de dados ou golpe real. A primeira sonda não detectou o frame separado em outro processo; a sonda ajustada identificou esse alvo.",
+      "correcaoSugerida": "Publicar em hospedagem que aplique frame-ancestors 'none' e X-Frame-Options DENY. O pacote Vercel já gera esses cabeçalhos, mas eles não estão presentes na publicação atual do GitHub Pages.",
+      "referencias": [
+        {
+          "arquivo": "ferramentas/apoio/cabecalhos-seguranca.cjs",
+          "linha": 10
+        },
+        {
+          "evidencia": ".cache/auditoria-seguranca-20261209/publicado.json"
+        },
+        {
+          "evidencia": ".cache/auditoria-seguranca-20261209/enquadramento.json"
+        },
+        {
+          "documentacao": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors"
+        }
+      ]
+    }
+  ],
+  "pendenciaSeparada": {
+    "titulo": "Processamento de comprovantes ainda sem regressão completa aprovada",
+    "fonte": "supabase/evidencias/20261207_comprovantes_recursos.json",
+    "observacao": "Evidência anterior de 07/12: upload válido interrompido com HTTP 546/WORKER_LIMIT e indício de limite de CPU. Não foi reproduzido hoje porque o Docker estava indisponível. Não demonstra vazamento ou capacidade de ataque anônimo; é pendência de disponibilidade e validação funcional.",
+    "documentacao": "https://supabase.com/kb/troubleshooting/edge-function-546-error-response"
+  },
+  "verificacoesExecutadas": [
+    {
+      "nome": "Módulos",
+      "resultado": "aprovado",
+      "escopo": "Sintaxe de 51 módulos e contratos locais simulados."
+    },
+    {
+      "nome": "CAPTCHA",
+      "resultado": "aprovado",
+      "escopo": "Contrato simulado de tokens; não é teste de desafio real nem de abuso."
+    },
+    {
+      "nome": "Acesso online",
+      "resultado": "aprovado",
+      "escopo": "SDK simulado; origem, configuração, separação de sessão e contrato."
+    },
+    {
+      "nome": "Pacote de publicação",
+      "resultado": "aprovado",
+      "escopo": "Hashes, exclusão de arquivos privados e detecção de credenciais fictícias."
+    },
+    {
+      "nome": "Segurança de interface",
+      "resultado": "aprovado",
+      "escopo": "Chromium isolado e dados fictícios; entradas hostis e bloqueios CSP. A tentativa em sandbox não conectou ao DevTools; repetição autorizada fora do sandbox passou."
+    },
+    {
+      "nome": "Permissões online",
+      "resultado": "aprovado",
+      "escopo": "13 auditorias, 187 indicadores, oito recusas anônimas e JWT com assinatura forjada recusado. Somente metadados e leituras sem linhas de clientes/pedidos."
+    },
+    {
+      "nome": "Dependências npm",
+      "resultado": "zero alertas conhecidos",
+      "escopo": "npm audit completo, incluindo desenvolvimento, consultado em 09/12/2026; 25 dependências informadas. Não é auditoria do código interno ou do WASM."
+    },
+    {
+      "nome": "Busca de segredos",
+      "resultado": "nenhum segredo real identificado nos padrões pesquisados",
+      "escopo": "285 arquivos de texto atuais versionados e 570 objetos de texto do histórico Git. Único candidato foi cabeçalho PEM fictício no teste de publicação. Não cobre padrões desconhecidos, todos os dados pessoais, arquivos ignorados ou segredos externos."
+    },
+    {
+      "nome": "Comparação da publicação",
+      "resultado": "três arquivos idênticos aos locais",
+      "escopo": "index.html, js/configuracao-autenticacao.js e js/servicos/autenticacao.js."
+    }
+  ],
+  "limites": [
+    "Não houve migração, publicação, alteração de permissões ou gravação de dados online.",
+    "Não foram feitas tentativas autenticadas reais entre cliente A/B/administrador nesta revisão.",
+    "Não houve envio de SMS, WhatsApp, criação de contas ou teste de carga.",
+    "Contas dos provedores, recuperação de backups, alertas de gastos e infraestrutura externa não foram auditados.",
+    "Os resultados de testes anteriores foram preservados; evidências novas dos executores ficam na pasta de auditoria ignorada pelo Git.",
+    "Uma aprovação dos indicadores existentes não cobre as lacunas que esses indicadores não verificam."
+  ],
+  "evidenciasNovas": ".cache/auditoria-seguranca-20261209/"
+}

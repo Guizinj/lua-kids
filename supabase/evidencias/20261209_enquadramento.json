@@ -1,0 +1,16 @@
+{
+  "data": "2026-12-09T17:15:58.522Z",
+  "resultado": "aprovado",
+  "cenarios": [
+    "Loja abre normalmente na própria janela, com conteúdo visível.",
+    "Iframe normal: documento real permanece oculto e sem controles disponíveis, mesmo sem cabeçalho na hospedagem.",
+    "Iframe sem-scripts: documento real permanece oculto e sem controles disponíveis, mesmo sem cabeçalho na hospedagem.",
+    "Iframe guarda-bloqueada: documento real permanece oculto e sem controles disponíveis, mesmo sem cabeçalho na hospedagem.",
+    "Pacote Vercel mantém os dois bloqueios HTTP de enquadramento."
+  ],
+  "escritasOnline": 0,
+  "loginRealizado": false,
+  "limites": [
+    "Proteção no cliente complementa os cabeçalhos; a resposta HTTPS da Vercel deve ser conferida após a publicação."
+  ]
+}

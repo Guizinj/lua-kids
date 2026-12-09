@@ -2,6 +2,10 @@
 
 Loja de moda infantil no atacado em HTML, CSS e JavaScript, com Supabase para autenticação, pedidos, estoque, entrega e comprovantes.
 
+Reforço de 09/12/2026: sessão ativa em todos os acessos privados da loja; limites de novos pedidos por conta; proteção adicional contra enquadramento e pacote com cabeçalhos para Vercel. Resultado e limites em [SEGURANCA.md](SEGURANCA.md). A preparação da mudança para Vercel foi escolhida pelo usuário; publicação e autorização do novo endereço ainda são etapas separadas.
+
+Para verificar esse reforço com Docker local ativo, execute sequencialmente `npm.cmd run testar:reforco-seguranca`, `npm.cmd run testar:limite-pedidos-interface` e `npm.cmd run testar:enquadramento`. `npm.cmd run seguranca:online -- simular` confere a única nova migração sem alterar o banco hospedado; `aplicar` registra backup das definições e confere preservação dos dados. Não usar as ferramentas antigas de promoção de pagamentos para aplicar esta etapa: elas conferem o histórico anterior de 18 migrações.
+
 ## Trabalhar no ambiente local
 
 Requisitos: Node.js 24 ou superior, Docker Desktop, Chrome ou Edge para os testes de interface.
@@ -106,7 +110,7 @@ O comando atualiza **publicacao/** e **deploy/Lua-Kids-vercel.zip**. `vercel:pre
 
 Em publicacao/, somente **site/** é a saída pública. **CONFIGURACAO.md** explica domínio/DNS/HTTPS, as duas guardas de origem, Turnstile, Supabase Auth, CORS de comprovantes e os testes antes da liberação. Os identificadores e chaves publicáveis necessários ao navegador acompanham o frontend; segredos, backups, ferramentas, migrações e evidências não entram. A busca por padrões de segredos é uma proteção adicional e não detecta todo tipo de informação sensível.
 
-O domínio ainda não foi definido, e a regressão de processamento de comprovantes encontrou limite de CPU. Gerar esta pasta não homologa esse fluxo nem autoriza login em qualquer domínio. Use somente o pacote em repositório separado ou na CLI da Vercel; nunca publique a pasta inteira de desenvolvimento. O pacote fica ignorado neste repositório para evitar duplicatas acidentais.
+O endereço de teste escolhido é `https://lua-kids.vercel.app/`. As duas guardas de login já estão preparadas para essa origem exata, e o usuário confirmou as configurações nos painéis. CORS dos comprovantes aceitou a Vercel e recusou acesso sem login; o endereço antigo do GitHub não foi aceito nessa conferência. Falta o usuário publicar o pacote atualizado e conferir o login. O usuário informou que consegue atualizar manualmente pela pasta mantendo esse endereço; seguir o fluxo que ele já utiliza, sem exigir terminal/CLI. A regressão de processamento de comprovantes encontrou limite de CPU. Gerar esta pasta não homologa esse fluxo nem autoriza login em qualquer domínio. Nunca publique a pasta inteira de desenvolvimento. O pacote fica ignorado neste repositório para evitar duplicatas acidentais.
 
 ## Referências
 
