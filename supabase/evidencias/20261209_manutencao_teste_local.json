@@ -1,0 +1,30 @@
+{
+  "data": "2026-12-09T20:09:42.590Z",
+  "resultado": "aprovado",
+  "ambiente": "Docker local Lua Kids",
+  "transacoesRevertidas": true,
+  "dadosESequenciaAnterioresPreservados": true,
+  "acessoOnline": false,
+  "cenarios": [
+    "Consulta somente leitura",
+    "Bloqueio enquanto existem imagens de comprovantes",
+    "Concessao/revogacao de ADM apenas para a conta escolhida",
+    "Pedidos aguardando, confirmado, entregue e cancelado",
+    "Devolucao do estoque sem repetir a devolucao de cancelamentos nem de segunda execucao",
+    "Exclusao em cascata dos dez registros/tabelas de pedidos e historicos relacionados",
+    "Avisos preservados/avancados e proximo pedido LK-1",
+    "Exclusao de contas, perfis, enderecos, favoritos, permissoes, sessoes e avisos",
+    "Bloqueio da exclusao de contas enquanto existem pedidos ou arquivos de sua propriedade"
+  ],
+  "sha256": {
+    "supabase/manutencao/00_conferir_dados_de_teste.sql": "0bcfa24b91d249d279c2cd260bb9ccf6b5a9c54b89310ef98a481f3e9a43b3b1",
+    "supabase/manutencao/01_apagar_pedidos_de_teste.sql": "bd5967dfda546b742d92113f39ddff7a942967b8d3ca9747605ac3135682d565",
+    "supabase/manutencao/02_apagar_contas_de_teste.sql": "be33bc00c8cf7fdf1a9532bbfc633b457a89a87b0a9643c46f93c9606ad5c200",
+    "supabase/manutencao/03_definir_administrador.sql": "535aeb09f0c790b1f3cb09d1a7f58b497629461cb1a5e967dc22b582542cef47"
+  },
+  "limites": [
+    "Nao executa limpeza online, nao testa o painel do provedor e nao envia SMS.",
+    "Fixtures de Storage sao somente metadados ficticios dentro da transacao revertida; nenhum arquivo real e apagado.",
+    "Envios concorrentes e formatos de imagem nao sao testados nesta verificacao de manutencao."
+  ]
+}

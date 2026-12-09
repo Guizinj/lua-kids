@@ -2,6 +2,8 @@
 
 Loja de moda infantil no atacado em HTML, CSS e JavaScript, com Supabase para autenticação, pedidos, estoque, entrega e comprovantes.
 
+Para apagar os dados de teste e escolher os administradores, siga o [guia de manutenção manual](supabase/manutencao/LEIA-ME.md). Os SQLs preservam produtos, fotos e configurações; os arquivos de exclusão são destinados exclusivamente à base em que todos os pedidos e contas atuais foram confirmados como testes.
+
 Reforço de 09/12/2026: sessão ativa em todos os acessos privados da loja; limites de novos pedidos por conta; proteção adicional contra enquadramento e pacote com cabeçalhos para Vercel. Resultado e limites em [SEGURANCA.md](SEGURANCA.md). A preparação da mudança para Vercel foi escolhida pelo usuário; publicação e autorização do novo endereço ainda são etapas separadas.
 
 Para verificar esse reforço com Docker local ativo, execute sequencialmente `npm.cmd run testar:reforco-seguranca`, `npm.cmd run testar:limite-pedidos-interface` e `npm.cmd run testar:enquadramento`. `npm.cmd run seguranca:online -- simular` confere a única nova migração sem alterar o banco hospedado; `aplicar` registra backup das definições e confere preservação dos dados. Não usar as ferramentas antigas de promoção de pagamentos para aplicar esta etapa: elas conferem o histórico anterior de 18 migrações.
