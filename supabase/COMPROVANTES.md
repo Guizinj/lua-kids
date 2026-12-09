@@ -1,5 +1,9 @@
 # Comprovantes de despacho no Docker
 
+**Reverificação em 09/12/2026:** usuário confirmou envio/abertura na Vercel (“Já testei e funcionou”). API e interface locais passaram em execuções separadas: 149 chamadas diretas, nove auditorias, imagens JPG/PNG/WebP, recusa de falsificações/tamanho/resolução, permissões A/B/admin, concorrência, cotas e cenários de navegador. Dados anteriores, estoque e sequência preservados; arquivos fictícios removidos e sessões encerradas. [Consolidação](evidencias/20261209_comprovantes_reverificacao_local.json), [relato online](evidencias/20261209_comprovantes_confirmacao_usuario.json). Duas execuções conjuntas locais tiveram nova interrupção por recursos; a causa exata do pico de CPU não foi isolada. Não declarar correção definitiva para essa condição. Função e WASM não receberam alteração funcional nem aumento de limites.
+
+**Testes separados:** `node testes/verificar-comprovantes-local.cjs --somente-api` e `--somente-interface` produzem evidências próprias, sem confundir uma camada com a bateria conjunta. A interface espera a confirmação do anexo antes do próximo clique e registra o motivo de transporte quando ocorre erro. O fluxo padrão conjunto permanece disponível. Nunca executar camadas em paralelo no mesmo banco: usam contas de teste e conferem snapshots/numeração.
+
 **Conferência do usuário em 04/12/2026:** “funcionou ok” após o roteiro de teste dos comprovantes no site online. A interface está aceita por relato geral do usuário, sem detalhamento de cada etapa/formato/aparelho; isso encerra a pendência de conferência manual abaixo. Coleta periódica e resposta HTTP acima de 1 MB permanecem pendentes, sem ampliação da evidência automática nesta confirmação.
 
 ## Uso online habilitado em 04/12/2026

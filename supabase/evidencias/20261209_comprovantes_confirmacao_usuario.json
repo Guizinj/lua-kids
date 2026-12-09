@@ -1,0 +1,12 @@
+{
+  "data": "2026-12-09",
+  "origem": "https://lua-kids.vercel.app",
+  "resultado": "confirmado_pelo_usuario",
+  "relatoLiteral": "Já testei e funcionou",
+  "contexto": "Resposta ao pedido de testar envio e abertura de uma imagem de comprovante na Vercel em um pedido de teste sem comprovante importante anexado.",
+  "limites": [
+    "Confirmação funcional relatada pelo usuário, sem acesso do agente à conta ou às credenciais.",
+    "O relato não identifica formato, resolução, tamanho ou aparelho; não valida todos os limites nem uma sequência sob carga.",
+    "O comportamento sob limite de CPU do runtime local tem evidência separada."
+  ]
+}

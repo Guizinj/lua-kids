@@ -3,12 +3,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const{spawn}=require('node:child_process');const{abrirNavegador,pausa}=require('./navegador.cjs');
 const raiz=path.resolve(__dirname,'../..'),origem='http://127.0.0.1:5202';
 module.exports=async({sessoes,pedido,modelo,foto,aprovado})=>{
-  let servidor,navegador,cliente;const verificacoes=[],capturas=[];
+  let servidor,navegador,cliente;const verificacoes=[],capturas=[],falhasDeRede=[],requisicoes=new Map;
   const registrar=t=>{verificacoes.push(t);aprovado('Interface: '+t);};
   try{
     servidor=spawn(process.execPath,['servidor.mjs','--login-local'],{cwd:raiz,env:{...process.env,PORT:'5202'},windowsHide:true,stdio:'ignore'});
     let iniciado=false;for(let i=0;i<120;i++){try{iniciado=(await fetch(origem)).ok;}catch{}if(iniciado)break;await pausa(100);}assert.ok(iniciado);
     navegador=await abrirNavegador(9274);cliente=await abrirNavegador(9275);const p=navegador.pagina,q=cliente.pagina;
+    p.aoEvento('Network.requestWillBeSent',e=>{if(e.request.url.includes('/functions/v1/comprovantes'))requisicoes.set(e.requestId,{url:e.request.url,metodo:e.request.method});});
+    p.aoEvento('Network.loadingFailed',e=>{const r=requisicoes.get(e.requestId);if(r)falhasDeRede.push({...r,erro:e.errorText,bloqueio:e.blockedReason,cors:e.corsErrorStatus});});
     for (const pagina of [p,q]) await pagina.enviar('Page.addScriptToEvaluateOnNewDocument',{source:
       'window.violacoesCsp=[];document.addEventListener("securitypolicyviolation",e=>window.violacoesCsp.push(e.effectiveDirective));'});
     await p.enviar('Page.addScriptToEvaluateOnNewDocument',{source:`(()=>{const original=fetch.bind(window);window.fetch=async(url,opcoes)=>{
@@ -78,7 +80,9 @@ module.exports=async({sessoes,pedido,modelo,foto,aprovado})=>{
     assert.ok(await q.avaliar('!document.querySelector(".attachment-preview") && !document.querySelector("[data-action=comprovante-ver]")'));
     registrar('Rede antes da gravação preserva ausência; resposta perdida recupera substituição oficial. Voltar conserva anexo; remover limpa acesso e imagem do cliente ao retomar foco.');
     // Resposta de C atrasada não revela imagem nem sucesso depois de trocar para B.
-    await enviar();await terminou();await p.avaliar('window.falhaComprovante="atrasar"');await p.clicar('[data-action=comprovante-ver]');
+    await enviar();await terminou();
+    await p.esperar('!!document.querySelector("[data-action=comprovante-ver]")','anexo confirmado antes do teste de resposta atrasada',35000);
+    await p.avaliar('window.falhaComprovante="atrasar"');await p.clicar('[data-action=comprovante-ver]');
     await p.esperar('window.comprovantePendente','download atrasado',35000);assert.ok(await p.avaliar('document.querySelector("#dispatch-file").disabled'));
     await entrar(p,sessoes[1]);await p.avaliar('window.liberarComprovante();true');await pausa(220);
     assert.ok(await p.avaliar('!document.querySelector(".attachment-preview") && !document.querySelector("#dispatch-file") && LuaKids.administracao.obterLista().length===0'));
@@ -99,7 +103,7 @@ module.exports=async({sessoes,pedido,modelo,foto,aprovado})=>{
   }catch(erro){
     if(navegador)try{
       const estado=await navegador.pagina.avaliar('({aviso:document.querySelector("#toast")?.textContent,ocupado:LuaKids.comprovantesConta.obterSituacao().ocupado,seletor:LuaKids.comprovantesConta.preservarSeletor(),campo:!!document.querySelector("#dispatch-file"),visualizacao:!!document.querySelector("[data-action=comprovante-ver]")})');
-      fs.writeFileSync(path.join(raiz,'.cache/comprovantes-interface-falha.json'),JSON.stringify({estado,erros:navegador.erros,respostas:navegador.respostas.filter(r=>r.url.includes('/functions/v1/comprovantes'))},null,2));
+      fs.writeFileSync(path.join(raiz,'.cache/comprovantes-interface-falha.json'),JSON.stringify({estado,erros:navegador.erros,falhasDeRede,respostas:navegador.respostas.filter(r=>r.url.includes('/functions/v1/comprovantes'))},null,2));
     }catch{}
     throw erro;
   }finally{await navegador?.fechar();await cliente?.fechar();servidor?.kill();}

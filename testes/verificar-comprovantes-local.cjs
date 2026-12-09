@@ -5,6 +5,9 @@ const { randomUUID, createHash } = require('node:crypto');
 const { createClient } = require('@supabase/supabase-js');
 const { raiz, obterAmbienteLocal, executarSqlLocal, literalSql: sql } = require('../ferramentas/apoio/supabase-local.cjs');
 const aposLimpeza = process.argv.includes('--apos-limpeza');
+const somenteInterface = process.argv.includes('--somente-interface');
+const somenteApi = process.argv.includes('--somente-api');
+assert.ok(!(somenteInterface && somenteApi), 'Escolha apenas uma camada para isolar.');
 const rodada = randomUUID(), marcador = 'Teste comprovantes ' + rodada, modelo = 'teste-comprovante-' + rodada;
 const tabelas = ['public.produtos','public.fotos_produtos','public.pedidos_clientes','public.itens_pedidos_clientes',
   'public.perfis_clientes','public.enderecos_clientes','public.favoritos_clientes','public.comprovantes_pedidos',
@@ -69,6 +72,10 @@ async function confirmado(sessao) {
   alterar(sessoes.slice(0,2).map((s,i)=>`insert into public.perfis_clientes(id,nome) values(${sql(s.user.id)}::uuid,'Cliente comprovante ${i}') on conflict(id) do update set nome=excluded.nome;`).join('')+
     `insert into public.produtos(id,nome,categoria,tecido,cores,tamanhos,preco_peca_centavos,estoque_grades,publicado) values(${sql(modelo)},'Modelo teste comprovante','Vestidos','Teste',array['Off'],array['2','4','6','8','10'],2500,100,true);`);
   const p=await confirmado(a),pb=await confirmado(b),pendente=await registrar(a),ui=await confirmado(a);
+  if(somenteInterface){
+    interfaceResultado=await require('./apoio/comprovantes-interface.cjs')({sessoes,pedido:ui,modelo,foto:path.join(raiz,'catalogo/recebidos/vestido-3-babados-laco/fotos/off.jpg'),aprovado});
+    return;
+  }
   let estoqueAntes=consulta(`select estoque_grades from public.produtos where id=${sql(modelo)}`)[0];
   let pedidosAntes=consulta(`select * from public.pedidos_clientes where observacoes=${sql(marcador)} order by id`);
   for(const s of [undefined,a,b])assert.ok([401,403].includes((await arquivo(s,p)).status));
@@ -185,7 +192,7 @@ async function confirmado(sessao) {
   estoqueAntes=consulta(`select estoque_grades from public.produtos where id=${sql(modelo)}`)[0];
   pedidosAntes=consulta(`select * from public.pedidos_clientes where observacoes=${sql(marcador)} order by id`);
   envelhecer();
-  interfaceResultado=await require('./apoio/comprovantes-interface.cjs')({sessoes,pedido:ui,modelo,foto:path.join(raiz,'catalogo/recebidos/vestido-3-babados-laco/fotos/off.jpg'),aprovado});
+  if(!somenteApi)interfaceResultado=await require('./apoio/comprovantes-interface.cjs')({sessoes,pedido:ui,modelo,foto:path.join(raiz,'catalogo/recebidos/vestido-3-babados-laco/fotos/off.jpg'),aprovado});
   assert.deepEqual(consulta(`select estoque_grades from public.produtos where id=${sql(modelo)}`)[0],estoqueAntes);
   assert.deepEqual(consulta(`select * from public.pedidos_clientes where observacoes=${sql(marcador)} order by id`),pedidosAntes);
   // Encerrar a sessão B; JWT ainda assinado não deve abrir arquivos pela função.
@@ -224,10 +231,12 @@ async function confirmado(sessao) {
       'js/servicos/comprovantes-conta.js','js/servicos/autenticacao.js','js/servicos/pedidos-dados.js','js/servicos/administracao.js','js/servicos/pedidos-conta.js','js/paginas/pedidos.js','js/eventos.js','js/aplicacao.js','index.html',
       'testes/verificar-comprovantes-local.cjs','testes/apoio/comprovantes-interface.cjs','supabase/verificacoes/comprovantes_pedidos.sql'];
     if(aposLimpeza)arquivos.push('supabase/migrations/20261121000300_agendar_limpeza_comprovantes.sql','supabase/migrations/20261121000400_restringir_extensoes_da_coleta.sql','supabase/migrations/20261121000500_permitir_disparo_privado_da_coleta.sql','supabase/migrations/20261121000600_permitir_trabalhador_http_da_coleta.sql','supabase/functions/limpeza-comprovantes/index.js');
-    fs.writeFileSync(path.join(raiz,'supabase/evidencias/20261121_comprovantes_'+(aposLimpeza?'apos_limpeza':'locais')+'.json'),JSON.stringify({data:new Date().toISOString(),ambiente:'Docker local',resultado:'aprovado',codigoSaida:0,
-      comando:'node testes/verificar-comprovantes-local.cjs'+(aposLimpeza?' --apos-limpeza':''),migracoes:['20261121000000','20261121000100',...(aposLimpeza?['20261121000300','20261121000400','20261121000500','20261121000600']:[])],sha256:Object.fromEntries(arquivos.map(f=>[f,hash(fs.readFileSync(path.join(raiz,f)))])),
+    fs.writeFileSync(path.join(raiz,'supabase/evidencias/'+(somenteInterface?'20261209_comprovantes_interface_local':somenteApi?'20261209_comprovantes_api_local':'20261121_comprovantes_'+(aposLimpeza?'apos_limpeza':'locais'))+'.json'),JSON.stringify({data:new Date().toISOString(),ambiente:'Docker local',resultado:'aprovado',codigoSaida:0,somenteInterface,somenteApi,
+      comando:'node testes/verificar-comprovantes-local.cjs'+(aposLimpeza?' --apos-limpeza':'')+(somenteInterface?' --somente-interface':'')+(somenteApi?' --somente-api':''),migracoes:['20261121000000','20261121000100',...(aposLimpeza?['20261121000300','20261121000400','20261121000500','20261121000600']:[])],sha256:Object.fromEntries(arquivos.map(f=>[f,hash(fs.readFileSync(path.join(raiz,f)))])),
       cenarios,chamadasDiretas:chamadas,auditorias,interface:interfaceResultado,dadosAnterioresPreservados:true,sessoesEncerradas:true,sequenciaPreservada,
       limites:['Sem aplicação/teste online, SMS, CAPTCHA ou pagamentos.',
+        ...(somenteInterface?['Somente a interface real e suas chamadas ao serviço local; cenários da bateria direta de API não executados neste modo.']:[]),
+        ...(somenteApi?['Somente a bateria direta de API; testes de navegador não executados neste modo e têm evidência separada.']:[]),
         ...(aposLimpeza?['Regressão dos comprovantes após limpeza. Realtime e agendamento/falhas da coleta têm relatórios próprios; Cron pausado nesta bateria para isolar as fixtures.']
           :['Sem Realtime entre aparelhos; recarga/foco consulta o banco.','Coleta de órfãos executada após operações; agendamento e recuperação de falhas prolongadas pendentes antes de produção.']),
         'Arquivo baixado pelo destinatário não pode ser recolhido; sessão/URL em memória são limpas na saída.','MFA/recuperação, HTTPS, restauração de backup e testes de carga/produção pendentes.']},null,2)+'\n');

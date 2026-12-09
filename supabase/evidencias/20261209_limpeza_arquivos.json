@@ -1,0 +1,730 @@
+{
+  "data": "2026-12-09T19:51:26.081Z",
+  "resultado": "aprovado",
+  "escopo": ".cache/",
+  "arquivosRemovidos": 87,
+  "bytesRemovidos": 1702037,
+  "categoriasRemovidas": [
+    "capturas de tela e logs de testes encerrados",
+    "scripts e diagnosticos temporarios",
+    "copias de preparacao de migracoes ja aplicadas",
+    "recuperacoes de testes encerrados com limpeza confirmada"
+  ],
+  "baseRecuperacoes": "supabase/evidencias/20261209_comprovantes_reverificacao_local.json",
+  "backupsPrivadosPreservados": [
+    {
+      "arquivo": ".cache/pagamentos-online/backup-db34a9dc-714c-4d42-baf4-6d15c10f589d.json",
+      "bytes": 9323,
+      "sha256": "63de23f73d21115a6dd9cae39c3aee7fe5d5b032e81178c717b1d0a8f2a5ead7"
+    },
+    {
+      "arquivo": ".cache/reinicio-pedidos-local-2026-12-05T15-06-30-940Z/backup-comercial.json",
+      "bytes": 25037,
+      "sha256": "cd1f4a7086450b4bbc19bf590868b43b45f8039042323b2e25b51d13118a9a9f"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/definicoes-anteriores-280057d7-d00f-4287-b039-c3e51a5ebbe1.json",
+      "bytes": 21168,
+      "sha256": "31923817b922b01388788d947be8f52085e70f7efb1a8f08e9e7fd5e134b9d55"
+    }
+  ],
+  "gruposPreservadosAntes": {
+    ".gitattributes": {
+      "arquivos": 1,
+      "bytes": 66,
+      "sha256": "2c3ddb3c85e71da6b33f258e9c7461a212d8daae0649e660f6446937bf458d23"
+    },
+    ".gitignore": {
+      "arquivos": 1,
+      "bytes": 327,
+      "sha256": "d03b3fc1f53d583167475d10c7e2e2c31e04b0aa785bcfce515c83b28c7f4477"
+    },
+    "catalogo": {
+      "arquivos": 12,
+      "bytes": 4030234,
+      "sha256": "e126576b80ffd2ba47879e4b4b7a4f85595d48129fe2fe072006ddfd0f2acc04"
+    },
+    "CONTEXTO-PROJETO.md": {
+      "arquivos": 1,
+      "bytes": 24195,
+      "sha256": "b2d4e6691c2df185a0bcb189f053857de9b605f0e91f3cb5f79c70cd25d9947a"
+    },
+    "deploy": {
+      "arquivos": 1,
+      "bytes": 11623841,
+      "sha256": "5f143a162c2e172522f6ba9b41f5f9c6967fbcadba242c32c6f06b6838e54145"
+    },
+    "estilos": {
+      "arquivos": 12,
+      "bytes": 74481,
+      "sha256": "1eed6e88d7cdbfa06cde8dca52bca1a2d129d9368eb7e1012941c2329ac54e71"
+    },
+    "ferramentas": {
+      "arquivos": 24,
+      "bytes": 160654,
+      "sha256": "92f0b3402ca3bba02e92e8efa8124bf201f9eae47fe1cdf3dd6358c67a64c507"
+    },
+    "IMAGENS-ILUSTRATIVAS.md": {
+      "arquivos": 1,
+      "bytes": 4541,
+      "sha256": "ffe1ad38319e7f428072f86377ca848a9cb0f6c6adf31c0064fec566b925398a"
+    },
+    "index.html": {
+      "arquivos": 1,
+      "bytes": 12446,
+      "sha256": "f90e56992d9b36ff72c037ec1f07eb3c885e4658bd95a2c3937e8e14056221cf"
+    },
+    "INTEGRACAO-SUPABASE.md": {
+      "arquivos": 1,
+      "bytes": 72455,
+      "sha256": "c2ca206d4987145dfda4363804be505008d3e7ea70ff2b8c149187c5f41ba17f"
+    },
+    "js": {
+      "arquivos": 52,
+      "bytes": 328896,
+      "sha256": "3f7aa4a48019a912294e289f20754f223be5a96d9783f9479bdf02ac1cbde2e0"
+    },
+    "LEIA-ME.md": {
+      "arquivos": 1,
+      "bytes": 9829,
+      "sha256": "2dddd0d0545257644b08f857a2525c6ee6f4c7747485a6a698dc9c338a339424"
+    },
+    "LOGIN-LOCAL.md": {
+      "arquivos": 1,
+      "bytes": 36859,
+      "sha256": "df8f515a8e1a6a0f630dbc4cb65530a083e18e5ab568cb08af5dc086610d21e9"
+    },
+    "node_modules": {
+      "arquivos": 1336,
+      "bytes": 188520167,
+      "sha256": "519fe76ef399cb8b6e2dfd9af77382c792f7b5ea570730a5db4a537caec8fa92"
+    },
+    "ORGANIZACAO-DO-CODIGO.md": {
+      "arquivos": 1,
+      "bytes": 40234,
+      "sha256": "556309ec34cfeb65c88d86fcf2d996d30fa33294a22cb678bd3ccb7efca64abb"
+    },
+    "package-lock.json": {
+      "arquivos": 1,
+      "bytes": 11968,
+      "sha256": "a0a898bb6f172c37a373cd75dbb1d2b8d313e95a4c0412b09f50d69a1fb15b47"
+    },
+    "package.json": {
+      "arquivos": 1,
+      "bytes": 4911,
+      "sha256": "a364b2da51b3570c19c734513bc4dc55c34d8d8786adbeafa4ff2b1f0ef3266e"
+    },
+    "publicacao": {
+      "arquivos": 79,
+      "bytes": 12427186,
+      "sha256": "2eb7960ceb52cf85026dd4412f314e4d7532a233e92842f0b1f1aaaba9354366"
+    },
+    "recursos": {
+      "arquivos": 12,
+      "bytes": 11989893,
+      "sha256": "497ac68f146e4e56d5bebeb07bba988c2d34ef10a363fa0c30f6955255e061a9"
+    },
+    "RESTAURACAO.md": {
+      "arquivos": 1,
+      "bytes": 1219,
+      "sha256": "39da8e1360f4022402e091b9767d3270a1128544b3db9bb1c37214e8672c95a6"
+    },
+    "SEGURANCA.md": {
+      "arquivos": 1,
+      "bytes": 70485,
+      "sha256": "51881cbfcf7bc2d74bc5f0f2ea1d705e84006b9e8500a12ea124ee9caa400b1b"
+    },
+    "servidor.mjs": {
+      "arquivos": 1,
+      "bytes": 5943,
+      "sha256": "9dff35c9bad30e7859078501acb8e5f3e017319f84b32cd95f5513fd5c2bdf76"
+    },
+    "supabase": {
+      "arquivos": 156,
+      "bytes": 16777488,
+      "sha256": "ccde6005d77de8497829e07a0ea40f825df27ed3c11747db5dbd7d12cfb24060"
+    },
+    "testes": {
+      "arquivos": 54,
+      "bytes": 659353,
+      "sha256": "af242facc124904de1d0748e9f02e85c25c876df7eaf51d4b53dcc85cfd88b52"
+    }
+  },
+  "removidos": [
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/20261205_contrato_transicao_online.json",
+      "bytes": 857,
+      "sha256": "c8f3925048ea4821c7a95f0f7e01483461503232b19e835d9353836adef829da"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/20261207_pacote_publicacao.json",
+      "bytes": 543,
+      "sha256": "53396e99980a0b1a19639c19dd7f826f42142124e8a33142a7569a959a7454e6"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/20261207_permissoes_online.json",
+      "bytes": 9036,
+      "sha256": "9ac50d9a4df414e84640f46778b6af954945580c13f9d911a6d4adfddf71f992"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/20261207_seguranca_interface.json",
+      "bytes": 2021,
+      "sha256": "c3fa657416f924f71932eff17d2aceb607cd1569a76738735e0d8164f5c4b049"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/20261209_comprovantes_api_local.json",
+      "bytes": 34184,
+      "sha256": "d41c0d55004882b64f0e45ab6285145701b423e96d47899e58f88316b4b211de"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/20261209_comprovantes_interface_local.json",
+      "bytes": 12250,
+      "sha256": "631c18fbcfbc69bad12d8772c1bac8df55d3f25b6a89265bd499ebaa04a0791d"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/contratos-online.json",
+      "bytes": 380,
+      "sha256": "092a0a184b0871fcf711b592db00e5b5e48d71bd581befa952987c694f1e7670"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/dependencias.json",
+      "bytes": 768,
+      "sha256": "4e7e05534856d8589514c4478d34767e510e6f3db8ba8beadac992449e59cb8c"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/enquadramento-diagnostico.json",
+      "bytes": 1325,
+      "sha256": "bd1296b3e4c65ab621ea9729533be95142c4daa8be146d42c52e47dd61e07d50"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/enquadramento.json",
+      "bytes": 269,
+      "sha256": "7df0e4de4aa934b7698127bd9f0ed0a9a788809a98fb3f74b9053d5b151ba9fa"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/inspecionar.cjs",
+      "bytes": 6450,
+      "sha256": "7947b009e13eaa678523199c9ea18e36d21971261aabc03572a2520bcfd91f53"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/preservar-evidencias.cjs",
+      "bytes": 425,
+      "sha256": "0a28fa4fbfa763e87d5c210992393aea5d123e1ffa4e9734f91ecb42ef7ec3d0"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/publicado.json",
+      "bytes": 1150,
+      "sha256": "80148a7e4f405d7b25396dd6d715d12ae0a372478c334aaf15ad2a17657bbff2"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/segredos.json",
+      "bytes": 577,
+      "sha256": "b185211e254b9afacb95cf8001591ff4e64016df6d4762689000c360914feb19"
+    },
+    {
+      "arquivo": ".cache/auditoria-seguranca-20261209/verificar-enquadramento.cjs",
+      "bytes": 2530,
+      "sha256": "cdf45594bb88e9d634d6ab1a311bb492736197cd1aea7d3ab37f32c1b2ae3700"
+    },
+    {
+      "arquivo": ".cache/comprovante-administrador-1440.png",
+      "bytes": 434107,
+      "sha256": "84b2ddecd8dfd643a78fc48be95f1a3c27a161fcf21434be860830b063f4afb6"
+    },
+    {
+      "arquivo": ".cache/comprovante-administrador-390.png",
+      "bytes": 251492,
+      "sha256": "b27fde19c517ca156229201b0d5bfdbe658374ca5f6669720d0d61cccce23644"
+    },
+    {
+      "arquivo": ".cache/comprovante-cliente-1440.png",
+      "bytes": 404801,
+      "sha256": "dcfa943f426bf4480bcac6f3a529ea9d75bbd0cc8d0a9e7fd2643b044c93539c"
+    },
+    {
+      "arquivo": ".cache/comprovante-cliente-390.png",
+      "bytes": 224877,
+      "sha256": "4a1726b354f02ec1eef701cb895396e8f4dabad5f8b76486d8b2ae492209d471"
+    },
+    {
+      "arquivo": ".cache/comprovantes-interface-falha.json",
+      "bytes": 2348,
+      "sha256": "671825ab742fbea46731f13f056475999e3bec73c5259de3fca942209bae9df2"
+    },
+    {
+      "arquivo": ".cache/conferir-cors-vercel-20261209.cjs",
+      "bytes": 2155,
+      "sha256": "39cff0455aecc19a15b68dc0fcd9f7f6652823901fcf2e5b3eb44398407491d8"
+    },
+    {
+      "arquivo": ".cache/conferir-fluxo-sql-reforco.cjs",
+      "bytes": 760,
+      "sha256": "a979e7c2bd51a0aae814e387b5f31d8d2dae2c55ebc12c9dbac1af5710a27672"
+    },
+    {
+      "arquivo": ".cache/conferir-tela-vercel-20261209.cjs",
+      "bytes": 4033,
+      "sha256": "311f3b5e5b1bf3d463ec12776d4bbc2a65782c8c6fc22d0addab0b7c43c4a12d"
+    },
+    {
+      "arquivo": ".cache/conferir-vercel-20261209.cjs",
+      "bytes": 2606,
+      "sha256": "af15e9fb23b1f95df31f4dffe242b9d287cdc18384b4d8aabf31e7138bc8569a"
+    },
+    {
+      "arquivo": ".cache/conferir-vercel-atualizada-20261209.cjs",
+      "bytes": 2641,
+      "sha256": "5fbc6482422bbcf1524bc30cd1e2a06f495d50bd1baef05ad92295fdfea87292"
+    },
+    {
+      "arquivo": ".cache/csp-servidor/erros.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arquivo": ".cache/csp-servidor/saida.log",
+      "bytes": 120,
+      "sha256": "40a36633859e0a4c0344038fa1f9da441c7006a9bc282675d5f895c16752d0a5"
+    },
+    {
+      "arquivo": ".cache/diagnosticar-imagens-api-20261209.cjs",
+      "bytes": 6263,
+      "sha256": "bb699d9f9e8024cd7d85e7b5caa26c512bc2aa3c9627d9c8bb6c6d5db8666683"
+    },
+    {
+      "arquivo": ".cache/diagnosticar-reforco.cjs",
+      "bytes": 1140,
+      "sha256": "353ecc497e3fe1d25cfeec5f449fde0e4f13741dc3a238010f2339b9adede642"
+    },
+    {
+      "arquivo": ".cache/diagnostico-imagens-api-20261209.json",
+      "bytes": 1898,
+      "sha256": "424604c75f307246e159977bd36c3898da7af9816e17815825f7079ac74009ca"
+    },
+    {
+      "arquivo": ".cache/etapas-imagens-20261209.json",
+      "bytes": 259,
+      "sha256": "e79a904d9d1fe8c71815d7d686d54404e2f83842a3e2d3fde62a6af7bc70cf1a"
+    },
+    {
+      "arquivo": ".cache/gerar-reforco-seguranca.cjs",
+      "bytes": 7743,
+      "sha256": "61fa2945ea8ff17607d558ba929700474a9e6ae5e197c257fe5f8a65ebad8d55"
+    },
+    {
+      "arquivo": ".cache/limpar-fixtures-reforco.cjs",
+      "bytes": 1498,
+      "sha256": "fdb72cbcc8713f364a0bf94342b804732d979c113514d38748272cc30bf7b7df"
+    },
+    {
+      "arquivo": ".cache/medir-codificacao-comprovante-20261209.cjs",
+      "bytes": 1393,
+      "sha256": "2e386dc652d09dd5a1b89a1f09acc32920225f3a473beca8dd5e2f9aac858816"
+    },
+    {
+      "arquivo": ".cache/npm-auditoria/_logs/2026-12-09T16_48_00_579Z-debug-0.log",
+      "bytes": 3764,
+      "sha256": "a9bef90d3f0f6c03cd436ad6e58a307b5784bb68b4ecd1597b98b7c60a6682c8"
+    },
+    {
+      "arquivo": ".cache/npm-auditoria/_logs/2026-12-09T16_49_07_836Z-debug-0.log",
+      "bytes": 2609,
+      "sha256": "c14ab765978bf786749a4e43ed0e905b24da27a51d2fcbf1743985128d7622c2"
+    },
+    {
+      "arquivo": ".cache/npm-auditoria/_update-notifier-last-checked",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arquivo": ".cache/recuperacao-comprovantes-6a766cf3-8e02-4c6b-86c6-a7d1b43b34e9.json",
+      "bytes": 6802,
+      "sha256": "45e77f51841a940cc4663f59b3c4ea7920e7c5a5cca69e869c3d6e6649798946"
+    },
+    {
+      "arquivo": ".cache/recuperacao-comprovantes-73ec3525-682e-4d55-a80d-123f2d7ac829.json",
+      "bytes": 6802,
+      "sha256": "62111c0c552541b9cc960cbc6cd0a24ba14f22466369fc2bab3bbc11d77a835e"
+    },
+    {
+      "arquivo": ".cache/recursos-comprovantes-20261209.json",
+      "bytes": 695,
+      "sha256": "c537b70a7f327a841bb308e560203bea0f0b760e0a7173bbac0cc42092390b62"
+    },
+    {
+      "arquivo": ".cache/registrar-pacote-vercel-atualizado-20261209.cjs",
+      "bytes": 1451,
+      "sha256": "f8dc9992d80bcf96fe829a2eb8e7794ad5170b8f31e0130f5be715faaeb18099"
+    },
+    {
+      "arquivo": ".cache/registrar-reforco-final.cjs",
+      "bytes": 3226,
+      "sha256": "7df12fd2342cbdbc6a7f15cd2f6d997547c8dad56a310944a58a7a23c407d420"
+    },
+    {
+      "arquivo": ".cache/registrar-reverificacao-comprovantes-20261209.cjs",
+      "bytes": 4067,
+      "sha256": "52d476c8cafffdd4ea40c0b9af0fe2d10ad46adf1edd6a94e06b71b54b6d44c0"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/.temp/cli-latest",
+      "bytes": 6,
+      "sha256": "84bcbcc8d3413cbe34884f5d96ada4de349dcb51a2feeed78eb04cb47d5f662c"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/.temp/linked-project.json",
+      "bytes": 131,
+      "sha256": "65095550f14197006a92262f35ea6a0752736c58dad4f9867b202587f59f3acc"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/config.toml",
+      "bytes": 82,
+      "sha256": "debdf279e5a82305bbd2afc74dcebfc8da38ee3dbb048d45204239392146ab6e"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261119000000_criar_perfis_clientes.sql",
+      "bytes": 2102,
+      "sha256": "92c81541c323aeaab70613be48c5e511f2248ed26d8406227aacfcecb277f078"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261119000100_criar_enderecos_clientes.sql",
+      "bytes": 3721,
+      "sha256": "cb011f2886da3a520798d8fd29a6d232992212cf522394eedd106ba739e6622d"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261119000200_criar_catalogo_produtos.sql",
+      "bytes": 5444,
+      "sha256": "011501b186a344e8cfecba5ad5b7f9d2431d89f6cad13a479408c65c4072fda4"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261119000300_identificar_unidades_comerciais.sql",
+      "bytes": 1302,
+      "sha256": "e2624c65e061772c378ca562dacd3495d357a360f25db0c90d886cc3c2effa21"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261119000400_identificar_premium_e_cor_unica.sql",
+      "bytes": 635,
+      "sha256": "1ee4d68a49995d09233d9c4a3488bcffb9d37525a03a75e6c03f9d35b5b7d340"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261119000500_criar_favoritos_clientes.sql",
+      "bytes": 2189,
+      "sha256": "afbda572dade8be91b6a8133439248b23636f6ad5004ce014e2a825bfc8822ff"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261120000000_criar_pedidos_clientes.sql",
+      "bytes": 15240,
+      "sha256": "6f807e64695dd9c3838572b6e244b95e48399846bd8dacdf8f1882cbeee63282"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261120000100_administracao_e_reserva_pedidos.sql",
+      "bytes": 6436,
+      "sha256": "99758d876f5883aede4a4ef4a808c48f416abd45fec5e1359eccc164f7f96727"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261120000200_cancelar_pedidos_e_devolver_reservas.sql",
+      "bytes": 6951,
+      "sha256": "0ea8305a3b79a50b6432f93dc95435b279a10397e5eeeb037ffcec1da63911f5"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261120000300_avancar_andamento_pedidos.sql",
+      "bytes": 6512,
+      "sha256": "4d9df2e9e6882712422aa2ee3af2c2521999167b2a4d8617e4c2e1363b097612"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261121000000_criar_comprovantes_privados.sql",
+      "bytes": 11611,
+      "sha256": "6d4f996a97ae9069f3f2e1076e3bccfb7e7fb7279588847c628bd1cbd1b274a0"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261121000100_serializar_limpeza_comprovantes.sql",
+      "bytes": 1425,
+      "sha256": "430ce34fa630445e2740adb4d35ad45ce2f201daa7fb733ac6998d866621b138"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261121000200_criar_atualizacoes_contas.sql",
+      "bytes": 4840,
+      "sha256": "9df83d345039eaf7a51e334cbe28521096dabcd924b1aa96776d69f3a100045a"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261123000000_criar_entregas_pedidos.sql",
+      "bytes": 7666,
+      "sha256": "c6751b595d6b530126295270f95d83d87f17d0e39d5d19325912de0a21def64c"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261123000100_conferir_porta_rastreamento.sql",
+      "bytes": 668,
+      "sha256": "d8dea5d60ae15a3aa291fefee3f844a5404db72863935e484ff56e2fe5cc8970"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261123000200_sinalizar_conflito_entrega.sql",
+      "bytes": 4331,
+      "sha256": "7d2e5d2f98466a470f56c610069f7bee48e1356a75465e25a5f42c8ba6ba4102"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261205000000_registrar_pagamento_pedidos.sql",
+      "bytes": 9857,
+      "sha256": "cefce12bfa7c46a526b44f3dba4087de7ab52b491bc98cfbc1479cb5acb4fb0e"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261205000100_motivos_visiveis_pedidos.sql",
+      "bytes": 11599,
+      "sha256": "16c11900f00876f4b684739d57958b04a1553987d58770afeb27717474b924fb"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-eb358ad2-a6de-4353-be0d-1979456e3274/supabase/migrations/20261209000000_reforcar_sessoes_e_limitar_pedidos.sql",
+      "bytes": 22113,
+      "sha256": "89444887b7dfe34d3ace000349e25cd0f66abbfb9200a471c2a6ba2bb82334b9"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/.temp/cli-latest",
+      "bytes": 6,
+      "sha256": "84bcbcc8d3413cbe34884f5d96ada4de349dcb51a2feeed78eb04cb47d5f662c"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/.temp/linked-project.json",
+      "bytes": 131,
+      "sha256": "65095550f14197006a92262f35ea6a0752736c58dad4f9867b202587f59f3acc"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/config.toml",
+      "bytes": 82,
+      "sha256": "debdf279e5a82305bbd2afc74dcebfc8da38ee3dbb048d45204239392146ab6e"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261119000000_criar_perfis_clientes.sql",
+      "bytes": 2102,
+      "sha256": "92c81541c323aeaab70613be48c5e511f2248ed26d8406227aacfcecb277f078"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261119000100_criar_enderecos_clientes.sql",
+      "bytes": 3721,
+      "sha256": "cb011f2886da3a520798d8fd29a6d232992212cf522394eedd106ba739e6622d"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261119000200_criar_catalogo_produtos.sql",
+      "bytes": 5444,
+      "sha256": "011501b186a344e8cfecba5ad5b7f9d2431d89f6cad13a479408c65c4072fda4"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261119000300_identificar_unidades_comerciais.sql",
+      "bytes": 1302,
+      "sha256": "e2624c65e061772c378ca562dacd3495d357a360f25db0c90d886cc3c2effa21"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261119000400_identificar_premium_e_cor_unica.sql",
+      "bytes": 635,
+      "sha256": "1ee4d68a49995d09233d9c4a3488bcffb9d37525a03a75e6c03f9d35b5b7d340"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261119000500_criar_favoritos_clientes.sql",
+      "bytes": 2189,
+      "sha256": "afbda572dade8be91b6a8133439248b23636f6ad5004ce014e2a825bfc8822ff"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261120000000_criar_pedidos_clientes.sql",
+      "bytes": 15240,
+      "sha256": "6f807e64695dd9c3838572b6e244b95e48399846bd8dacdf8f1882cbeee63282"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261120000100_administracao_e_reserva_pedidos.sql",
+      "bytes": 6436,
+      "sha256": "99758d876f5883aede4a4ef4a808c48f416abd45fec5e1359eccc164f7f96727"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261120000200_cancelar_pedidos_e_devolver_reservas.sql",
+      "bytes": 6951,
+      "sha256": "0ea8305a3b79a50b6432f93dc95435b279a10397e5eeeb037ffcec1da63911f5"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261120000300_avancar_andamento_pedidos.sql",
+      "bytes": 6512,
+      "sha256": "4d9df2e9e6882712422aa2ee3af2c2521999167b2a4d8617e4c2e1363b097612"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261121000000_criar_comprovantes_privados.sql",
+      "bytes": 11611,
+      "sha256": "6d4f996a97ae9069f3f2e1076e3bccfb7e7fb7279588847c628bd1cbd1b274a0"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261121000100_serializar_limpeza_comprovantes.sql",
+      "bytes": 1425,
+      "sha256": "430ce34fa630445e2740adb4d35ad45ce2f201daa7fb733ac6998d866621b138"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261121000200_criar_atualizacoes_contas.sql",
+      "bytes": 4840,
+      "sha256": "9df83d345039eaf7a51e334cbe28521096dabcd924b1aa96776d69f3a100045a"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261123000000_criar_entregas_pedidos.sql",
+      "bytes": 7666,
+      "sha256": "c6751b595d6b530126295270f95d83d87f17d0e39d5d19325912de0a21def64c"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261123000100_conferir_porta_rastreamento.sql",
+      "bytes": 668,
+      "sha256": "d8dea5d60ae15a3aa291fefee3f844a5404db72863935e484ff56e2fe5cc8970"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261123000200_sinalizar_conflito_entrega.sql",
+      "bytes": 4331,
+      "sha256": "7d2e5d2f98466a470f56c610069f7bee48e1356a75465e25a5f42c8ba6ba4102"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261205000000_registrar_pagamento_pedidos.sql",
+      "bytes": 9857,
+      "sha256": "cefce12bfa7c46a526b44f3dba4087de7ab52b491bc98cfbc1479cb5acb4fb0e"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261205000100_motivos_visiveis_pedidos.sql",
+      "bytes": 11599,
+      "sha256": "16c11900f00876f4b684739d57958b04a1553987d58770afeb27717474b924fb"
+    },
+    {
+      "arquivo": ".cache/seguranca-online/preparacao-ede48292-c33d-41cf-8056-7cca81779e95/supabase/migrations/20261209000000_reforcar_sessoes_e_limitar_pedidos.sql",
+      "bytes": 22113,
+      "sha256": "89444887b7dfe34d3ace000349e25cd0f66abbfb9200a471c2a6ba2bb82334b9"
+    }
+  ],
+  "bancoAcessado": false,
+  "publicacaoOnlineAlterada": false,
+  "gruposPreservadosDepois": {
+    ".gitattributes": {
+      "arquivos": 1,
+      "bytes": 66,
+      "sha256": "2c3ddb3c85e71da6b33f258e9c7461a212d8daae0649e660f6446937bf458d23"
+    },
+    ".gitignore": {
+      "arquivos": 1,
+      "bytes": 327,
+      "sha256": "d03b3fc1f53d583167475d10c7e2e2c31e04b0aa785bcfce515c83b28c7f4477"
+    },
+    "catalogo": {
+      "arquivos": 12,
+      "bytes": 4030234,
+      "sha256": "e126576b80ffd2ba47879e4b4b7a4f85595d48129fe2fe072006ddfd0f2acc04"
+    },
+    "CONTEXTO-PROJETO.md": {
+      "arquivos": 1,
+      "bytes": 24195,
+      "sha256": "b2d4e6691c2df185a0bcb189f053857de9b605f0e91f3cb5f79c70cd25d9947a"
+    },
+    "deploy": {
+      "arquivos": 1,
+      "bytes": 11623841,
+      "sha256": "5f143a162c2e172522f6ba9b41f5f9c6967fbcadba242c32c6f06b6838e54145"
+    },
+    "estilos": {
+      "arquivos": 12,
+      "bytes": 74481,
+      "sha256": "1eed6e88d7cdbfa06cde8dca52bca1a2d129d9368eb7e1012941c2329ac54e71"
+    },
+    "ferramentas": {
+      "arquivos": 24,
+      "bytes": 160654,
+      "sha256": "92f0b3402ca3bba02e92e8efa8124bf201f9eae47fe1cdf3dd6358c67a64c507"
+    },
+    "IMAGENS-ILUSTRATIVAS.md": {
+      "arquivos": 1,
+      "bytes": 4541,
+      "sha256": "ffe1ad38319e7f428072f86377ca848a9cb0f6c6adf31c0064fec566b925398a"
+    },
+    "index.html": {
+      "arquivos": 1,
+      "bytes": 12446,
+      "sha256": "f90e56992d9b36ff72c037ec1f07eb3c885e4658bd95a2c3937e8e14056221cf"
+    },
+    "INTEGRACAO-SUPABASE.md": {
+      "arquivos": 1,
+      "bytes": 72455,
+      "sha256": "c2ca206d4987145dfda4363804be505008d3e7ea70ff2b8c149187c5f41ba17f"
+    },
+    "js": {
+      "arquivos": 52,
+      "bytes": 328896,
+      "sha256": "3f7aa4a48019a912294e289f20754f223be5a96d9783f9479bdf02ac1cbde2e0"
+    },
+    "LEIA-ME.md": {
+      "arquivos": 1,
+      "bytes": 9829,
+      "sha256": "2dddd0d0545257644b08f857a2525c6ee6f4c7747485a6a698dc9c338a339424"
+    },
+    "LOGIN-LOCAL.md": {
+      "arquivos": 1,
+      "bytes": 36859,
+      "sha256": "df8f515a8e1a6a0f630dbc4cb65530a083e18e5ab568cb08af5dc086610d21e9"
+    },
+    "node_modules": {
+      "arquivos": 1336,
+      "bytes": 188520167,
+      "sha256": "519fe76ef399cb8b6e2dfd9af77382c792f7b5ea570730a5db4a537caec8fa92"
+    },
+    "ORGANIZACAO-DO-CODIGO.md": {
+      "arquivos": 1,
+      "bytes": 40234,
+      "sha256": "556309ec34cfeb65c88d86fcf2d996d30fa33294a22cb678bd3ccb7efca64abb"
+    },
+    "package-lock.json": {
+      "arquivos": 1,
+      "bytes": 11968,
+      "sha256": "a0a898bb6f172c37a373cd75dbb1d2b8d313e95a4c0412b09f50d69a1fb15b47"
+    },
+    "package.json": {
+      "arquivos": 1,
+      "bytes": 4911,
+      "sha256": "a364b2da51b3570c19c734513bc4dc55c34d8d8786adbeafa4ff2b1f0ef3266e"
+    },
+    "publicacao": {
+      "arquivos": 79,
+      "bytes": 12427186,
+      "sha256": "2eb7960ceb52cf85026dd4412f314e4d7532a233e92842f0b1f1aaaba9354366"
+    },
+    "recursos": {
+      "arquivos": 12,
+      "bytes": 11989893,
+      "sha256": "497ac68f146e4e56d5bebeb07bba988c2d34ef10a363fa0c30f6955255e061a9"
+    },
+    "RESTAURACAO.md": {
+      "arquivos": 1,
+      "bytes": 1219,
+      "sha256": "39da8e1360f4022402e091b9767d3270a1128544b3db9bb1c37214e8672c95a6"
+    },
+    "SEGURANCA.md": {
+      "arquivos": 1,
+      "bytes": 70485,
+      "sha256": "51881cbfcf7bc2d74bc5f0f2ea1d705e84006b9e8500a12ea124ee9caa400b1b"
+    },
+    "servidor.mjs": {
+      "arquivos": 1,
+      "bytes": 5943,
+      "sha256": "9dff35c9bad30e7859078501acb8e5f3e017319f84b32cd95f5513fd5c2bdf76"
+    },
+    "supabase": {
+      "arquivos": 156,
+      "bytes": 16777488,
+      "sha256": "ccde6005d77de8497829e07a0ea40f825df27ed3c11747db5dbd7d12cfb24060"
+    },
+    "testes": {
+      "arquivos": 54,
+      "bytes": 659353,
+      "sha256": "af242facc124904de1d0748e9f02e85c25c876df7eaf51d4b53dcc85cfd88b52"
+    }
+  },
+  "arquivosForaDosTemporariosPreservados": true,
+  "hashesBackupsPreservados": true,
+  "pastasVaziasRemovidas": 13,
+  "conferidoEm": "2026-12-09T19:52:28.996Z",
+  "finalizadoEm": "2026-12-09T19:53:09.125Z",
+  "conferenciaDeIntegridadeAntesDaAtualizacaoDosGuias": true,
+  "documentacaoAtualizada": {
+    "LEIA-ME.md": "3d0676c011a35df07bf2174a46106d3c4e13b8f55934d329d69d9f29412e6881",
+    "CONTEXTO-PROJETO.md": "d4b5c175c97030b6922d8de97302096dffefb3d0f8eb9f04afb6bd78a4bb623f"
+  },
+  "verificacoes": {
+    "modulosERecursosLocais": "aprovado; 52 modulos",
+    "gitDiffCheck": "aprovado",
+    "backups": "3 preservados por SHA-256",
+    "publicacaoEZip": "intactos por SHA-256"
+  }
+}

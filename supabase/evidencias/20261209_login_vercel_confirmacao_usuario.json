@@ -1,0 +1,13 @@
+{
+  "data": "2026-12-09",
+  "origem": "https://lua-kids.vercel.app",
+  "resultado": "confirmado_pelo_usuario",
+  "relatoLiteral": "funcionou",
+  "contexto": "Resposta ao roteiro de abrir a tela de entrada publicada, recarregar, concluir a verificação de segurança e entrar com a mesma conta usada no GitHub Pages.",
+  "evidenciaAutomaticaSeparada": "20261209_tela_login_vercel.json",
+  "limites": [
+    "Confirmação funcional relatada pelo usuário; não houve acesso do agente à conta ou às credenciais.",
+    "Não confirma cadastro novo, recuperação, SMS, saída, pedidos, pagamento ou comprovantes no endereço Vercel.",
+    "A pendência anterior de processamento das imagens dos comprovantes permanece separada."
+  ]
+}

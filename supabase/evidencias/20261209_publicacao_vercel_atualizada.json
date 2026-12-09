@@ -1,0 +1,411 @@
+{
+  "data": "2026-12-09T18:26:08.362Z",
+  "resultado": "aprovado",
+  "origem": "https://lua-kids.vercel.app",
+  "cabecalhos": {
+    "Content-Security-Policy": "default-src 'none'; script-src 'self' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob: https://emzmtlpibcripzhzgrgx.supabase.co/storage/v1/object/public/fotos-produtos/; font-src 'self'; connect-src 'self' https://emzmtlpibcripzhzgrgx.supabase.co wss://emzmtlpibcripzhzgrgx.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; frame-ancestors 'none'",
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  },
+  "arquivos": [
+    {
+      "caminho": "/index.html",
+      "status": 200,
+      "sha256": "8a7fb4bd48ffd3ee3029b350c901857a121a3e907301341d55552fe676df26ec"
+    },
+    {
+      "caminho": "/js/aplicacao.js",
+      "status": 200,
+      "sha256": "9ea9f669ac2d1332149317e82d68365d79d9280ef52eb0e5d48e3e33b08e2ce7"
+    },
+    {
+      "caminho": "/js/componentes/area-cliente.js",
+      "status": 200,
+      "sha256": "9b351e0ec199fe077c438a9cfef4d086cf1128f82e28b7bd7b4d1ed5b0b41fdb"
+    },
+    {
+      "caminho": "/js/componentes/avisos.js",
+      "status": 200,
+      "sha256": "6a0c045aacadfde8dc7ce2993656166051f6b97b20d41ef531236a8d5c4b298d"
+    },
+    {
+      "caminho": "/js/componentes/cartao-produto.js",
+      "status": 200,
+      "sha256": "73002a5ef71fdcb6e7be263b1b54a707e12e0833a4a5b1a32013ce54fccf2f95"
+    },
+    {
+      "caminho": "/js/componentes/comuns.js",
+      "status": 200,
+      "sha256": "7623be439c306aafbe20f033790ed773b326adeb2ea2e9ca92830114b33fe51f"
+    },
+    {
+      "caminho": "/js/componentes/contato-pedido.js",
+      "status": 200,
+      "sha256": "5d269aae41e9f3abdb3947f053cf5ca58b228bda0515dd716b539b74cb021aa5"
+    },
+    {
+      "caminho": "/js/componentes/cores.js",
+      "status": 200,
+      "sha256": "7ab273d357e758f22191f8b127ef6b1b74e5ac5f03f17b596e379c43d44df490"
+    },
+    {
+      "caminho": "/js/componentes/dialogos.js",
+      "status": 200,
+      "sha256": "5a968006860a10e5fa5abbde1cfc35e9525e3f0ba611ce0a35a75d63c053c7cc"
+    },
+    {
+      "caminho": "/js/componentes/entrega-pedido.js",
+      "status": 200,
+      "sha256": "6f58d1d03bfe20c5cd8a0fd05cb373192ed3fcaaa94f8a3a7d421a89fcad9500"
+    },
+    {
+      "caminho": "/js/componentes/estrutura.js",
+      "status": 200,
+      "sha256": "3d410aa4a4a469e3ace92e0782250134536464462c9a0731a8b5098b038229f5"
+    },
+    {
+      "caminho": "/js/componentes/icones.js",
+      "status": 200,
+      "sha256": "7ec3d66df473b6378681033010df39ded4de582b2d8a003a4f916815e68a80aa"
+    },
+    {
+      "caminho": "/js/componentes/mais-vendidos.js",
+      "status": 200,
+      "sha256": "bf327602275a0f3feedacbe825ffa119dee15b128f331e093ae12d97b05c2975"
+    },
+    {
+      "caminho": "/js/componentes/mensagem-whatsapp.js",
+      "status": 200,
+      "sha256": "6045a4e2715dd695cfff816747e3179cab63900f7e601c842918ee4a7eedf54b"
+    },
+    {
+      "caminho": "/js/componentes/menu.js",
+      "status": 200,
+      "sha256": "cff4a97167c7588421045ea487ad0d9335c8ed359aa80981545da322f501df8e"
+    },
+    {
+      "caminho": "/js/componentes/painel-filtros.js",
+      "status": 200,
+      "sha256": "7b9c221cd7eb345ed64cd0147ef0cf09658110c986041509e07ff4a40256f03d"
+    },
+    {
+      "caminho": "/js/configuracao-autenticacao.js",
+      "status": 200,
+      "sha256": "ce38ca376f7d8505497ef3efaeccc93fd5a7b9409ffc13fa129c32f3afc3c739"
+    },
+    {
+      "caminho": "/js/configuracao.js",
+      "status": 200,
+      "sha256": "457199fbddb65243ce1eb92ed107ff964bea156e527730a714dcd9e6586cd236"
+    },
+    {
+      "caminho": "/js/dados/demonstracao.js",
+      "status": 200,
+      "sha256": "cc2674bacb972c1cbf1037674f833ec8184fc682bd4f61695de814f2fdcb5271"
+    },
+    {
+      "caminho": "/js/eventos.js",
+      "status": 200,
+      "sha256": "7b6650ae7c7d36f562e6729eca67d1e061465708aa908e06e27c1a2827959917"
+    },
+    {
+      "caminho": "/js/navegacao.js",
+      "status": 200,
+      "sha256": "92fa472e4c8e0289524bad5f333185c9282cec26d415386ea6c4013be1bbf3f6"
+    },
+    {
+      "caminho": "/js/paginas/acesso.js",
+      "status": 200,
+      "sha256": "720810a7d415b9f60068911c35275be475177d3d985e3fe6704a76579484444c"
+    },
+    {
+      "caminho": "/js/paginas/catalogo.js",
+      "status": 200,
+      "sha256": "fb72c475b9ea0f1741a6d7dad468c2ad89aadc51551d78adde4805326f83181a"
+    },
+    {
+      "caminho": "/js/paginas/como-comprar.js",
+      "status": 200,
+      "sha256": "10a1ae589739736190e0a56e6fb42d4d444f4258a93956ed0780314be3751436"
+    },
+    {
+      "caminho": "/js/paginas/conta.js",
+      "status": 200,
+      "sha256": "feb912fdcd905596bf6f99f06af0eba7db369601f24c4335f7c2a9a7a5fb2eb6"
+    },
+    {
+      "caminho": "/js/paginas/endereco.js",
+      "status": 200,
+      "sha256": "841235ee9ddad9fd89085637e00f08345434d0717eda77af3ee5fcefe8281564"
+    },
+    {
+      "caminho": "/js/paginas/favoritos.js",
+      "status": 200,
+      "sha256": "2ee826557e6fd870e3c70522094812fc78692a621db75c950f4861ae8d07acd8"
+    },
+    {
+      "caminho": "/js/paginas/fechamento.js",
+      "status": 200,
+      "sha256": "2a3d22388f5e71aaf5881d6f0e8ab396c080a951bc764ce6b251a223b18a935b"
+    },
+    {
+      "caminho": "/js/paginas/inicio.js",
+      "status": 200,
+      "sha256": "a93134b48af2aebb50cc1aa0bc538060f0108326d41d26c5938d85e04ec7e529"
+    },
+    {
+      "caminho": "/js/paginas/painel.js",
+      "status": 200,
+      "sha256": "9ce273fd2d235a6a767232e4b8cb6ceb87c8206992ea3f12f50316f48659b0d6"
+    },
+    {
+      "caminho": "/js/paginas/pedidos.js",
+      "status": 200,
+      "sha256": "18a3aeca4cd8c6f0a01214759d7a5ed04747ff4ca7bc3f076e016373e14c46e0"
+    },
+    {
+      "caminho": "/js/paginas/produto.js",
+      "status": 200,
+      "sha256": "c54789f1865fd7a8e65f652884f2d21f0001abe0d562f5d5aee9761df5d0ef41"
+    },
+    {
+      "caminho": "/js/paginas/sacola.js",
+      "status": 200,
+      "sha256": "7d54ba325dfe8b7044bc93ab464a4833a3211845c11f499922cab4f147b5c8c8"
+    },
+    {
+      "caminho": "/js/proteger-enquadramento.js",
+      "status": 200,
+      "sha256": "83245153ca2334ac61d4a03252c2b9e93d133a646dfd789815b3e320a567a8f6"
+    },
+    {
+      "caminho": "/js/servicos/administracao.js",
+      "status": 200,
+      "sha256": "79171279026d53bf6a712e26b1108f511b429f9359c9378cf58ac259893ca2ad"
+    },
+    {
+      "caminho": "/js/servicos/anexos.js",
+      "status": 200,
+      "sha256": "9f2415d5af68b13661211a085def32f7874aba303310f7cfb89bdf347575a3d4"
+    },
+    {
+      "caminho": "/js/servicos/armazenamento.js",
+      "status": 200,
+      "sha256": "99a7f8963c746bb6533238d1dbb4eef83f8e02b75a8977fba5cef66fc9a71c95"
+    },
+    {
+      "caminho": "/js/servicos/atualizacoes-conta.js",
+      "status": 200,
+      "sha256": "c39503bb55858caa7fc716ae6ea778d7391fb97dd55ab67addf416c10ed9edd8"
+    },
+    {
+      "caminho": "/js/servicos/autenticacao.js",
+      "status": 200,
+      "sha256": "1a15932e3ecdb6dafe4a6e3368e3fe7f4f6732bddda1772d1fcfb60ac987d70b"
+    },
+    {
+      "caminho": "/js/servicos/captcha.js",
+      "status": 200,
+      "sha256": "30085834805d2d53a2c24fa3a6038f04926ee31bcfc7f7b08478471016d6d7ea"
+    },
+    {
+      "caminho": "/js/servicos/catalogo-dados.js",
+      "status": 200,
+      "sha256": "29c34a4112876c8a47718bf729d557acc1ccb020bf071616d12f51d84dd4ee9f"
+    },
+    {
+      "caminho": "/js/servicos/comprovantes-conta.js",
+      "status": 200,
+      "sha256": "70b3b4aa367ac9653c1891f9e96ab6dd164cc0498a1f321c9d3f22a3f3c00d4d"
+    },
+    {
+      "caminho": "/js/servicos/contas.js",
+      "status": 200,
+      "sha256": "69e23c4c8992f14e6c9218cbabff0640b74857b6ad17fb8a947154544069fd0e"
+    },
+    {
+      "caminho": "/js/servicos/despachos.js",
+      "status": 200,
+      "sha256": "a58880c902b27e4304c74d7c1fc75dee38fae20944f5547440ed107238e8e666"
+    },
+    {
+      "caminho": "/js/servicos/enderecos.js",
+      "status": 200,
+      "sha256": "b9325b64cc154cffa022b087953fbdc223cfb95fad7cf5b3a352588d94eb6ef2"
+    },
+    {
+      "caminho": "/js/servicos/entrega.js",
+      "status": 200,
+      "sha256": "88c233638e00e8a0fc5be38b9a1b17a111ac5aeba5d094ba7bc6d795c2d267d0"
+    },
+    {
+      "caminho": "/js/servicos/favoritos-dados.js",
+      "status": 200,
+      "sha256": "f038853a28831700981a272ad6185e6decaac346aa3869944902f75b7d4a362a"
+    },
+    {
+      "caminho": "/js/servicos/favoritos.js",
+      "status": 200,
+      "sha256": "a18369d5079efc996a8ab423593d32c2bd276aa5499e927bfe07b40932caa9f5"
+    },
+    {
+      "caminho": "/js/servicos/pedidos-conta.js",
+      "status": 200,
+      "sha256": "daef04bf611c8f947d1b4f13bda909157b5b69c47c7e1e380fef4a26ac78b9c9"
+    },
+    {
+      "caminho": "/js/servicos/pedidos-dados.js",
+      "status": 200,
+      "sha256": "8c5fa0e2be6f56be7a46927f3af06f63966574773fdcb55945cd4589d09591cb"
+    },
+    {
+      "caminho": "/js/servicos/pedidos.js",
+      "status": 200,
+      "sha256": "3c9ea662f4b47c1ff9cf6c93bdc10008eda6d63331db6fc62c045b0477e4a1e0"
+    },
+    {
+      "caminho": "/js/servicos/sacola.js",
+      "status": 200,
+      "sha256": "6fedb1496e40f88799a885d5d32c0e0ea783fae2eef04ca5934f69f9301a2cd2"
+    },
+    {
+      "caminho": "/js/utilitarios.js",
+      "status": 200,
+      "sha256": "b80148cc41545f087914dd2ed58711988605f30b4ebbd7dc268e0175b65c07ef"
+    },
+    {
+      "caminho": "/estilos/acesso.css",
+      "status": 200,
+      "sha256": "6b70666b14e0e83580cdfe557b3a78e285b01bbfa82544948dd2cb257dd417a9"
+    },
+    {
+      "caminho": "/estilos/ajustes-previa.css",
+      "status": 200,
+      "sha256": "bea59b1f2c905318dc8956cbf792b5631d4c177258fb9cd84ecc7cb6a7905406"
+    },
+    {
+      "caminho": "/estilos/base.css",
+      "status": 200,
+      "sha256": "03dbb5971e9c63ce05dd0f4ade98452581f3a491ea877b92579e46e045e49a5b"
+    },
+    {
+      "caminho": "/estilos/contato-pedido.css",
+      "status": 200,
+      "sha256": "98969700e4b1349d6a53c50158f9e19bc579431ecc334d09b92120235128f435"
+    },
+    {
+      "caminho": "/estilos/estrutura.css",
+      "status": 200,
+      "sha256": "f4325c0fc4dfadd63b1a66822bf2efa83352e6e17b4de24d106bfdf169b37c7e"
+    },
+    {
+      "caminho": "/estilos/paginas.css",
+      "status": 200,
+      "sha256": "19e94e9eb894d2f4d7d9b9845f578aeb3e36e56f99a3461f9d65077036f141ae"
+    },
+    {
+      "caminho": "/estilos/protecao-enquadramento.css",
+      "status": 200,
+      "sha256": "815cdb4032fb47ccb99b4c8c9fc1f71c7c1b915ab186887a3ac28a4d41c157bc"
+    },
+    {
+      "caminho": "/estilos/responsivo.css",
+      "status": 200,
+      "sha256": "2c6194664c37ebea48cdd984a68d6d82a3031333b0cacc6ea6877bd35da1c27c"
+    },
+    {
+      "caminho": "/estilos/rodape.css",
+      "status": 200,
+      "sha256": "f4ec938df590faff2b5384f832a5b8b447aa90a2573ffc5e483d8e815d6aeda4"
+    },
+    {
+      "caminho": "/estilos/seguranca.css",
+      "status": 200,
+      "sha256": "311f906e1d4094aba38009bc03ff6fdc9e63268589606cabfa38b7f368bfcfee"
+    },
+    {
+      "caminho": "/estilos/universo-kids.css",
+      "status": 200,
+      "sha256": "ea3b987223d48ef0060d0920e056f0f0ad18dd0ec2eaf8e5e64ed695a8b5c631"
+    },
+    {
+      "caminho": "/estilos/vitrine.css",
+      "status": 200,
+      "sha256": "7d4b41deb2642851eba7d8c54e809b304b7070783fbf3dfaa1c7e8c31a9680bf"
+    },
+    {
+      "caminho": "/recursos/bibliotecas/LICENCA-SUPABASE.txt",
+      "status": 200,
+      "sha256": "334dd6820e2eaeab2064e7c59001b810566728a28a41a7c1dbf69bbee17d0936"
+    },
+    {
+      "caminho": "/recursos/bibliotecas/supabase-2.119.2.js",
+      "status": 200,
+      "sha256": "8816af04d9915dbba1882d6f84f0b402dc40268063a63d9c66d24f52f371c263"
+    },
+    {
+      "caminho": "/recursos/fontes/LICENCA-NUNITO.txt",
+      "status": 200,
+      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65"
+    },
+    {
+      "caminho": "/recursos/fontes/nunito-latino.woff2",
+      "status": 200,
+      "sha256": "ba344451eab25b217a165363b1982048a5e5830a0daf36577973955a04cac793"
+    },
+    {
+      "caminho": "/recursos/imagens/colecao-infantil.png",
+      "status": 200,
+      "sha256": "9a15c9bbfc6e9e9dfa0372f194c6c2511163ca8433ff83f00bbd148edf0227fd"
+    },
+    {
+      "caminho": "/recursos/imagens/conjunto.png",
+      "status": 200,
+      "sha256": "a3959cf161a77522d44298564f35eb74595d982583c269da0e603977e4024930"
+    },
+    {
+      "caminho": "/recursos/imagens/fundo-kids.svg",
+      "status": 200,
+      "sha256": "951979c151bc1cd385aa536bd3b578b3ec46eb1a2225d8724415d1e4d25473cf"
+    },
+    {
+      "caminho": "/recursos/imagens/logo-original.jpg",
+      "status": 200,
+      "sha256": "de5170c10b8e520ccdc6eaf2adfb0d0e17942f546e75979f7a39d248bea9d60f"
+    },
+    {
+      "caminho": "/recursos/imagens/macacao.png",
+      "status": 200,
+      "sha256": "60e0fd94c8ed6cb04615cbd35c2ef61f1ef6982ae69d6fafa5c15ff52583f915"
+    },
+    {
+      "caminho": "/recursos/imagens/vestido.png",
+      "status": 200,
+      "sha256": "c64a37a9519ff23beb9dd909b4a1961a97bde6ea2c6abe1a93416b39ba815ee3"
+    }
+  ],
+  "internos": [
+    {
+      "caminho": "/CONFIGURACAO.md",
+      "status": 404
+    },
+    {
+      "caminho": "/manifesto.json",
+      "status": 404
+    },
+    {
+      "caminho": "/vercel.json",
+      "status": 404
+    },
+    {
+      "caminho": "/site/index.html",
+      "status": 404
+    }
+  ],
+  "limites": [
+    "Somente consultas públicas; sem login, SMS, envio de formulário ou acesso a dados privados.",
+    "Login e CAPTCHA no navegador são uma conferência separada."
+  ]
+}

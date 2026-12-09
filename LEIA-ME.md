@@ -50,7 +50,7 @@ Envio do WhatsApp e confirmação de pagamento são manuais. Caruaru/PE tem entr
 | .git/ | Histórico do projeto e recuperação de versões |
 | publicacao/ | Distribuição gerada: site mínimo, configuração Vercel e instruções do domínio; ignorada pelo Git |
 | deploy/ | ZIP atual da distribuição; ignorado pelo Git |
-| .cache/ | Cópias privadas de recuperação e logs da prévia ativa; temporários dos pacotes são removidos após a geração |
+| .cache/ | Backups privados de recuperação; testes e ferramentas recriam seus temporários quando necessário |
 
 As imagens ilustrativas ainda são referenciadas pelo modo demonstrativo e pelo tratamento de imagens ausentes. Fotos originais do catálogo, SDK, fonte, bibliotecas de imagem e respectivas licenças fazem parte das dependências. Não excluir migrações antigas ou evidências usadas pelas ferramentas.
 
@@ -110,7 +110,7 @@ O comando atualiza **publicacao/** e **deploy/Lua-Kids-vercel.zip**. `vercel:pre
 
 Em publicacao/, somente **site/** é a saída pública. **CONFIGURACAO.md** explica domínio/DNS/HTTPS, as duas guardas de origem, Turnstile, Supabase Auth, CORS de comprovantes e os testes antes da liberação. Os identificadores e chaves publicáveis necessários ao navegador acompanham o frontend; segredos, backups, ferramentas, migrações e evidências não entram. A busca por padrões de segredos é uma proteção adicional e não detecta todo tipo de informação sensível.
 
-O endereço de teste escolhido é `https://lua-kids.vercel.app/`. As duas guardas de login já estão preparadas para essa origem exata, e o usuário confirmou as configurações nos painéis. CORS dos comprovantes aceitou a Vercel e recusou acesso sem login; o endereço antigo do GitHub não foi aceito nessa conferência. Falta o usuário publicar o pacote atualizado e conferir o login. O usuário informou que consegue atualizar manualmente pela pasta mantendo esse endereço; seguir o fluxo que ele já utiliza, sem exigir terminal/CLI. A regressão de processamento de comprovantes encontrou limite de CPU. Gerar esta pasta não homologa esse fluxo nem autoriza login em qualquer domínio. Nunca publique a pasta inteira de desenvolvimento. O pacote fica ignorado neste repositório para evitar duplicatas acidentais.
+O endereço de teste escolhido é `https://lua-kids.vercel.app/`. O usuário atualizou manualmente o site e os 75 arquivos publicados correspondem ao pacote preparado, com os cinco cabeçalhos preservados. As duas guardas de login autorizam essa origem exata; navegador isolado exibiu o formulário real online, API do Turnstile carregada e nenhuma violação de CSP ou erro JavaScript. CORS dos comprovantes aceitou Vercel e GitHub após ajuste do usuário e recusou domínios indevidos/acesso sem login. O usuário confirmou login e envio/abertura de comprovante na Vercel. API e interface de comprovantes passaram separadamente no Docker, mas a execução conjunta voltou a atingir limite de CPU; essa condição permanece uma ressalva, conforme [COMPROVANTES.md](supabase/COMPROVANTES.md). Seguir o fluxo manual de publicação que o usuário já utiliza, sem exigir terminal/CLI. Esses testes não certificam capacidade para qualquer carga nem autorizam login em qualquer domínio. Nunca publique a pasta inteira de desenvolvimento. O pacote fica ignorado neste repositório para evitar duplicatas acidentais.
 
 ## Referências
 

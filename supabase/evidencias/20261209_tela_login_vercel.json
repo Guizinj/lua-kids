@@ -1,0 +1,26 @@
+{
+  "data": "2026-12-09T18:27:25.461Z",
+  "resultado": "aprovado",
+  "estado": {
+    "origem": "https://lua-kids.vercel.app",
+    "rota": "#/entrar",
+    "paginaVisivel": true,
+    "autenticacaoAtiva": true,
+    "ambiente": "online",
+    "visitante": true,
+    "formularioVisivel": true,
+    "campoCelular": true,
+    "campoSenha": true,
+    "mensagemDemo": false,
+    "captchaMontado": true,
+    "apiTurnstileCarregada": true,
+    "captchaSituacao": "Carregando verificação de segurança…",
+    "violacoesCsp": []
+  },
+  "escritasSupabase": 0,
+  "errosJavascript": 0,
+  "limites": [
+    "Navegador isolado e anônimo; nenhum formulário enviado, login, cadastro, SMS ou dado privado.",
+    "Não conclui desafio nem valida token de CAPTCHA; entrada com conta e desafio válidos dependem do teste manual do usuário."
+  ]
+}
